@@ -1,28 +1,26 @@
 import { useEffect, useRef } from 'react'
-import { motion, useScroll, useTransform, useInView, animate, useReducedMotion } from 'motion/react'
-import { Lines, Fade, WaIcon, EASE } from './ui.jsx'
+import { motion, useInView, animate, useReducedMotion } from 'motion/react'
+import { Lines, Fade, WaIcon, SPRING } from './ui.jsx'
 import { BAIRROS, waLink, img } from '../data.js'
 
-/** Visual 1: pizza que gira com o scroll. */
-function SpinPizza({ progress }) {
-  const reduce = useReducedMotion()
-  const rotate = useTransform(progress, [0, 1], [0, reduce ? 0 : 200])
+/** Visual 1: a pizza balança como quem acabou de pousar. */
+function WobblePizza() {
   return (
     <motion.img
-      className="stack__pizza"
-      style={{ rotate }}
+      className="step__pizza"
       {...img('pepperoni')}
-      sizes="(max-width: 800px) 70vw, 30vw"
+      sizes="(max-width: 800px) 60vw, 22vw"
       alt=""
       loading="lazy"
+      whileHover={{ rotate: [0, -6, 5, -3, 0], scale: 1.05, transition: { duration: 0.6 } }}
     />
   )
 }
 
-/** Visual 2: conversa do WhatsApp sendo escrita. */
+/** Visual 2: conversa do WhatsApp, balões estourando com mola. */
 function Chat() {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '0px 0px -20% 0px' })
+  const inView = useInView(ref, { once: true, margin: '0px 0px -15% 0px' })
   const msgs = [
     ['me', 'Oi, Nonna! Quero uma Margherita grande.'],
     ['me', 'Rua das Laranjeiras, 120.'],
@@ -41,31 +39,22 @@ function Chat() {
         <motion.p
           key={i}
           className={`chat__msg chat__msg--${who}`}
-          initial={{ opacity: 0, y: 16, scale: 0.9 }}
-          animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
-          transition={{ duration: 0.6, ease: EASE, delay: 0.3 + i * 0.7 }}
+          style={{ originX: who === 'me' ? 1 : 0, originY: 1 }}
+          initial={{ opacity: 0, scale: 0.3 }}
+          animate={inView ? { opacity: 1, scale: 1 } : {}}
+          transition={{ ...SPRING, delay: 0.3 + i * 0.6 }}
         >
           {t}
         </motion.p>
       ))}
-      <motion.span
-        className="chat__typing"
-        initial={{ opacity: 0 }}
-        animate={inView ? { opacity: [0, 1, 1, 0] } : {}}
-        transition={{ duration: 1.6, times: [0, 0.1, 0.8, 1], delay: 1.2 }}
-      >
-        <i />
-        <i />
-        <i />
-      </motion.span>
     </div>
   )
 }
 
-/** Visual 3: contador do tempo de entrega. */
+/** Visual 3: contador do tempo de entrega, desce com mola. */
 function Timer() {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '0px 0px -20% 0px' })
+  const inView = useInView(ref, { once: true, margin: '0px 0px -15% 0px' })
   const reduce = useReducedMotion()
   useEffect(() => {
     if (!inView) return
@@ -74,8 +63,9 @@ function Timer() {
       return
     }
     const c = animate(90, 40, {
-      duration: 2.2,
-      ease: EASE,
+      type: 'spring',
+      stiffness: 50,
+      damping: 9,
       onUpdate: (v) => ref.current && (ref.current.textContent = Math.round(v)),
     })
     return () => c.stop()
@@ -92,65 +82,42 @@ function Timer() {
 }
 
 const PASSOS = [
-  {
-    t: 'Escolhe a pizza',
-    p: 'No cardápio aqui em cima. Ficou em dúvida entre duas? Meio a meio também vale.',
-    tone: 'paper',
-    v: 'pizza',
-  },
-  {
-    t: 'Manda no WhatsApp',
-    p: 'O botão já abre a conversa com o pedido escrito. Você só confirma o endereço.',
-    tone: 'tomato',
-    v: 'chat',
-  },
-  {
-    t: 'Recebe quentinha',
-    p: `Entrega em ${BAIRROS}, na caixa que segura o calor. Ou retira no balcão.`,
-    tone: 'ink',
-    v: 'timer',
-  },
+  { t: 'Escolhe a pizza', p: 'No cardápio aqui em cima. Ficou em dúvida entre duas? Meio a meio também vale.', tone: 'paper', v: 'pizza', r: -3 },
+  { t: 'Manda no WhatsApp', p: 'O botão já abre a conversa com o pedido escrito. Você só confirma o endereço.', tone: 'tomato', v: 'chat', r: 2 },
+  { t: 'Recebe quentinha', p: `Entrega em ${BAIRROS}, na caixa que segura o calor. Ou retira no balcão.`, tone: 'ink', v: 'timer', r: -1.5 },
 ]
 
-function StackCard({ s, i, n, progress }) {
-  const reduce = useReducedMotion()
-  const target = 1 - (n - 1 - i) * 0.06
-  const scale = useTransform(progress, [i / n, 1], [1, reduce ? 1 : target])
-  const dim = useTransform(progress, [i / n, 1], [0, reduce ? 0 : (n - 1 - i) * 0.18])
-  return (
-    <div className="stack__slot" style={{ top: `calc(6.5rem + ${i * 1.6}rem)` }}>
-      <motion.article className={`stack__card stack__card--${s.tone}`} style={{ scale }}>
-        <motion.span className="stack__shade" style={{ opacity: dim }} aria-hidden="true" />
-        <div className="stack__text">
-          <span className="stack__n">0{i + 1}</span>
-          <h3 className="stack__t">{s.t}</h3>
-          <p className="stack__p">{s.p}</p>
-        </div>
-        <div className="stack__visual">
-          {s.v === 'pizza' && <SpinPizza progress={progress} />}
-          {s.v === 'chat' && <Chat />}
-          {s.v === 'timer' && <Timer />}
-        </div>
-      </motion.article>
-    </div>
-  )
-}
-
-/** Cartões que grudam no topo e empilham. */
+/** Três cartões que caem tortinhos, um depois do outro, e se endireitam no hover. */
 export default function ComoPedir() {
-  const ref = useRef(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const reduce = useReducedMotion()
   return (
     <section id="pedir" className="pedir section">
       <div className="meta">
         <span>(05)</span> Como pedir
       </div>
       <Lines as="h2" className="h2" lines={['Três toques', <span key="e">e o forno <em>acende.</em></span>]} />
-      <div ref={ref} className="stack">
+      <ol className="steps">
         {PASSOS.map((s, i) => (
-          <StackCard key={s.t} s={s} i={i} n={PASSOS.length} progress={scrollYProgress} />
+          <motion.li
+            key={s.t}
+            className={`step step--${s.tone}`}
+            initial={reduce ? false : { y: -260, opacity: 0, rotate: s.r * 6 }}
+            whileInView={{ y: 0, opacity: 1, rotate: s.r }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 14, delay: i * 0.15 }}
+            whileHover={{ rotate: 0, y: -8, transition: SPRING }}
+          >
+            <span className="step__n">{i + 1}</span>
+            <div className="step__visual">
+              {s.v === 'pizza' && <WobblePizza />}
+              {s.v === 'chat' && <Chat />}
+              {s.v === 'timer' && <Timer />}
+            </div>
+            <h3 className="step__t">{s.t}</h3>
+            <p className="step__p">{s.p}</p>
+          </motion.li>
         ))}
-      </div>
+      </ol>
       <Fade className="pedir__cta" delay={0.1}>
         <a className="btn btn--tomato" href={waLink()} target="_blank" rel="noopener">
           <WaIcon /> Pedir no WhatsApp

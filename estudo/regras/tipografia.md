@@ -12,5 +12,6 @@ tags: [regra, design, tipografia]
 4. **Escala com razão fixa para corpo e UI.** Ex.: ×1,2 a partir de 14px (Instrument). O display fica fora da escala, como exceção intencional.
 5. **Títulos grandes têm tracking negativo**; texto pequeno em caixa alta tem tracking positivo.
 6. **Par pronto e gratuito:** Instrument Sans + Instrument Serif (Google Fonts).
+7. **Escolher fonte olhando:** renderize 6 a 10 candidatas com o nome real da marca lado a lado e deixe o usuário marcar. Para cantina/comida, ele escolheu Bagel Fat One + DM Sans ([Pizzaria Nonna](../pizzaria-nonna.md)).
 
 Related: [Locomotive](../referencias/locomotive.md) · [Instrument](../referencias/instrument.md) · [Lusion](../referencias/lusion.md) · [Grid e espaço](grid-e-espaco.md)

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react'
+import { motion, useInView, useMotionValue, animate, useReducedMotion } from 'motion/react'
 import { Lines, Magnetic, WaIcon, Fade } from './ui.jsx'
 import Marquee from './Marquee.jsx'
 import SlicePizza from './SlicePizza.jsx'
@@ -18,46 +18,35 @@ function Clock() {
   return <span>{t}</span>
 }
 
-/** Pizza que sobe girando e solta uma fatia que estica o queijo (dá pra puxar). */
+/** A pizza cai na mesa com quique e, assentada, solta uma fatia que estica o queijo (dá pra puxar). */
 const GEO_NONNA = { cx: 49.5, cy: 42, rx: 47.5, ry: 41.5 }
-function RisingPizza({ target }) {
+function RisingPizza() {
   const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target, offset: ['start end', 'end end'] })
-  const k = reduce ? 0 : 1
-  const y = useTransform(scrollYProgress, [0, 0.7], [`${60 * k}%`, '0%'])
-  const rotate = useTransform(scrollYProgress, [0, 0.7], [-160 * k, 0])
-  const scale = useTransform(scrollYProgress, [0, 0.7], [1 - 0.4 * k, 1])
-  const pull = useTransform(scrollYProgress, [0.55, 1], [0, 1])
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, amount: 0.5 })
+  const pull = useMotionValue(reduce ? 1 : 0)
+  useEffect(() => {
+    if (!inView || reduce) return
+    const c = animate(pull, 1, { delay: 0.9, duration: 1.2, ease: 'easeOut' })
+    return () => c.stop()
+  }, [inView])
   return (
-    <motion.div className="final__pizza" style={{ y, rotate, scale }}>
+    <motion.div
+      ref={ref}
+      className="final__pizza"
+      initial={reduce ? false : { y: -300, opacity: 0, scaleY: 1.1, scaleX: 0.92 }}
+      animate={inView ? { y: 0, opacity: 1, scaleY: 1, scaleX: 1 } : {}}
+      transition={{ type: 'spring', stiffness: 260, damping: 11 }}
+    >
       <SlicePizza slug="nonna" geo={GEO_NONNA} a0={136} a1={180} progress={pull} rest={10} />
       <span className="final__hint" aria-hidden="true">← Puxa uma fatia</span>
     </motion.div>
   )
 }
 
-/** Wordmark do rodapé: cada letra sobe num ritmo. */
+/** Wordmark do rodapé: as letras pulam no lugar quando ele aparece. */
 function FooterWord() {
-  const ref = useRef(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] })
-  const letters = 'Nonna'.split('')
-  return (
-    <div ref={ref} className="footer__word" aria-hidden="true">
-      {letters.map((l, i) => (
-        <Letter key={i} l={l} i={i} p={scrollYProgress} reduce={reduce} />
-      ))}
-    </div>
-  )
-}
-function Letter({ l, i, p, reduce }) {
-  const y = useTransform(p, [i * 0.1, 0.55 + i * 0.1], [reduce ? '0%' : '105%', '0%'])
-  const r = useTransform(p, [i * 0.1, 0.55 + i * 0.1], [reduce ? 0 : (i % 2 ? 8 : -8), 0])
-  return (
-    <span className="footer__l">
-      <motion.span style={{ y, rotate: r }}>{l}</motion.span>
-    </span>
-  )
+  return <Lines className="footer__word" lines={['Nonna']} stagger={0.07} />
 }
 
 export default function Final() {
@@ -67,7 +56,7 @@ export default function Final() {
       <section ref={sec} className="final" aria-label="Fazer pedido">
         <Marquee big items={['Bora pedir?', 'Tá saindo do forno', 'Bora pedir?', 'Massa descansada']} accent="Bora pedir?" />
         <div className="final__inner section">
-          <RisingPizza target={sec} />
+          <RisingPizza />
           <Lines as="h2" className="h2 final__title" lines={['Tá com fome?', <em key="e">A massa já tá pronta.</em>]} />
           <Fade className="final__cta" delay={0.15}>
             <Magnetic className="btn btn--tomato btn--xl" href={waLink()} target="_blank" rel="noopener">

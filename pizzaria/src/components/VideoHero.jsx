@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform, useMotionValueEvent, useReducedMotion } from 'motion/react'
-import { EASE, Magnetic, WaIcon } from './ui.jsx'
+import { EASE, SPRING, Lines, Magnetic, WaIcon } from './ui.jsx'
 import { CIDADE, HORARIO, waLink } from '../data.js'
 
 const VIDEO = 'video/hero-scrub.mp4'
@@ -28,17 +28,16 @@ function useGate() {
   return g
 }
 
-/** Uma faixa de legenda: platô longo, rampas curtas nas bordas, entrada que ecoa a filmagem. */
+/** Uma faixa de legenda: aparece no seu trecho do scroll e as letras pulam quando ela entra. */
 function Band({ p, range, first, last, className = '', children }) {
   const [a, b] = range
   const f = Math.min(0.03, (b - a) / 3)
   const opacity = useTransform(p, [a, a + f, b - f, b], [first ? 1 : 0, 1, 1, last ? 1 : 0])
-  const y = useTransform(p, [a, a + f * 1.6, b - f, b], [first ? 0 : 40, 0, 0, last ? 0 : -30])
-  const blur = useTransform(p, [a, a + f, b - f, b], [first ? 0 : 8, 0, 0, last ? 0 : 6])
-  const filter = useTransform(blur, (v) => (v > 0.1 ? `blur(${v}px)` : 'none'))
+  const [on, setOn] = useState(!!first)
+  useMotionValueEvent(p, 'change', (v) => setOn(v >= a + (first ? 0 : f * 0.3) && v <= b - (last ? 0 : f * 0.3)))
   return (
-    <motion.div className={`vband ${className}`} style={{ opacity, y, filter }}>
-      {children}
+    <motion.div className={`vband ${className}`} style={{ opacity }}>
+      {children(on)}
     </motion.div>
   )
 }
@@ -169,7 +168,6 @@ export default function VideoHero({ ready }) {
   useEffect(() => () => raf.current && cancelAnimationFrame(raf.current), [])
 
   // Zoom leve e respiro do palco, independentes do vídeo.
-  const scale = useTransform(p, [0, 1], [1.04, 1])
   const glow = useTransform(p, [0, 0.5, 1], [0.35, 0.6, 0.9])
 
   if (off) {
@@ -179,11 +177,7 @@ export default function VideoHero({ ready }) {
         <div className="vhero__scrim" />
         <div className="vhero__static-in">
           <span className="vhero__eyebrow">Pizzaria de forno a lenha · {CIDADE}</span>
-          <h1 className="vhero__title">
-            Saiu do forno.
-            <br />
-            <em>Agora é com você.</em>
-          </h1>
+          <Lines as="h1" className="vhero__title" lines={['Saiu do forno.', <em key="e">Agora é com você.</em>]} show={ready} />
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 20 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
@@ -203,7 +197,7 @@ export default function VideoHero({ ready }) {
   return (
     <section id="topo" ref={sec} className="vhero" aria-label="Nonna, pizzaria de forno a lenha">
       <div className="vhero__stage">
-        <motion.div className="vhero__media" style={{ scale }}>
+        <div className="vhero__media">
           <div className="vhero__poster" style={{ backgroundImage: `url(${POSTER})` }} />
           <video
             ref={video}
@@ -214,39 +208,43 @@ export default function VideoHero({ ready }) {
             aria-hidden="true"
             tabIndex={-1}
           />
-        </motion.div>
+        </div>
         <div className="vhero__scrim" />
         <motion.div className="vhero__glow" style={{ opacity: glow }} aria-hidden="true" />
 
         <h1 className="sr-only">Nonna, pizzaria de forno a lenha em {CIDADE}. Peça pelo WhatsApp.</h1>
 
         <Band p={p} range={[0, 0.3]} first className="vband--1">
-          <span className="vhero__eyebrow">Pizzaria de forno a lenha · {CIDADE}</span>
-          <p className="vhero__word" aria-hidden="true">
-            Nonna<span className="brand__dot" />
-          </p>
+          {(on) => (
+            <>
+              <span className="vhero__eyebrow">Pizzaria de forno a lenha · {CIDADE}</span>
+              <Lines as="p" className="vhero__word" lines={['Nonna']} show={on && ready} stagger={0.06} />
+            </>
+          )}
         </Band>
         <Band p={p} range={[0.33, 0.64]} className="vband--2">
-          <p className="vhero__big" aria-hidden="true">
-            A massa descansa.
-            <br />
-            <em>O forno faz o resto.</em>
-          </p>
+          {(on) => (
+            <Lines as="p" className="vhero__big" lines={['A massa descansa.', <em key="e">O forno faz o resto.</em>]} show={on} />
+          )}
         </Band>
         <Band p={p} range={[0.68, 1]} last className="vband--3">
-          <p className="vhero__big" aria-hidden="true">
-            Saiu do forno.
-            <br />
-            <em>Agora é com você.</em>
-          </p>
-          <div className="vhero__ctas">
-            <Magnetic className="btn btn--tomato" href={waLink()} target="_blank" rel="noopener">
-              <WaIcon /> Pedir no WhatsApp
-            </Magnetic>
-            <a className="btn btn--line" href="#cardapio">
-              Ver cardápio <span aria-hidden="true">↓</span>
-            </a>
-          </div>
+          {(on) => (
+            <>
+              <Lines as="p" className="vhero__big" lines={['Saiu do forno.', <em key="e">Agora é com você.</em>]} show={on} />
+              <motion.div
+                className="vhero__ctas"
+                animate={on ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 30, scale: 0.9 }}
+                transition={{ ...SPRING, delay: on ? 0.35 : 0 }}
+              >
+                <Magnetic className="btn btn--tomato" href={waLink()} target="_blank" rel="noopener">
+                  <WaIcon /> Pedir no WhatsApp
+                </Magnetic>
+                <a className="btn btn--line" href="#cardapio">
+                  Ver cardápio <span aria-hidden="true">↓</span>
+                </a>
+              </motion.div>
+            </>
+          )}
         </Band>
 
         <div className="vhero__foot" aria-hidden="true">

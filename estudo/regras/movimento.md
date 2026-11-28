@@ -16,5 +16,6 @@ tags: [regra, motion]
 8. Gravar a **direção do scroll** numa variável CSS para o layout reagir (menu some ao descer, aparece ao subir).
 9. **Texto que embaralha:** letras aleatórias que se resolvem na palavra certa, para UI em fonte mono (Active Theory).
 10. Sempre respeitar `prefers-reduced-motion`.
+11. **Marca divertida pede mola, não expo-out.** Em comida, cantina e marcas brincalhonas, o usuário rejeitou giros e desfoques e aprovou mola com quique (letras pulando, selos colando, coisas caindo). Ver [Pizzaria Nonna](../pizzaria-nonna.md).
 
 Related: [Stack de animação](../referencias/stack-de-animacao.md) · [Locomotive](../referencias/locomotive.md) · [Bolt: backgrounds interativos](../referencias/bolt-backgrounds-interativos.md) · [Performance](performance.md)

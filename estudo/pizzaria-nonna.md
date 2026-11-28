@@ -49,4 +49,13 @@ Pedido do usuário: "quando rola acontecem coisas diferentes", em Motion. Uma id
 - Texto sobre filmagem: scrim lateral + inferior e sombra de texto em 3 camadas; frases no lado calmo do quadro (parede do forno), nunca sobre a pizza.
 - No Playwright, `networkidle` nunca chega com o Blob de vídeo aberto: esperar `load`.
 
+## Versão 4: correção do usuário ("fonte e animações ficaram feias demais")
+
+O usuário rejeitou a Fraunces fina e as animações de giro/desfoque/expo-out. Escolheu a direção **cantina retrô encorpada** e, numa comparação de 10 fontes renderizadas lado a lado, marcou a **Bagel Fat One** (redonda e gorda) + DM Sans no texto.
+
+- Movimento passou a ser **mola com quique** (`stiffness ~420, damping ~16`), um sistema único: letras dos títulos pulam uma a uma, selos "colam" com tapa (escala 2.2 → 1), ingredientes-adesivo caem e quicam na pizza, cartões caem tortinhos, pizza nova cai do alto e quica, etiqueta de preço balança.
+- Saíram: giro de pizza ligado ao scroll, inclinação 3D, montagem em faixas, máscara circular, cartões empilhados, marquee por velocidade, desfoque nas entradas.
+- Fonte sem itálico real: `font-synthesis: none` e ênfase por cor (tomate), nunca itálico falso.
+- Lição: mostrar 3 direções (fonte + movimento juntos) e renderizar as fontes candidatas antes de escolher. O usuário decide olhando, não lendo nome de fonte.
+
 Related: [Stack de animação](referencias/stack-de-animacao.md) · [Movimento](regras/movimento.md) · [Cor e paleta](regras/cor-e-paleta.md) · [Fundo vivo e 3D](regras/fundo-vivo-e-3d.md)

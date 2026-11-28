@@ -7,34 +7,25 @@ import {
   useMotionValueEvent,
   useReducedMotion,
 } from 'motion/react'
-import { Lines, Fade, WaIcon } from './ui.jsx'
+import { Lines, Fade, WaIcon, Magnetic } from './ui.jsx'
 import { PIZZAS, waLink, img } from '../data.js'
 
 const brl = (v) => `R$ ${v}`
-const clamp = (v) => Math.max(-1, Math.min(1, v))
 
-/** Um card da vitrine: gira, cresce e acende ao passar pelo centro da tela. */
-function Card({ pz, i, x, reduce }) {
-  const ref = useRef(null)
-  // distância normalizada do centro da tela (-1 esquerda, 0 centro, 1 direita)
-  const d = useTransform(x, (v) => {
-    const el = ref.current
-    if (!el) return 1
-    const c = el.offsetLeft + el.offsetWidth / 2 + v - window.innerWidth / 2
-    return clamp(c / (window.innerWidth * 0.75))
-  })
-  const k = reduce ? 0 : 1
-  const rotate = useTransform(d, [-1, 0, 1], [-70 * k, 0, 70 * k])
-  const scale = useTransform(d, [-1, 0, 1], [1 - 0.3 * k, 1, 1 - 0.3 * k])
-  const nameX = useTransform(d, [-1, 1], [`${30 * k}%`, `${-30 * k}%`])
-  const info = useTransform(d, [-1, -0.35, 0, 0.35, 1], [0.25, 1, 1, 1, 0.25])
-
+/** Um card da vitrine: o ativo cresce com quique e a etiqueta de preço balança. */
+function Card({ pz, i, active, reduce }) {
+  const on = active === i
   return (
-    <article ref={ref} className="vcard" aria-label={pz.nome}>
-      <motion.span className="vcard__ghost" style={{ x: nameX }} aria-hidden="true">
+    <article className={`vcard ${on ? 'is-on' : ''}`} aria-label={pz.nome}>
+      <span className="vcard__ghost" aria-hidden="true">
         {pz.nome}
-      </motion.span>
-      <motion.div className="vcard__stage" style={{ rotate, scale }} data-cursor="Pedir ↗">
+      </span>
+      <motion.div
+        className="vcard__stage"
+        data-cursor="Pedir ↗"
+        animate={reduce ? {} : { scale: on ? 1 : 0.82, y: on ? 0 : 24 }}
+        transition={{ type: 'spring', stiffness: 320, damping: 12 }}
+      >
         <a href={waLink(`Oi, Nonna! Quero uma ${pz.nome} grande.`)} target="_blank" rel="noopener" tabIndex={-1}>
           <img
             {...img(pz.slug)}
@@ -45,8 +36,16 @@ function Card({ pz, i, x, reduce }) {
             height="820"
           />
         </a>
+        <motion.span
+          className="vcard__tag"
+          aria-hidden="true"
+          animate={reduce ? {} : { rotate: on ? [18, -10, 6, -3, 0] : 8 }}
+          transition={{ duration: 1.1, ease: 'easeOut' }}
+        >
+          {brl(pz.preco)}
+        </motion.span>
       </motion.div>
-      <motion.div className="vcard__info" style={{ opacity: info }}>
+      <motion.div className="vcard__info" animate={{ opacity: on ? 1 : 0.4 }} transition={{ duration: 0.3 }}>
         <span className="vcard__num">
           {String(i + 1).padStart(2, '0')} · {pz.nota}
         </span>
@@ -54,14 +53,14 @@ function Card({ pz, i, x, reduce }) {
         <p className="vcard__ing">{pz.ingredientes}</p>
         <div className="vcard__buy">
           <span className="vcard__price">{brl(pz.preco)}</span>
-          <a
+          <Magnetic
             className="btn btn--sm btn--tomato"
             href={waLink(`Oi, Nonna! Quero uma ${pz.nome} grande.`)}
             target="_blank"
             rel="noopener"
           >
             <WaIcon /> Pedir esta
-          </a>
+          </Magnetic>
         </div>
       </motion.div>
     </article>
@@ -121,7 +120,7 @@ export default function Cardapio() {
             </span>
           </div>
           {PIZZAS.map((pz, i) => (
-            <Card key={pz.slug} pz={pz} i={i} x={x} reduce={reduce} />
+            <Card key={pz.slug} pz={pz} i={i} active={active} reduce={reduce} />
           ))}
           <div className="vitrine__end">
             <p className="vitrine__end-t">

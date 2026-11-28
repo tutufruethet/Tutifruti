@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
-import { motion, useScroll, useTransform, useInView, animate, useReducedMotion } from 'motion/react'
+import { useInView, animate, useReducedMotion } from 'motion/react'
 import { Lines, Fade } from './ui.jsx'
 import Embers from './Embers.jsx'
+import Sticker from './Sticker.jsx'
 import { FORNO } from '../data.js'
 
 function Ticker({ valor, sufixo }) {
@@ -15,8 +16,9 @@ function Ticker({ valor, sufixo }) {
       return
     }
     const c = animate(0, valor, {
-      duration: 1.8,
-      ease: [0.16, 1, 0.3, 1],
+      type: 'spring',
+      stiffness: 60,
+      damping: 9,
       onUpdate: (v) => ref.current && (ref.current.textContent = Math.round(v)),
     })
     return () => c.stop()
@@ -29,37 +31,32 @@ function Ticker({ valor, sufixo }) {
   )
 }
 
-/** Seção escura que abre numa máscara circular conforme o scroll. */
+/** Seção escura do forno: brasa viva ao fundo, título pulando e números que passam do ponto e voltam. */
 export default function Forno() {
-  const ref = useRef(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 0.1'] })
-  const r = useTransform(scrollYProgress, [0, 1], [reduce ? 150 : 8, 150])
-  const clipPath = useTransform(r, (v) => `circle(${v}% at 50% 40%)`)
-
   return (
-    <section id="forno" className="forno-wrap" ref={ref}>
-      <motion.div className="forno" style={{ clipPath }}>
+    <section id="forno" className="forno-wrap">
+      <div className="forno">
         <Embers />
         <div className="forno__inner section">
           <div className="meta meta--light">
             <span>(04)</span> O forno
           </div>
-          <Lines as="h2" className="h2 h2--light" lines={['O forno faz', <span key="m"><em>metade</em> do</span>, 'trabalho.']} />
+          <Lines as="h2" className="h2 h2--light" lines={['O forno faz', <span key="m"><em>metade</em> do trabalho.</span>]} />
           <Fade as="p" className="lead lead--light" delay={0.2}>
             A outra metade é paciência. A massa descansa, a lenha esquenta o lastro e cada pizza entra sozinha, para
             sair com a borda pintada e o miolo leve.
           </Fade>
           <ul className="stats">
             {FORNO.map((s, i) => (
-              <Fade as="li" key={s.rotulo} className="stat" delay={0.1 + i * 0.08}>
+              <Fade as="li" key={s.rotulo} className="stat" delay={0.1 + i * 0.1}>
                 <Ticker valor={s.valor} sufixo={s.sufixo} />
                 <span className="stat__label">{s.rotulo}</span>
               </Fade>
             ))}
           </ul>
         </div>
-      </motion.div>
+        <Sticker className="forno__sticker" text="Lenha de verdade ✶ Fogo de verdade ✶ " center="°" tone="paper" rotate={8} delay={0.2} />
+      </div>
     </section>
   )
 }
