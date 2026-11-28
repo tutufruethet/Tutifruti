@@ -5,26 +5,29 @@ export const EASE = [0.16, 1, 0.3, 1]
 
 const canHover = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches
 
-/** Texto revelado por linha com máscara. */
+/** Texto revelado por linha com máscara. O bloco inteiro dispara o reveal (a máscara esconderia cada linha do observer). */
 export function Lines({ lines, as: Tag = 'span', delay = 0, className = '', inView = true }) {
   const reduce = useReducedMotion()
+  const M = motion[Tag] || motion.span
+  const trigger = inView
+    ? { initial: reduce ? false : 'hidden', whileInView: 'show', viewport: { once: true, amount: 0.15 } }
+    : { initial: reduce ? false : 'hidden', animate: 'show' }
   return (
-    <Tag className={className}>
+    <M className={className} {...trigger}>
       {lines.map((l, i) => (
         <span className="line" key={i}>
           <motion.span
             className="line__in"
-            initial={reduce ? false : { y: '110%' }}
-            {...(inView
-              ? { whileInView: { y: 0 }, viewport: { once: true, margin: '0px 0px -10% 0px' } }
-              : { animate: { y: 0 } })}
-            transition={{ duration: 1.1, ease: EASE, delay: delay + i * 0.08 }}
+            variants={{
+              hidden: { y: '110%' },
+              show: { y: 0, transition: { duration: 1.1, ease: EASE, delay: delay + i * 0.08 } },
+            }}
           >
             {l}
           </motion.span>
         </span>
       ))}
-    </Tag>
+    </M>
   )
 }
 

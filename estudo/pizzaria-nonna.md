@@ -23,4 +23,22 @@ Landing de pizzaria ([código](../pizzaria/README.md)) que aplica a [stack de an
 - Copy sem dados reais: tudo que é preço, horário ou número do forno fica em `data.js` marcado `CONFIRMAR`; depoimentos ficam fora até existirem.
 - Dribbble e Motionsites não abrem para leitura automática; 21st.dev, Magic UI e Não Codei abrem.
 
+## Versão 2: cada seção com um movimento de scroll
+
+Pedido do usuário: "quando rola acontecem coisas diferentes", em Motion. Uma ideia por seção, nunca a mesma duas vezes:
+
+| Seção | Movimento | Como |
+|---|---|---|
+| Hero | pizza gira e cresce, título abre para os lados, selo circular gira com o scroll | `useScroll` do hero → `useTransform` em rotate/scale/x |
+| Marquee | acelera, inverte e inclina com a velocidade do scroll | `useVelocity` + `useSpring` + `useAnimationFrame`, `wrap(-25,-50)` com 4 cópias |
+| Manifesto | pizza se monta em 7 faixas que chegam de cima e de baixo | mesma imagem como fundo de cada faixa, `background-size: 700%` |
+| Cardápio | vitrine horizontal fixa; cada pizza gira e cresce ao passar pelo centro, nome vazado atrás | seção com altura `100svh + largura extra`, `sticky` + `x` do progresso; distância ao centro via `offsetLeft` |
+| Como pedir | cartões que grudam e empilham, o de baixo encolhe e escurece | `position: sticky` em slots + `scale` pelo progresso |
+| Final | pizza sobe girando e solta uma fatia que estica o queijo; dá para puxar | ver abaixo |
+| Rodapé | letras do wordmark sobem uma a uma | uma faixa de progresso por letra |
+
+**Fatia que estica** (técnica da versão GSAP do usuário, reescrita em Motion): a fatia é a mesma foto com `clip-path` em cunha; o buraco é uma cunha cor de tábua; fios de queijo são curvas SVG (`viewBox 0 0 100 100`, `preserveAspectRatio="none"`, `vector-effect: non-scaling-stroke`) com ponto de controle puxado para baixo (gravidade). Foto em perspectiva pede a **elipse medida** da pizza em vez de um círculo. A área de toque é a própria cunha (`clip-path` no elemento que recebe o arraste), senão `touch-action: none` trava o scroll do celular.
+
+**Bug resolvido:** reveal por linha com `whileInView` em cada linha falha quando a linha está toda escondida pela máscara (o observer vê 0% visível). O bloco pai dispara, as linhas seguem por `variants`.
+
 Related: [Stack de animação](referencias/stack-de-animacao.md) · [Movimento](regras/movimento.md) · [Cor e paleta](regras/cor-e-paleta.md) · [Fundo vivo e 3D](regras/fundo-vivo-e-3d.md)

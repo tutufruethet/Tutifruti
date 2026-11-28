@@ -10,6 +10,7 @@ import ComoPedir from './components/ComoPedir.jsx'
 import Faq from './components/Faq.jsx'
 import Final from './components/Final.jsx'
 import FloatingCta from './components/FloatingCta.jsx'
+import Cursor from './components/Cursor.jsx'
 
 export default function App() {
   const [ready, setReady] = useState(false)
@@ -19,7 +20,7 @@ export default function App() {
       <Header />
       <main>
         <Hero ready={ready} />
-        <Marquee accent="Forno a lenha" />
+        <Marquee accent="Forno a lenha" double />
         <Manifesto />
         <Cardapio />
         <Forno />
@@ -28,6 +29,7 @@ export default function App() {
       </main>
       <Final />
       <FloatingCta />
+      <Cursor />
     </>
   )
 }

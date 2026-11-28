@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react'
 import { Lines, Magnetic, WaIcon, Fade } from './ui.jsx'
 import Marquee from './Marquee.jsx'
-import { CIDADE, ENDERECO, HORARIO, INSTAGRAM, waLink } from '../data.js'
+import SlicePizza from './SlicePizza.jsx'
+import { CIDADE, ENDERECO, HORARIO, INSTAGRAM, waLink, img } from '../data.js'
 
 function Clock() {
   const fmt = () =>
@@ -16,12 +18,56 @@ function Clock() {
   return <span>{t}</span>
 }
 
+/** Pizza que sobe girando e solta uma fatia que estica o queijo (dá pra puxar). */
+const GEO_NONNA = { cx: 49.5, cy: 42, rx: 47.5, ry: 41.5 }
+function RisingPizza({ target }) {
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target, offset: ['start end', 'end end'] })
+  const k = reduce ? 0 : 1
+  const y = useTransform(scrollYProgress, [0, 0.7], [`${60 * k}%`, '0%'])
+  const rotate = useTransform(scrollYProgress, [0, 0.7], [-160 * k, 0])
+  const scale = useTransform(scrollYProgress, [0, 0.7], [1 - 0.4 * k, 1])
+  const pull = useTransform(scrollYProgress, [0.55, 1], [0, 1])
+  return (
+    <motion.div className="final__pizza" style={{ y, rotate, scale }}>
+      <SlicePizza slug="nonna" geo={GEO_NONNA} a0={136} a1={180} progress={pull} rest={10} />
+      <span className="final__hint" aria-hidden="true">← Puxa uma fatia</span>
+    </motion.div>
+  )
+}
+
+/** Wordmark do rodapé: cada letra sobe num ritmo. */
+function FooterWord() {
+  const ref = useRef(null)
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] })
+  const letters = 'Nonna'.split('')
+  return (
+    <div ref={ref} className="footer__word" aria-hidden="true">
+      {letters.map((l, i) => (
+        <Letter key={i} l={l} i={i} p={scrollYProgress} reduce={reduce} />
+      ))}
+    </div>
+  )
+}
+function Letter({ l, i, p, reduce }) {
+  const y = useTransform(p, [i * 0.1, 0.55 + i * 0.1], [reduce ? '0%' : '105%', '0%'])
+  const r = useTransform(p, [i * 0.1, 0.55 + i * 0.1], [reduce ? 0 : (i % 2 ? 8 : -8), 0])
+  return (
+    <span className="footer__l">
+      <motion.span style={{ y, rotate: r }}>{l}</motion.span>
+    </span>
+  )
+}
+
 export default function Final() {
+  const sec = useRef(null)
   return (
     <>
-      <section className="final" aria-label="Fazer pedido">
+      <section ref={sec} className="final" aria-label="Fazer pedido">
         <Marquee big items={['Bora pedir?', 'Tá saindo do forno', 'Bora pedir?', 'Massa descansada']} accent="Bora pedir?" />
         <div className="final__inner section">
+          <RisingPizza target={sec} />
           <Lines as="h2" className="h2 final__title" lines={['Tá com fome?', <em key="e">A massa já tá pronta.</em>]} />
           <Fade className="final__cta" delay={0.15}>
             <Magnetic className="btn btn--tomato btn--xl" href={waLink()} target="_blank" rel="noopener">
@@ -65,9 +111,7 @@ export default function Final() {
             </p>
           </div>
         </div>
-        <div className="footer__word" aria-hidden="true">
-          Nonna
-        </div>
+        <FooterWord />
         <div className="footer__base">
           <span>© {new Date().getFullYear()} Nonna Pizzaria</span>
           <a href="#topo" className="ulink">

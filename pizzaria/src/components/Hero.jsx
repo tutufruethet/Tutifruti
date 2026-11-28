@@ -9,6 +9,7 @@ import {
   useReducedMotion,
 } from 'motion/react'
 import { EASE, Lines, Magnetic, WaIcon } from './ui.jsx'
+import Badge from './Badge.jsx'
 import { PIZZAS, CIDADE, HORARIO, BAIRROS, waLink, img } from '../data.js'
 
 export default function Hero({ ready }) {
@@ -36,11 +37,16 @@ export default function Hero({ ready }) {
     my.set((e.clientY - r.top) / r.height - 0.5)
   }
 
-  // Parallax no scroll.
+  // Saída no scroll: pizza gira e cresce, título se abre para os lados.
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const py = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '22%'])
-  const pr = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 18])
-  const ty = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '-18%'])
+  const k = reduce ? 0 : 1
+  const py = useTransform(scrollYProgress, [0, 1], ['0%', `${18 * k}%`])
+  const pr = useTransform(scrollYProgress, [0, 1], [0, 110 * k])
+  const ps = useTransform(scrollYProgress, [0, 1], [1, 1 + 0.25 * k])
+  const t1 = useTransform(scrollYProgress, [0, 0.8], ['0vw', `${-14 * k}vw`])
+  const t2 = useTransform(scrollYProgress, [0, 0.8], ['0vw', `${12 * k}vw`])
+  const bo = useTransform(scrollYProgress, [0, 0.45], [1, reduce ? 1 : 0])
+  const by = useTransform(scrollYProgress, [0, 0.6], ['0%', `${40 * k}%`])
 
   return (
     <section id="topo" className="hero" ref={ref} onPointerMove={onMove}>
@@ -48,11 +54,13 @@ export default function Hero({ ready }) {
         <span>(01)</span> Pizzaria de forno a lenha — {CIDADE}
       </div>
 
-      <motion.div className="hero__text" style={{ y: ty }}>
+      <div className="hero__text">
         <h1 className="hero__title">
           <span className="sr-only">Nonna, pizzaria de forno a lenha em {CIDADE}. </span>
-          {ready && <Lines lines={['Hoje tem']} inView={false} />}
-          <span className="line line--flavor" aria-live="polite">
+          <motion.span style={{ x: t1 }} className="hero__part">
+            {ready && <Lines lines={['Hoje tem']} inView={false} />}
+          </motion.span>
+          <motion.span style={{ x: t2 }} className="line line--flavor" aria-live="polite">
             <AnimatePresence mode="wait" initial={false}>
               {ready && (
                 <motion.em
@@ -67,9 +75,10 @@ export default function Hero({ ready }) {
                 </motion.em>
               )}
             </AnimatePresence>
-          </span>
+          </motion.span>
         </h1>
 
+        <motion.div style={{ opacity: bo, y: by }} className="hero__body-wrap">
         <motion.div
           className="hero__body"
           initial={reduce ? false : { opacity: 0, y: 20 }}
@@ -90,9 +99,11 @@ export default function Hero({ ready }) {
           </div>
           <p className="micro">Resposta na hora · Entrega em {BAIRROS}</p>
         </motion.div>
-      </motion.div>
+        </motion.div>
+      </div>
 
-      <motion.div className="hero__stage" style={{ y: py, rotate: pr }}>
+      <motion.div className="hero__stage" style={{ y: py, rotate: pr, scale: ps }} data-cursor="Pedir ↗">
+        <Badge className="hero__badge" />
         <motion.div
           className="hero__tilt"
           style={{ rotateX: rx, rotateY: ry }}
