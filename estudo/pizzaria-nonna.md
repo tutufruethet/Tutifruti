@@ -41,4 +41,12 @@ Pedido do usuário: "quando rola acontecem coisas diferentes", em Motion. Uma id
 
 **Bug resolvido:** reveal por linha com `whileInView` em cada linha falha quando a linha está toda escondida pela máscara (o observer vê 0% visível). O bloco pai dispara, as linhas seguem por `variants`.
 
+## Versão 3: hero de vídeo controlado pelo scroll (skill site-de-10k)
+
+- Vídeo de 6 s gerado no Higgsfield (imagem inicial GPT Image 2.6 a 2 créditos, usando a foto real como referência; vídeo MAGI-2 a 15 créditos). Seedance 2.5 custava 96 e Cinema Studio 78 pelo mesmo pedido: consultar o preço antes é grátis e vale.
+- Encode para scrub: `-g 8 -keyint_min 8`, largura 1600, crf 23 → 4 MB. Vídeo baixado inteiro como Blob (hospedagens sem Range travam o seek), seek com trava, tempo suavizado por rAF que descansa.
+- Celular, tablet em pé e reduced-motion recebem o quadro final parado (5 portões em `matchMedia`, reavaliados ao vivo).
+- Texto sobre filmagem: scrim lateral + inferior e sombra de texto em 3 camadas; frases no lado calmo do quadro (parede do forno), nunca sobre a pizza.
+- No Playwright, `networkidle` nunca chega com o Blob de vídeo aberto: esperar `load`.
+
 Related: [Stack de animação](referencias/stack-de-animacao.md) · [Movimento](regras/movimento.md) · [Cor e paleta](regras/cor-e-paleta.md) · [Fundo vivo e 3D](regras/fundo-vivo-e-3d.md)

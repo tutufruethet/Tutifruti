@@ -49,15 +49,14 @@ export default function Hero({ ready }) {
   const by = useTransform(scrollYProgress, [0, 0.6], ['0%', `${40 * k}%`])
 
   return (
-    <section id="topo" className="hero" ref={ref} onPointerMove={onMove}>
+    <section className="hero" ref={ref} onPointerMove={onMove} aria-label="Sabores de hoje">
       <div className="hero__meta hero__meta--tl">
-        <span>(01)</span> Pizzaria de forno a lenha — {CIDADE}
+        <span>(01)</span> Os sabores de hoje
       </div>
 
       <div className="hero__text">
-        <h1 className="hero__title">
-          <span className="sr-only">Nonna, pizzaria de forno a lenha em {CIDADE}. </span>
-          <motion.span style={{ x: t1 }} className="hero__part">
+        <h2 className="hero__title">
+                    <motion.span style={{ x: t1 }} className="hero__part">
             {ready && <Lines lines={['Hoje tem']} inView={false} />}
           </motion.span>
           <motion.span style={{ x: t2 }} className="line line--flavor" aria-live="polite">
@@ -76,7 +75,7 @@ export default function Hero({ ready }) {
               )}
             </AnimatePresence>
           </motion.span>
-        </h1>
+        </h2>
 
         <motion.div style={{ opacity: bo, y: by }} className="hero__body-wrap">
         <motion.div

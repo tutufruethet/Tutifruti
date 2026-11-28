@@ -14,12 +14,16 @@ export default function Header() {
   const { scrollY } = useScroll()
   const [hidden, setHidden] = useState(false)
   const [solid, setSolid] = useState(false)
+  const [dark, setDark] = useState(true)
   const [open, setOpen] = useState(false)
 
   useMotionValueEvent(scrollY, 'change', (y) => {
     const prev = scrollY.getPrevious() ?? 0
     setHidden(y > prev && y > 240 && !open)
-    setSolid(y > 40)
+    const vh = document.querySelector('.vhero')
+    const isDark = !!vh && y < vh.offsetHeight - 80
+    setDark(isDark)
+    setSolid(y > 40 && !isDark)
   })
 
   const close = () => setOpen(false)
@@ -27,7 +31,7 @@ export default function Header() {
   return (
     <>
       <motion.header
-        className={`header ${solid ? 'is-solid' : ''}`}
+        className={`header ${solid ? 'is-solid' : ''} ${dark && !open ? 'is-dark' : ''}`}
         animate={{ y: hidden ? '-110%' : 0 }}
         transition={{ duration: 0.6, ease: EASE }}
       >

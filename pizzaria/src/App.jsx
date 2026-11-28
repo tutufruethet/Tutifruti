@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Loader from './components/Loader.jsx'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
+import VideoHero from './components/VideoHero.jsx'
 import Marquee from './components/Marquee.jsx'
 import Manifesto from './components/Manifesto.jsx'
 import Cardapio from './components/Cardapio.jsx'
@@ -19,6 +20,7 @@ export default function App() {
       <Loader onDone={() => setReady(true)} />
       <Header />
       <main>
+        <VideoHero ready={ready} />
         <Hero ready={ready} />
         <Marquee accent="Forno a lenha" double />
         <Manifesto />

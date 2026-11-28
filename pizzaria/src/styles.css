@@ -1,4 +1,4 @@
-/* Nonna — 3 neutros + 1 acento, Fraunces × Inter Tight */
+/* Nonna: 3 neutros + 1 acento, Fraunces e Inter Tight */
 :root {
   --paper: #f3ede3;
   --ink: #1b1511;
@@ -22,6 +22,9 @@
 }
 html {
   -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--mute) var(--paper);
+  accent-color: var(--tomato);
+  caret-color: var(--tomato);
 }
 body {
   margin: 0;
@@ -236,6 +239,21 @@ ul {
   background: var(--paper);
   border-color: var(--line);
 }
+.header.is-dark {
+  color: var(--paper);
+  text-shadow: 0 1px 2px rgb(20 12 6 / 0.85), 0 4px 18px rgb(20 12 6 / 0.6);
+}
+.header.is-dark .btn {
+  text-shadow: none;
+}
+.header.is-dark .btn--ink {
+  background: var(--paper);
+  color: var(--ink);
+}
+.header.is-dark .btn--ink:hover {
+  background: var(--tomato);
+  color: var(--paper);
+}
 .brand {
   font: italic 400 1.75rem/1 var(--serif);
   letter-spacing: -0.03em;
@@ -316,6 +334,169 @@ ul {
   font: 400 12px var(--sans);
   letter-spacing: 0.08em;
   color: var(--mute);
+}
+
+/* ---------- hero de vídeo (scroll controla o vídeo) ---------- */
+.vhero {
+  --tshadow: 0 1px 2px rgb(20 12 6 / 0.9), 0 3px 12px rgb(20 12 6 / 0.7), 0 10px 44px rgb(20 12 6 / 0.75);
+  position: relative;
+  height: 420vh;
+  background: var(--ink);
+  color: var(--paper);
+}
+.vhero__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.vhero__media {
+  position: absolute;
+  inset: 0;
+}
+.vhero__poster,
+.vhero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-size: cover;
+  background-position: center;
+}
+.vhero__video {
+  opacity: 0;
+  transform: translateZ(0);
+  transition: opacity 0.9s var(--ease);
+}
+.vhero__video.is-ready {
+  opacity: 1;
+}
+.vhero__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(22 14 9 / 0.82) 0%, rgb(22 14 9 / 0.5) 34%, rgb(22 14 9 / 0) 60%),
+    linear-gradient(0deg, rgb(22 14 9 / 0.7) 0%, rgb(22 14 9 / 0) 30%);
+}
+.vhero__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(60% 50% at 78% 70%, rgb(255 120 40 / 0.22), transparent 70%);
+}
+.vband {
+  position: absolute;
+  left: var(--gutter);
+  top: 50%;
+  translate: 0 -50%;
+  max-width: min(46rem, 54vw);
+  text-shadow: var(--tshadow);
+}
+.vband .btn {
+  text-shadow: none;
+}
+.vhero__eyebrow {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(243 237 227 / 0.78);
+  margin-bottom: 1.25rem;
+}
+.vhero__word {
+  display: flex;
+  align-items: flex-start;
+  font: italic 400 clamp(6rem, 17vw, 16rem) / 0.8 var(--serif);
+  letter-spacing: -0.05em;
+}
+.vhero__word .brand__dot {
+  width: 0.09em;
+  height: 0.09em;
+  margin: 0.08em 0 0 0.04em;
+}
+.vhero__big {
+  font: 300 clamp(3rem, 6.2vw, 6.25rem) / 0.95 var(--serif);
+  letter-spacing: -0.035em;
+  font-variation-settings: 'opsz' 144;
+}
+.vhero__big em,
+.vhero__title em {
+  font-style: italic;
+  font-weight: 400;
+}
+.vhero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 2.25rem;
+}
+.btn--line {
+  border: 1px solid rgb(243 237 227 / 0.45);
+  color: var(--paper);
+}
+.btn--line:hover {
+  border-color: var(--paper);
+}
+.vhero__foot {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 1.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(243 237 227 / 0.72);
+}
+.vring {
+  width: 34px;
+  height: 34px;
+  color: var(--paper);
+}
+.vhero--static {
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+}
+.vhero__still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% center;
+}
+.vhero__static-in {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(2.5rem, 8vh, 5rem);
+  max-width: 40rem;
+  text-shadow: var(--tshadow);
+}
+.vhero__static-in .btn {
+  text-shadow: none;
+}
+.vhero__title {
+  font: 300 clamp(2.7rem, 11vw, 6rem) / 0.95 var(--serif);
+  letter-spacing: -0.035em;
+}
+.vhero__hours {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(243 237 227 / 0.75);
+}
+.vhero--static .vhero__scrim {
+  background:
+    linear-gradient(0deg, rgb(22 14 9 / 0.92) 0%, rgb(22 14 9 / 0.55) 45%, rgb(22 14 9 / 0.1) 75%),
+    linear-gradient(90deg, rgb(22 14 9 / 0.45) 0%, rgb(22 14 9 / 0) 60%);
 }
 
 /* ---------- hero ---------- */
@@ -977,12 +1158,14 @@ ul {
   height: 10px;
   margin: -5px 0 0 -5px;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--paper);
+  mix-blend-mode: difference;
   pointer-events: none;
   transition: background-color 0.3s var(--ease);
 }
 .cursor.has-label {
   background: transparent;
+  mix-blend-mode: normal;
 }
 .cursor__label {
   position: absolute;
@@ -1372,4 +1555,10 @@ ul {
   *::after {
     transition-duration: 0.01ms !important;
   }
+}
+
+.vband--2,
+.vband--3 {
+  top: clamp(6rem, 15vh, 9rem);
+  translate: none;
 }

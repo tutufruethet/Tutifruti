@@ -8,7 +8,9 @@ export default function FloatingCta() {
   const { scrollY, scrollYProgress } = useScroll()
   const [show, setShow] = useState(false)
   useMotionValueEvent(scrollY, 'change', (y) => {
-    setShow(y > window.innerHeight * 0.85 && scrollYProgress.get() < 0.9)
+    const vh = document.querySelector('.vhero')
+    const start = vh ? vh.offsetHeight - window.innerHeight * 0.4 : window.innerHeight * 0.85
+    setShow(y > start && scrollYProgress.get() < 0.9)
   })
   return (
     <>
