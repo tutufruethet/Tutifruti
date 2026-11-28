@@ -3,18 +3,14 @@ import { motion, useScroll, useTransform, useMotionValueEvent, useReducedMotion 
 import { EASE, SPRING, Lines, Magnetic, WaIcon } from './ui.jsx'
 import { CIDADE, HORARIO, waLink } from '../data.js'
 
-const VIDEO = 'video/hero-scrub.mp4'
-const POSTER = 'video/hero-poster.jpg'
+// Tela em pé (celular, painel estreito) recebe o corte vertical, mais leve e com keyframes mais densos.
+const tall = () => typeof window !== 'undefined' && window.matchMedia('(max-aspect-ratio: 1/1)').matches
+const VIDEO = () => (tall() ? 'video/hero-scrub-m.mp4' : 'video/hero-scrub.mp4')
+const POSTER = () => (tall() ? 'video/hero-poster-m.jpg' : 'video/hero-poster.jpg')
 const ENDING = 'video/hero-ending.jpg'
 
-// Quem recebe a foto parada no lugar do vídeo (os cinco portões da skill site-de-10k).
-const GATES = [
-  '(max-width: 720px)',
-  '(orientation: portrait) and (max-width: 1024px)',
-  '(orientation: portrait) and (pointer: coarse)',
-  '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)',
-  '(prefers-reduced-motion: reduce)',
-]
+// O vídeo de scroll roda em qualquer tela; só quem pediu menos movimento recebe a foto parada.
+const GATES = ['(prefers-reduced-motion: reduce)']
 const gated = () => GATES.some((q) => window.matchMedia(q).matches)
 
 function useGate() {
@@ -63,7 +59,7 @@ export default function VideoHero({ ready }) {
       setState('loading')
       try {
         let watchdog = setTimeout(() => ctrl.abort(), 20000)
-        const res = await fetch(VIDEO, { signal: ctrl.signal, priority: 'low' })
+        const res = await fetch(VIDEO(), { signal: ctrl.signal, priority: 'low' })
         if (!res.ok) throw new Error('video')
         const total = Number(res.headers.get('Content-Length')) || 6e6
         const reader = res.body.getReader()
@@ -84,6 +80,10 @@ export default function VideoHero({ ready }) {
         const v = video.current
         v.src = url
         v.load()
+        // iOS só decodifica quadros depois de um play; vídeo mudo pode tocar sem toque.
+        v.play()
+          .then(() => v.pause())
+          .catch(() => {})
         v.addEventListener(
           'canplay',
           () => {
@@ -99,7 +99,7 @@ export default function VideoHero({ ready }) {
     // O pôster ganha a corrida de banda: o vídeo só começa depois dele.
     const img = new Image()
     img.onload = img.onerror = start
-    img.src = POSTER
+    img.src = POSTER()
     return () => {
       cancel = true
       ctrl.abort()
@@ -198,7 +198,7 @@ export default function VideoHero({ ready }) {
     <section id="topo" ref={sec} className="vhero" aria-label="Nonna, pizzaria de forno a lenha">
       <div className="vhero__stage">
         <div className="vhero__media">
-          <div className="vhero__poster" style={{ backgroundImage: `url(${POSTER})` }} />
+          <div className="vhero__poster" style={{ backgroundImage: `url(${POSTER()})` }} />
           <video
             ref={video}
             className={`vhero__video ${state === 'ready' ? 'is-ready' : ''}`}

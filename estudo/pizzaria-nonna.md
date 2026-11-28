@@ -58,4 +58,12 @@ O usuário rejeitou a Fraunces fina e as animações de giro/desfoque/expo-out. 
 - Fonte sem itálico real: `font-synthesis: none` e ênfase por cor (tomate), nunca itálico falso.
 - Lição: mostrar 3 direções (fonte + movimento juntos) e renderizar as fontes candidatas antes de escolher. O usuário decide olhando, não lendo nome de fonte.
 
+## Versão 5: vídeo de scroll em todas as telas
+
+O usuário pediu "o vídeo como hero, de scroll" porque via só a foto parada: os portões da site-de-10k (largura < 720px, retrato) cortavam o vídeo no celular e no painel estreito do Claude. Agora só `prefers-reduced-motion` recebe a foto.
+
+- Tela em pé (`max-aspect-ratio: 1/1`) carrega um corte vertical 3:4 (720×960, `-g 4`, 2,5 MB) focado na pizza; frases no alto sobre o fogo com escurecimento de cima para baixo.
+- iOS: `play().then(pause)` logo depois do `load()` para o vídeo decodificar quadros antes do primeiro seek.
+- Cartão girado em largura total vaza alguns px na lateral: `overflow-x: clip` na seção.
+
 Related: [Stack de animação](referencias/stack-de-animacao.md) · [Movimento](regras/movimento.md) · [Cor e paleta](regras/cor-e-paleta.md) · [Fundo vivo e 3D](regras/fundo-vivo-e-3d.md)

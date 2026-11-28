@@ -1567,3 +1567,41 @@ ul {
   top: clamp(6rem, 15vh, 9rem);
   translate: none;
 }
+
+/* vídeo de scroll em tela em pé: frases no alto, sobre o fogo */
+@media (max-aspect-ratio: 1/1) {
+  .vhero {
+    height: 360vh;
+  }
+  .vhero__scrim {
+    background:
+      linear-gradient(180deg, rgb(22 14 9 / 0.88) 0%, rgb(22 14 9 / 0.55) 34%, rgb(22 14 9 / 0) 58%),
+      linear-gradient(0deg, rgb(22 14 9 / 0.55) 0%, rgb(22 14 9 / 0) 22%);
+  }
+  .vband,
+  .vband--2,
+  .vband--3 {
+    top: clamp(5.5rem, 12vh, 7rem);
+    translate: none;
+    right: var(--gutter);
+    max-width: none;
+  }
+  .vhero__word {
+    font-size: clamp(4.5rem, 24vw, 8rem);
+  }
+  .vhero__big {
+    font-size: clamp(2.3rem, 10vw, 3.6rem);
+  }
+  .vhero__ctas .btn {
+    flex: 1 1 auto;
+  }
+}
+
+.pedir {
+  overflow-x: clip;
+}
+@media (max-width: 900px) {
+  .steps {
+    padding-inline: 0.6rem;
+  }
+}
