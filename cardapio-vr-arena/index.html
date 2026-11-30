@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cardápio VR Arena</title>
+<style>
+:root{--bg:#0a0805;--gold:#e8b84a}
+*{margin:0;box-sizing:border-box}
+html,body{height:100%;background:var(--bg);color:var(--gold);font-family:system-ui,sans-serif;overflow:hidden}
+.tabs{position:fixed;top:0;left:0;right:0;display:flex;gap:8px;justify-content:center;padding:10px;z-index:2;background:linear-gradient(#0a0805,#0a080500)}
+.tabs button{background:#1a140a;color:var(--gold);border:1px solid #e8b84a66;border-radius:99px;padding:8px 18px;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--gold);color:#111}
+.slider{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slider::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;overflow-y:auto;display:flex;justify-content:center;padding:56px 0 40px}
+.slide img{width:100%;max-width:720px;height:auto;align-self:flex-start}
+.dica{position:fixed;bottom:12px;left:0;right:0;text-align:center;font-size:13px;opacity:.7;pointer-events:none}
+</style></head><body>
+<nav class="tabs"><button class="on" data-i="0">Comidas</button><button data-i="1">Bebidas</button></nav>
+<main class="slider" id="s">
+<section class="slide"><img src="comidas.jpg" alt="Cardápio de comidas VR Arena Janga"></section>
+<section class="slide"><img src="bebidas.jpg" alt="Cardápio de bebidas VR Arena Janga"></section>
+</main>
+<div class="dica">← arraste pro lado →</div>
+<script>
+const s=document.getElementById('s'),b=[...document.querySelectorAll('.tabs button')];
+b.forEach(x=>x.onclick=()=>s.scrollTo({left:s.clientWidth*x.dataset.i,behavior:'smooth'}));
+s.addEventListener('scroll',()=>{const i=Math.round(s.scrollLeft/s.clientWidth);b.forEach((x,j)=>x.classList.toggle('on',i==j))});
+</script></body></html>
