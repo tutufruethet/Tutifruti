@@ -12,6 +12,13 @@ html,body{height:100%;background:var(--bg);color:var(--gold);font-family:system-
 .slider::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:center;overflow-y:auto;display:flex;justify-content:center;padding:56px 0 40px}
 .slide img{width:100%;max-width:720px;height:auto;align-self:flex-start}
+.slide img{cursor:zoom-in}
+#z{position:fixed;inset:0;background:#000;z-index:5;display:none;overflow:auto;touch-action:pan-x pan-y pinch-zoom}
+#z.on{display:block}
+#z img{display:block;width:100%;max-width:none}
+.zb{position:fixed;z-index:6;display:none;gap:8px;right:12px;top:12px}
+#z.on~.zb{display:flex}
+.zb button{width:44px;height:44px;border-radius:50%;border:1px solid #e8b84a88;background:#1a140acc;color:var(--gold);font-size:22px;font-weight:700}
 .dica{position:fixed;bottom:12px;left:0;right:0;text-align:center;font-size:13px;opacity:.7;pointer-events:none}
 </style></head><body>
 <nav class="tabs"><button class="on" data-i="0">Comidas</button><button data-i="1">Bebidas</button></nav>
@@ -19,9 +26,17 @@ html,body{height:100%;background:var(--bg);color:var(--gold);font-family:system-
 <section class="slide"><img src="comidas.jpg" alt="Cardápio de comidas VR Arena Janga"></section>
 <section class="slide"><img src="bebidas.jpg" alt="Cardápio de bebidas VR Arena Janga"></section>
 </main>
-<div class="dica">← arraste pro lado →</div>
+<div id="z"><img id="zi" alt=""></div>
+<div class="zb"><button id="zm" aria-label="Diminuir">−</button><button id="zp" aria-label="Ampliar">+</button><button id="zx" aria-label="Fechar">✕</button></div>
+<div class="dica">← arraste pro lado · toque pra ampliar →</div>
 <script>
 const s=document.getElementById('s'),b=[...document.querySelectorAll('.tabs button')];
 b.forEach(x=>x.onclick=()=>s.scrollTo({left:s.clientWidth*x.dataset.i,behavior:'smooth'}));
 s.addEventListener('scroll',()=>{const i=Math.round(s.scrollLeft/s.clientWidth);b.forEach((x,j)=>x.classList.toggle('on',i==j))});
+const z=document.getElementById('z'),zi=document.getElementById('zi');let k=1;
+function set(n,cx,cy){const r=z.getBoundingClientRect();cx??=r.width/2;cy??=r.height/2;const fx=(z.scrollLeft+cx)/zi.offsetWidth,fy=(z.scrollTop+cy)/zi.offsetHeight;k=Math.min(4,Math.max(1,n));zi.style.width=k*100+'%';z.scrollLeft=fx*zi.offsetWidth-cx;z.scrollTop=fy*zi.offsetHeight-cy}
+document.querySelectorAll('.slide img').forEach(i=>i.onclick=()=>{zi.src=i.src;zi.alt=i.alt;z.classList.add('on');set(1)});
+zp.onclick=()=>set(k+.75);zm.onclick=()=>set(k-.75);zx.onclick=()=>z.classList.remove('on');
+zi.ondblclick=e=>set(k>1?1:2.5,e.clientX,e.clientY);
+addEventListener('keydown',e=>e.key=='Escape'&&z.classList.remove('on'));
 </script></body></html>
