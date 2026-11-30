@@ -16,5 +16,6 @@ tags: [regra, motion]
 8. Gravar a **direção do scroll** numa variável CSS para o layout reagir (menu some ao descer, aparece ao subir).
 9. **Texto que embaralha:** letras aleatórias que se resolvem na palavra certa, para UI em fonte mono (Active Theory).
 10. Sempre respeitar `prefers-reduced-motion`.
+11. **Objeto em camadas: cada peça se apresenta.** Só separar as camadas no scroll ficou fraco (correção do usuário no site Skizzes). Melhor: cada camada vem ao centro grande, "posa" (giro lento + respiro), com palavra gigante em contorno atrás e legenda; as outras apagam a 7%. Depois volta e a próxima entra.
 
 Related: [Locomotive](../referencias/locomotive.md) · [Bolt: backgrounds interativos](../referencias/bolt-backgrounds-interativos.md) · [Performance](performance.md)

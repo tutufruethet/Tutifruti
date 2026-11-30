@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skizzes — Smash burger. Ouça o chiado.</title>
+<meta name="description" content="Skizzes: smash burger prensado na chapa quente até a borda estalar. Peça pelo WhatsApp.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-1200.webp" imagesrcset="img/hero-600.webp 600w, img/hero-1200.webp 1200w" imagesizes="(max-width: 700px) 100vw, 60vw">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#cardapio">Pular para o cardápio</a>
+
+<div class="loader" aria-hidden="true">
+  <span class="loader__count">0</span>
+  <span class="loader__label">esquentando a chapa</span>
+</div>
+
+<div class="cursor" aria-hidden="true"><span>Pedir</span></div>
+
+<header class="nav">
+  <a href="#topo" class="nav__logo" aria-label="Skizzes, início">SKIZZES<sup>®</sup></a>
+  <nav aria-label="Principal">
+    <ul class="nav__links">
+      <li><a href="#anatomia">Anatomia</a></li>
+      <li><a href="#combo">Combo</a></li>
+      <li><a href="#cardapio">Cardápio</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+  <a class="btn btn--sm js-wa magnetic" href="#" data-msg="Oi Skizzes! Quero fazer um pedido.">Pedir agora</a>
+</header>
+
+<main id="topo">
+
+<!-- 1 HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <canvas class="hero__embers" aria-hidden="true"></canvas>
+  <div class="hero__meta meta">
+    <span>(01) Smash burger</span>
+    <span>Chapa a 230°C</span>
+    <span class="hide-sm">Aberto hoje 18h–23h</span>
+  </div>
+  <h1 id="hero-title" class="hero__title display">
+    <span class="line"><span class="split">Ouça o</span></span>
+    <span class="line"><span class="split">chiado<em>.</em></span></span>
+  </h1>
+  <figure class="hero__burger">
+    <img src="img/hero-1200.webp" srcset="img/hero-600.webp 600w, img/hero-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 60vw" width="1200" height="800" alt="Classic Sizzle: dois smash com queijo derretido, tomate e alface no pão brioche com gergelim" fetchpriority="high">
+  </figure>
+  <div class="hero__foot">
+    <p class="hero__sub">Carne prensada na chapa quente até a borda estalar. Queijo que escorre, pão selado na manteiga. Do chiado até a sua porta.</p>
+    <div class="hero__cta">
+      <a class="btn js-wa magnetic" href="#" data-msg="Oi Skizzes! Quero pedir um Classic Sizzle.">Peça agora <span aria-hidden="true">↗</span></a>
+      <small>Pedido pelo WhatsApp • resposta em minutos</small>
+    </div>
+    <canvas class="wave" aria-hidden="true"></canvas>
+  </div>
+  <span class="hero__scroll meta" aria-hidden="true">Role ↓</span>
+</section>
+
+<!-- marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Tsss — Crack — <b>Sizzle</b> — Smash — Tsss — Crack — <b>Sizzle</b> — Smash — </span>
+    <span>Tsss — Crack — <b>Sizzle</b> — Smash — Tsss — Crack — <b>Sizzle</b> — Smash — </span>
+  </div>
+</div>
+
+<!-- DOR -->
+<section class="pain">
+  <p class="meta">(02) O problema</p>
+  <p class="pain__text reveal-words">Burger de delivery que chega murcho, pão encharcado, carne cinza sem gosto de chapa. Você paga caro e come triste. A Skizzes nasceu pra acabar com isso: se não chiou, não sai.</p>
+</section>
+
+<!-- 2 ANATOMIA -->
+<section class="anatomy" id="anatomia" aria-labelledby="anat-title">
+  <div class="anatomy__pin">
+    <div class="anatomy__head">
+      <p class="meta">(03) Anatomia do chiado</p>
+      <h2 id="anat-title" class="display display--md">Cinco camadas.<br>Zero enrolação.</h2>
+    </div>
+    <div class="anat-words" aria-hidden="true">
+      <span data-w="0">Base</span><span data-w="1">Smash</span><span data-w="2">Cheddar</span><span data-w="3">Frescor</span><span data-w="4">Brioche</span>
+    </div>
+    <div class="stack stack--explode" data-stack>
+      <div class="shadow" aria-hidden="true"></div>
+      <img class="layer l-paob" data-i="0" src="img/pao-baixo-600.webp" srcset="img/pao-baixo-600.webp 600w, img/pao-baixo-1200.webp 1200w" sizes="(max-width:700px) 60vw, 34vw" width="1200" height="422" alt="Pão de baixo com molho" loading="lazy">
+      <img class="layer l-carne" data-i="1" src="img/carne-600.webp" srcset="img/carne-600.webp 600w, img/carne-1200.webp 1200w" sizes="(max-width:700px) 60vw, 34vw" width="1200" height="469" alt="Dois smash burgers" loading="lazy">
+      <img class="layer l-queijo" data-i="2" src="img/queijo-600.webp" srcset="img/queijo-600.webp 600w, img/queijo-1200.webp 1200w" sizes="(max-width:700px) 60vw, 34vw" width="1200" height="320" alt="Queijo derretido" loading="lazy">
+      <img class="layer l-salada" data-i="3" src="img/salada-600.webp" srcset="img/salada-600.webp 600w, img/salada-1200.webp 1200w" sizes="(max-width:700px) 60vw, 34vw" width="1200" height="344" alt="Alface e tomate" loading="lazy">
+      <img class="layer l-paoc" data-i="4" src="img/pao-cima-600.webp" srcset="img/pao-cima-600.webp 600w, img/pao-cima-1200.webp 1200w" sizes="(max-width:700px) 60vw, 34vw" width="1200" height="512" alt="Pão brioche com gergelim" loading="lazy">
+    </div>
+    <ol class="captions">
+      <li data-c="4"><span>05</span><strong>Brioche com gergelim</strong>Selado na manteiga. Brilha, não esfarela.</li>
+      <li data-c="3"><span>04</span><strong>Alface e tomate</strong>Cortados no dia. Crocância gelada contra a carne quente.</li>
+      <li data-c="2"><span>03</span><strong>Cheddar que escorre</strong>Derrete na chapa, em cima da carne. Nunca no micro-ondas.</li>
+      <li data-c="1"><span>02</span><strong>Smash duplo</strong>Prensado a 230°C. Borda crocante, miolo suculento.</li>
+      <li data-c="0"><span>01</span><strong>Base com molho da casa</strong>Pão tostado que segura o molho sem encharcar.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="benefits">
+  <p class="meta">(04) Por que chia diferente</p>
+  <ul class="benefits__list">
+    <li><span>↳</span>Chega com a borda ainda crocante: embalagem com respiro, sem vapor.</li>
+    <li><span>↳</span>Você sente gosto de chapa, não de estufa: cada carne é prensada na hora.</li>
+    <li><span>↳</span>Mata a fome de verdade: dois smash em todo Classic.</li>
+    <li><span>↳</span>Pedido em 30 segundos pelo WhatsApp, sem app e sem cadastro.</li>
+  </ul>
+</section>
+
+<!-- 3 COMBO -->
+<section class="combo" id="combo" aria-labelledby="combo-title">
+  <div class="combo__stage" aria-hidden="true">
+    <img class="combo__img combo__shake" data-speed="-0.25" src="img/milkshake-600.webp" srcset="img/milkshake-600.webp 600w, img/milkshake-1200.webp 1200w" sizes="(max-width:700px) 70vw, 34vw" width="1200" height="800" alt="" loading="lazy">
+    <img class="combo__img combo__burger" data-speed="0.12" src="img/hero-600.webp" srcset="img/hero-600.webp 600w, img/hero-1200.webp 1200w" sizes="(max-width:700px) 90vw, 46vw" width="1200" height="800" alt="" loading="lazy">
+    <img class="combo__img combo__fries" data-speed="0.4" src="img/batata-600.webp" srcset="img/batata-600.webp 600w, img/batata-1200.webp 1200w" sizes="(max-width:700px) 70vw, 32vw" width="1200" height="800" alt="" loading="lazy">
+  </div>
+  <div class="combo__copy">
+    <p class="meta">(05) Combo Chiado Completo</p>
+    <h2 id="combo-title" class="display display--md">Burger. Batata.<br>Shake. <em>Pronto.</em></h2>
+    <ul class="combo__items">
+      <li>Classic Sizzle <s>R$ 24,99</s></li>
+      <li>Batata Skizzes média <s>R$ 14,90</s></li>
+      <li>Milkshake de morango <s>R$ 16,90</s></li>
+    </ul>
+    <p class="combo__price"><span class="combo__from">Separado R$ 56,79 · no combo</span><span class="price">R$ <b data-count="44.90">44,90</b></span></p>
+    <a class="btn js-wa magnetic" href="#" data-msg="Oi Skizzes! Quero o Combo Chiado Completo (R$ 44,90).">Quero o combo <span aria-hidden="true">↗</span></a>
+    <small class="micro">Você economiza R$ 11,89 • Shake pode virar refri</small>
+  </div>
+</section>
+
+<!-- 4 CARDÁPIO -->
+<section class="menu" id="cardapio" aria-labelledby="menu-title">
+  <div class="menu__head">
+    <p class="meta">(06) Cardápio</p>
+    <h2 id="menu-title" class="display display--md">Escolha o seu barulho.</h2>
+  </div>
+  <ul class="menu__list">
+    <li class="dish">
+      <figure class="dish__img"><img src="img/hero-600.webp" srcset="img/hero-600.webp 600w, img/hero-1200.webp 1200w" sizes="(max-width:700px) 90vw, 40vw" width="1200" height="800" alt="Classic Sizzle" loading="lazy"></figure>
+      <div class="dish__info">
+        <span class="dish__n">01</span>
+        <h3>Classic Sizzle</h3>
+        <p>Smash duplo, cheddar, tomate, alface e molho da casa no brioche. O que começou tudo.</p>
+      </div>
+      <div class="dish__buy"><span class="dish__price">R$ 24,99</span><a class="btn btn--line js-wa" href="#" data-msg="Oi Skizzes! Quero um Classic Sizzle (R$ 24,99).">Pedir <span aria-hidden="true">↗</span></a></div>
+    </li>
+    <li class="dish">
+      <figure class="dish__img"><img src="img/bacon-600.webp" srcset="img/bacon-600.webp 600w, img/bacon-1200.webp 1200w" sizes="(max-width:700px) 90vw, 40vw" width="1200" height="800" alt="Bacon Crackle" loading="lazy"></figure>
+      <div class="dish__info">
+        <span class="dish__n">02</span>
+        <h3>Bacon Crackle</h3>
+        <p>Smash duplo, cheddar em dobro, bacon que estala e cebola caramelizada no gergelim preto.</p>
+      </div>
+      <div class="dish__buy"><span class="dish__price">R$ 34,90</span><a class="btn btn--line js-wa" href="#" data-msg="Oi Skizzes! Quero um Bacon Crackle (R$ 34,90).">Pedir <span aria-hidden="true">↗</span></a></div>
+    </li>
+    <li class="dish">
+      <figure class="dish__img"><img src="img/frango-600.webp" srcset="img/frango-600.webp 600w, img/frango-1200.webp 1200w" sizes="(max-width:700px) 90vw, 40vw" width="1200" height="800" alt="Hot Chick" loading="lazy"></figure>
+      <div class="dish__info">
+        <span class="dish__n">03</span>
+        <h3>Hot Chick</h3>
+        <p>Frango empanado crocante, glaze picante, jalapeño e coleslaw cremosa pra apagar o fogo.</p>
+      </div>
+      <div class="dish__buy"><span class="dish__price">R$ 34,90</span><a class="btn btn--line js-wa" href="#" data-msg="Oi Skizzes! Quero um Hot Chick (R$ 34,90).">Pedir <span aria-hidden="true">↗</span></a></div>
+    </li>
+  </ul>
+</section>
+
+<!-- PROVA SOCIAL -->
+<section class="proof" aria-labelledby="proof-title">
+  <p class="meta">(07) Quem já ouviu</p>
+  <h2 id="proof-title" class="visually-hidden">Depoimentos</h2>
+  <div class="proof__stats">
+    <div><b data-count="230">230</b><span>°C na chapa</span></div>
+    <div><b data-count="2">2</b><span>smash por burger</span></div>
+    <div><b data-count="30">30</b><span>segundos pra pedir</span></div>
+  </div>
+  <ul class="quotes">
+    <li><blockquote>“Chegou com a borda crocante. Em delivery. Eu não sabia que isso era possível.”</blockquote><cite>Marina T. · pediu o Classic Sizzle</cite></li>
+    <li><blockquote>“O Bacon Crackle faz barulho mesmo. Meu cachorro olhou.”</blockquote><cite>Rafael M. · pediu o Bacon Crackle</cite></li>
+    <li><blockquote>“Picante na medida, a coleslaw salva. Já pedi três vezes essa semana.”</blockquote><cite>Júlia S. · pediu o Hot Chick</cite></li>
+  </ul>
+  <p class="disclaimer">Skizzes é uma marca fictícia de portfólio. Depoimentos ilustrativos.</p>
+</section>
+
+<!-- 5 MONTE (clímax) -->
+<section class="build" aria-labelledby="build-title">
+  <div class="build__pin">
+    <h2 id="build-title" class="build__title display" aria-label="Monte o seu">
+      <span>Monte</span><span>o seu.</span>
+    </h2>
+    <div class="stack stack--build" data-stack>
+      <div class="shadow" aria-hidden="true"></div>
+      <img class="layer l-paob" src="img/pao-baixo-600.webp" srcset="img/pao-baixo-600.webp 600w, img/pao-baixo-1200.webp 1200w" sizes="(max-width:700px) 72vw, 36vw" width="1200" height="422" alt="" loading="lazy">
+      <img class="layer l-carne" src="img/carne-600.webp" srcset="img/carne-600.webp 600w, img/carne-1200.webp 1200w" sizes="(max-width:700px) 72vw, 36vw" width="1200" height="469" alt="" loading="lazy">
+      <img class="layer l-queijo" src="img/queijo-600.webp" srcset="img/queijo-600.webp 600w, img/queijo-1200.webp 1200w" sizes="(max-width:700px) 72vw, 36vw" width="1200" height="320" alt="" loading="lazy">
+      <img class="layer l-salada" src="img/salada-600.webp" srcset="img/salada-600.webp 600w, img/salada-1200.webp 1200w" sizes="(max-width:700px) 72vw, 36vw" width="1200" height="344" alt="" loading="lazy">
+      <img class="layer l-paoc" src="img/pao-cima-600.webp" srcset="img/pao-cima-600.webp 600w, img/pao-cima-1200.webp 1200w" sizes="(max-width:700px) 72vw, 36vw" width="1200" height="512" alt="" loading="lazy">
+    </div>
+    <div class="build__cta">
+      <p>A chapa fecha às 23h. O chiado não espera.</p>
+      <a class="btn btn--big js-wa magnetic" href="#" data-msg="Oi Skizzes! Quero fazer um pedido.">Peça agora <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="faq__head">
+    <p class="meta">(08) Perguntas</p>
+    <h2 id="faq-title" class="display display--md">Antes de pedir.</h2>
+  </div>
+  <div class="faq__list">
+    <details><summary>Chega crocante mesmo?<i aria-hidden="true"></i></summary><p>Chega. A embalagem tem respiro pro vapor sair, e o pão vai selado na manteiga, então não encharca. Se chegar murcho, manda foto que a gente refaz.</p></details>
+    <details><summary>Quanto tempo demora?<i aria-hidden="true"></i></summary><p>Entre 25 e 40 minutos no raio de 5 km. A gente te avisa no WhatsApp quando sai da chapa.</p></details>
+    <details><summary>Como eu peço?<i aria-hidden="true"></i></summary><p>Clica em qualquer botão “Pedir”. O WhatsApp abre com a mensagem pronta, é só confirmar o endereço.</p></details>
+    <details><summary>Quais formas de pagamento?<i aria-hidden="true"></i></summary><p>Pix, cartão de crédito e débito na entrega. Sem taxa extra no cartão.</p></details>
+    <details><summary>Tem opção sem carne?<i aria-hidden="true"></i></summary><p>O Hot Chick é de frango. Opção vegetariana está no forno, por enquanto ainda não.</p></details>
+    <details><summary>Dá pra tirar ou trocar ingrediente?<i aria-hidden="true"></i></summary><p>Dá. Escreve na mensagem (sem tomate, sem picles, cheddar extra) que a chapa obedece.</p></details>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final">
+  <p class="meta">(09) Última chamada</p>
+  <p class="final__text display display--md">Você já sabe o barulho.<br>Agora sente o gosto.</p>
+  <a class="btn btn--big js-wa magnetic" href="#" data-msg="Oi Skizzes! Quero fazer um pedido.">Pedir no WhatsApp <span aria-hidden="true">↗</span></a>
+  <p class="ps"><b>P.S.</b> O combo sai R$ 11,89 mais barato que pedir separado. A chapa fecha às 23h.</p>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__grid">
+    <div><p class="meta">Endereço</p><p>Rua da Chapa, 230<br>Vila Madalena, São Paulo</p></div>
+    <div><p class="meta">Horário</p><p>Ter–Dom · 18h às 23h<br>Agora: <span class="clock">--:--</span></p></div>
+    <div><p class="meta">Redes</p><p><a href="#" class="u">Instagram ↗</a><br><a href="#" class="u">TikTok ↗</a></p></div>
+    <div><p class="meta">Pedidos</p><p><a href="#" class="u js-wa" data-msg="Oi Skizzes!">(11) 90000-0000 ↗</a></p></div>
+  </div>
+  <p class="footer__word" aria-hidden="true"><span>SKIZZES</span></p>
+  <p class="footer__legal">© 2026 Skizzes · Marca fictícia para portfólio</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>
