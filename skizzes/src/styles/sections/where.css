@@ -1,0 +1,30 @@
+.where__grid { display: grid; gap: clamp(2rem, 5vw, 4rem); grid-template-columns: 1fr; }
+@media (min-width: 900px) { .where__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+.where__map iframe { width: 100%; aspect-ratio: 4/3; border: 0; filter: grayscale(1) invert(.9) contrast(.9); }
+.where__map .ph { aspect-ratio: 4/3; }
+.status { display: inline-flex; align-items: center; gap: .7rem; font: 400 clamp(2rem, 4vw, 2.8rem)/1 var(--f-display); text-transform: uppercase; }
+.status__dot { width: 14px; height: 14px; border-radius: 50%; background: var(--paper-dim); }
+.status.is-open .status__dot { background: var(--fire); box-shadow: 0 0 0 0 rgba(255,90,31,.6); animation: pulse 1.8s infinite; }
+.status.is-open { color: var(--fire); }
+@keyframes pulse { to { box-shadow: 0 0 0 14px rgba(255,90,31,0); } }
+.status-sub { color: var(--paper-dim); margin-top: .4rem; }
+.where address { font-style: normal; margin: 1.5rem 0; color: var(--paper-dim); }
+.hours { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
+.hours td { padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; }
+.hours tr.is-today td { color: var(--mustard); font-weight: 700; }
+.where__ctas { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
+
+/* footer */
+.foot { padding: var(--pad-y) var(--pad-x) 0; border-top: 1px solid var(--line); overflow: hidden; }
+.foot__big { display: inline-block; font: 400 clamp(3rem, 10vw, 9rem)/.9 var(--f-display); text-transform: uppercase; color: var(--fire); transition: color .4s; }
+.foot__big:hover { color: var(--paper); }
+.foot__row { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-top: 4rem; color: var(--paper-dim); }
+.foot__row a:hover { color: var(--paper); }
+.foot__word { font: 400 25.5vw/.78 var(--f-display); letter-spacing: -.02em; color: var(--ink-2); margin: 2rem 0 -.08em -.03em; white-space: nowrap; user-select: none; }
+
+/* whatsapp flutuante */
+.wa-float { position: fixed; z-index: 60; right: 1rem; bottom: 1rem; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--fire); color: var(--ink); box-shadow: 0 10px 30px rgba(0,0,0,.45); transition: transform .5s var(--ease); }
+.wa-float:hover { transform: scale(1.08) rotate(-6deg); }
+@media (min-width: 900px) { .wa-float { right: 2rem; bottom: 2rem; } }

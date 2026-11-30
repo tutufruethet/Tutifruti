@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hamburgueria Skizzes | Smash Burger em Recife – PE</title>
+  <meta name="description" content="Smash burger de rua com sotaque pernambucano. Peça no WhatsApp ou no iFood, ou monte o seu Skizzes do seu jeito. Recife – PE." />
+  <meta name="theme-color" content="#0E0D0C" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="%SITE%/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Hamburgueria Skizzes | Smash Burger em Recife – PE" />
+  <meta property="og:description" content="Smash com sotaque. Peça no WhatsApp ou monte o seu." />
+  <meta property="og:image" content="%SITE%/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" as="image" href="/hero-fallback.webp" type="image/webp" />
+</head>
+<body>
+  <a class="skip" href="#cardapio">Pular para o cardápio</a>
+
+  <header class="nav" data-nav>
+    <a class="nav__logo" href="#topo" aria-label="Skizzes, voltar ao topo">SKIZZES</a>
+    <nav aria-label="Principal">
+      <ul class="nav__links">
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#monte">Monte o seu</a></li>
+        <li><a href="#onde">Onde estamos</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--sm btn--fire" data-wa href="#" target="_blank" rel="noopener">Pedir agora</a>
+  </header>
+
+  <main id="topo">
+    <!-- 01 HERO -->
+    <section class="hero" data-hero aria-label="Abertura">
+      <div class="hero__stage">
+        <img class="hero__fallback" src="/hero-fallback.webp" width="1600" height="900" alt="Hambúrguer smash com pão brioche, carne, cheddar derretendo, alface e tomate" fetchpriority="high" />
+        <canvas class="hero__canvas" data-burger aria-hidden="true"></canvas>
+        <div class="hero__meta hero__meta--tl mono">(01) Recife, PE</div>
+        <div class="hero__meta hero__meta--tr mono" data-status-mini>Delivery à noite</div>
+        <div class="hero__copy">
+          <p class="hero__kicker mono">Smash com sotaque</p>
+          <h1 class="hero__title" data-split>SKIZZES</h1>
+          <p class="hero__lead">Carne prensada na chapa até a borda ficar crocante. Cheddar escorrendo. Aqui o smash é arretado.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--fire" data-wa href="#" target="_blank" rel="noopener">Pedir no WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost" href="#cardapio">Ver cardápio <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="hero__layers mono" aria-hidden="true">
+          <span>Pão brioche</span><span>Smash 90g</span><span>Cheddar</span><span>Alface</span><span>Tomate</span>
+        </div>
+        <div class="hero__scroll mono" aria-hidden="true">Role e veja ele se montar ↓</div>
+      </div>
+    </section>
+
+    <!-- 02 MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>SMASH</span><i>✸</i><span>RECIFE</span><i>✸</i><span class="hot">CHEDDAR ESCORRENDO</span><i>✸</i><span>DELIVERY</span><i>✸</i><span>FEITO NA CHAPA</span><i>✸</i>
+        <span>SMASH</span><i>✸</i><span>RECIFE</span><i>✸</i><span class="hot">CHEDDAR ESCORRENDO</span><i>✸</i><span>DELIVERY</span><i>✸</i><span>FEITO NA CHAPA</span><i>✸</i>
+      </div>
+    </div>
+
+    <!-- 03 CARDÁPIO -->
+    <section class="sec menu" id="cardapio" aria-labelledby="t-menu">
+      <header class="sec__head">
+        <p class="mono idx">(02) Cardápio</p>
+        <h2 id="t-menu" class="display" data-split>Escolhe o teu.</h2>
+        <p class="sec__sub">Tudo prensado na hora, no pão brioche tostado na manteiga.</p>
+      </header>
+      <div class="menu__filters" role="tablist" aria-label="Categorias do cardápio" data-filters></div>
+      <ul class="menu__grid" data-menu></ul>
+      <p class="note mono" data-exemplo-note>Itens e preços de exemplo. Cardápio oficial em breve.</p>
+    </section>
+
+    <!-- 04 CONFIGURADOR -->
+    <section class="sec build" id="monte" aria-labelledby="t-build">
+      <header class="sec__head">
+        <p class="mono idx">(03) Monte seu Skizzes</p>
+        <h2 id="t-build" class="display" data-split>Do teu jeito.</h2>
+        <p class="sec__sub">Escolhe camada por camada. A gente manda o pedido pronto pro WhatsApp.</p>
+      </header>
+      <div class="build__grid">
+        <div class="build__preview" aria-hidden="true">
+          <div class="stack stack--big" data-build-stack></div>
+          <span class="stamp stamp--price" data-build-price>R$ 0</span>
+        </div>
+        <form class="build__form" data-build-form>
+          <div data-build-groups></div>
+          <label class="field">
+            <span class="mono">Teu nome (opcional)</span>
+            <input type="text" name="nome" autocomplete="given-name" maxlength="40" />
+          </label>
+          <label class="field">
+            <span class="mono">Observação (opcional)</span>
+            <input type="text" name="obs" maxlength="120" placeholder="Ex.: sem picles, ponto bem passado" />
+          </label>
+          <div class="build__total">
+            <div>
+              <span class="mono">Total</span>
+              <strong data-build-total aria-live="polite">R$ 0,00</strong>
+              <small class="mono" data-exemplo-note>preço de exemplo</small>
+            </div>
+            <button class="btn btn--fire" type="submit">Mandar no WhatsApp <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 05 DESTAQUES -->
+    <section class="feat" aria-labelledby="t-feat" data-feat>
+      <h2 id="t-feat" class="sr-only">Destaques da casa</h2>
+      <div class="feat__track" data-feat-track></div>
+    </section>
+
+    <!-- 06 HISTÓRIA -->
+    <section class="sec story" id="historia" aria-labelledby="t-story">
+      <div class="story__grid">
+        <div class="story__text">
+          <p class="mono idx">(04) Nossa história</p>
+          <h2 id="t-story" class="display" data-split>Nasceu na chapa.</h2>
+          <p>Smash burger é simples: carne boa, chapa pelando, mão firme. O resto é capricho.</p>
+          <p>A gente faz isso em Recife, pra quem pede tarde da noite e pra quem sai no fim de semana. Sem frescura, com tempero.</p>
+          <p class="mono note">[TODO cliente: 2 ou 3 frases reais sobre quem fundou, quando e por quê.]</p>
+        </div>
+        <div class="story__photo" data-spot>
+          <div class="ph ph--3x2 ph--story">
+            <span class="ph__label mono">FOTO: loja-fachada.webp · 3:2</span>
+          </div>
+          <div class="story__spot" aria-hidden="true"></div>
+          <p class="story__hint mono" aria-hidden="true">Passe o mouse ↖</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 AVALIAÇÕES -->
+    <section class="sec reviews" aria-labelledby="t-rev">
+      <header class="sec__head">
+        <p class="mono idx">(05) Quem comeu, falou</p>
+        <h2 id="t-rev" class="display" data-split>Palavra de cliente.</h2>
+      </header>
+      <ul class="reviews__list" data-reviews></ul>
+    </section>
+
+    <!-- 08 ONDE ESTAMOS -->
+    <section class="sec where" id="onde" aria-labelledby="t-where">
+      <header class="sec__head">
+        <p class="mono idx">(06) Onde estamos</p>
+        <h2 id="t-where" class="display" data-split>Cola aqui.</h2>
+      </header>
+      <div class="where__grid">
+        <div class="where__map" data-map></div>
+        <div class="where__info">
+          <p class="status" data-status><span class="status__dot"></span><span data-status-text>Calculando…</span></p>
+          <address data-address></address>
+          <table class="hours" data-hours>
+            <caption class="sr-only">Horário de funcionamento</caption>
+          </table>
+          <div class="where__ctas">
+            <a class="btn btn--fire" data-wa href="#" target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost" data-ifood href="#" target="_blank" rel="noopener">iFood <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost" data-maps href="#" target="_blank" rel="noopener">Como chegar <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 09 FOOTER -->
+  <footer class="foot">
+    <div class="foot__cta">
+      <p class="mono idx">(07) Bateu a fome?</p>
+      <a class="foot__big" data-wa href="#" target="_blank" rel="noopener">Pede um Skizzes <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="foot__row">
+      <a data-insta href="#" target="_blank" rel="noopener" class="mono"></a>
+      <span class="mono" data-phone></span>
+      <span class="mono" data-clock></span>
+      <span class="mono">© <span data-year></span> Hamburgueria Skizzes</span>
+    </div>
+    <div class="foot__word" aria-hidden="true">SKIZZES</div>
+  </footer>
+
+  <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="Pedir no WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+  </a>
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>
