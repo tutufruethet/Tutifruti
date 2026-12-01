@@ -28,6 +28,8 @@ Depois, ele pediu **muita animação mesmo com pouca informação**. Animação 
 
 Regra que fica: **imagem e animação em primeiro plano; cada texto precisa justificar o lugar. Movimento pode ser muito, informação não.**
 
+Bug que o usuário achou: rolar pra cima pulava 2 itens. Mapear o item pela distância rolada deixa um giro forte (ou a barra do navegador mudando a altura no celular) atravessar dois trechos. Correção: enquanto o palco está fixo, **um gesto = um item**. Roda e dedo são interceptados (`preventDefault` em `wheel`/`touchmove`), cada gesto chama `goTo(i±1)` e a trava só solta quando a animação acabou **e** a roda parou (a inércia do trackpad conta como o mesmo gesto). Nas pontas (primeiro item pra cima, último pra baixo) a página volta a rolar normal. Testar com eventos realistas: trackpad = dezenas de eventos a cada 16 ms.
+
 Armadilha: `text-transparent` + `-webkit-text-stroke: currentColor` deixa o contorno invisível (a cor atual vira transparente). Use `-webkit-text-fill-color: transparent`. Ver [Erros que eu cometia](regras/erros-que-eu-cometia.md).
 
 ## Versão 2

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform, useVelocity, type PanInfo } from 'motion/react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { EASE, ITEMS, brl } from '@/data'
 import { useCart } from '@/cart'
 import { Letters } from './Reveal'
@@ -65,9 +65,66 @@ export function Stage({ started }: { started: boolean }) {
     const top = el.getBoundingClientRect().top + scrollY
     const y = top + ((n2 + 0.5) / N) * (el.offsetHeight - innerHeight)
     const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: object) => void } }).__lenis
-    if (lenis) lenis.scrollTo(y, { duration: 1.2 })
+    if (lenis) lenis.scrollTo(y, { duration: 0.9, force: true })
     else scrollTo({ top: y, behavior: 'smooth' })
   }
+
+  // um gesto = um item: enquanto o palco está fixo na tela, a roda/trackpad/dedo
+  // não rola livre (o que pulava itens); cada gesto avança ou volta exatamente um.
+  const iRef = useRef(i)
+  iRef.current = i
+  const goRef = useRef(goTo)
+  goRef.current = goTo
+  useEffect(() => {
+    let lock = false, lockAt = 0, last = 0, acc = 0, ty = 0, tracking = false
+    const pinned = () => {
+      const el = ref.current
+      if (!el) return false
+      const r = el.getBoundingClientRect()
+      return r.top <= 2 && r.bottom >= innerHeight - 2
+    }
+    // deixa a página rolar normal ao sair pelas pontas
+    const passThrough = (d: number) => (d < 0 && iRef.current === 0) || (d > 0 && iRef.current === N - 1)
+    const step = (d: number) => {
+      lock = true
+      lockAt = performance.now()
+      acc = 0
+      goRef.current(iRef.current + d)
+    }
+    // destrava só depois da animação E de a roda parar (inércia do trackpad conta como o mesmo gesto)
+    const free = (now: number) => lock && now - lockAt > 900 && now - last > 220
+    const onWheel = (e: WheelEvent) => {
+      if (!pinned()) return
+      const d = Math.sign(e.deltaY)
+      if (!d || passThrough(d)) return
+      e.preventDefault(); e.stopImmediatePropagation()
+      const now = performance.now()
+      if (free(now)) lock = false
+      const gap = now - last
+      last = now
+      if (lock) return
+      if (gap > 220) acc = 0
+      acc += e.deltaY
+      if (Math.abs(acc) > 30) step(Math.sign(acc))
+    }
+    const onStart = (e: TouchEvent) => { ty = e.touches[0].clientY; tracking = pinned() }
+    const onMove = (e: TouchEvent) => {
+      if (!tracking) return
+      const d = Math.sign(ty - e.touches[0].clientY)
+      if (!d || passThrough(d)) return
+      e.preventDefault()
+      if (lock && performance.now() - lockAt > 900) lock = false
+      if (!lock && Math.abs(ty - e.touches[0].clientY) > 40) { step(d); ty = e.touches[0].clientY }
+    }
+    window.addEventListener('wheel', onWheel, { passive: false, capture: true })
+    window.addEventListener('touchstart', onStart, { passive: true, capture: true })
+    window.addEventListener('touchmove', onMove, { passive: false, capture: true })
+    return () => {
+      window.removeEventListener('wheel', onWheel, { capture: true })
+      window.removeEventListener('touchstart', onStart, { capture: true })
+      window.removeEventListener('touchmove', onMove, { capture: true })
+    }
+  }, [])
 
   // tilt com mola seguindo o mouse
   const mx = useMotionValue(0), my = useMotionValue(0)
