@@ -1,29 +1,45 @@
 ---
 title: BRASA (hamburgueria)
 date: 2026-12-01
-tags: [pratica, landing, gsap]
+tags: [pratica, landing, motion, react]
 ---
 
 # BRASA
 
-Landing page de uma hamburgueria smash fictícia, aberta de madrugada, em [brasa/index.html](../brasa/index.html). Usa GSAP + ScrollTrigger, Lenis, Motion e transition.style por CDN, além de efeitos adaptados de React Bits, Aceternity, Uiverse, 21st.dev e NãoCodei. Precisa ser servida por HTTP.
+Landing page de uma hamburgueria smash fictícia, aberta de madrugada, em [brasa/](../brasa/). Feita em React + Vite + Tailwind v4, com **Motion** (Framer Motion) como motor principal de animação. Para rodar: `cd brasa && npm install && npm run dev`.
 
-| Parte da página | Regra aplicada |
+## Versão 2 (atual)
+
+| Parte da página | Como foi feito |
 |---|---|
-| Loader laranja de 0 a 100 que sobe como cortina (`out:wipe:up` do transition.style) | [Detalhes de acabamento](regras/detalhes-de-acabamento.md) |
-| Hero: wordmark gigante atrás do burger e brasas em canvas que fogem do mouse | [Fundo vivo e 3D](regras/fundo-vivo-e-3d.md) |
-| Anatomia: a foto cortada em 4 fatias (`clip-path`) que se separam com o scroll fixado | [Movimento](regras/movimento.md) |
-| Manifesto que acende por palavra; chapa revelada por máscara circular | [Movimento](regras/movimento.md) |
-| Cardápio em linhas com preview que segue o cursor e inclina com a velocidade | [Grid e espaço](regras/grid-e-espaco.md) |
-| Paleta tinta / papel / cinza / brasa `#ff4d1f`; Archivo (largura 125) + Instrument Serif | [Cor e paleta](regras/cor-e-paleta.md) · [Tipografia](regras/tipografia.md) |
+| Loader laranja 000→100 que sobe como cortina | Motion `animate` + `AnimatePresence` com `clipPath` |
+| Hero: BRASA gigante, burger com tilt 3D e rastro de comida no cursor | Cursor Image Trail (21st.dev) + `useSpring` + `useScroll` |
+| Os burgers em órbita, trocando com o scroll | Food Menu Scroll Carousel (21st.dev, GSAP), traduzido e com o tema da marca |
+| Manifesto que acende palavra por palavra | `useScroll` + `useTransform` por palavra (opacidade, y, blur) |
+| Cardápio em cards que abrem em tela cheia | Expandable Card (Aceternity), `layoutId` compartilhado |
+| A chapa revelada por um círculo que cresce | Seção `sticky` + `clipPath` ligado ao scroll |
+| Faixa que acelera com a velocidade do scroll | ScrollVelocity (React Bits) |
+| Queijo com spotlight | Spotlight (Aceternity) + luz radial seguindo o cursor |
+| Contagem pra 22h com dígitos que rolam | `AnimatePresence` por dígito |
+| Pedido: foto voa até o carrinho, gaveta com itens animados | keyframes em arco + `layout` |
+| Navbar com lâmpada que desliza | padrão Tubelight Navbar (21st.dev), `layoutId="lamp"` |
+| Faíscas no clique, botão magnético, texto que gira | ClickSpark, Magnet, RotatingText (React Bits) |
+
+Fontes: **Big Shoulders Display** (condensada, cara de letreiro de lanchonete) + **Instrument Serif** (corpo e itálico de destaque).
 
 ## O que aprendi
 
-- **Foto de comida em fundo preto:** gere todas com o mesmo prompt de luz (fundo preto, contraluz laranja). Assim o site parece uma sessão de fotos só.
-- **Transição CSS e GSAP na mesma propriedade se anulam.** Uma `transition: opacity` na linha fez o `gsap.from` gravar opacidade 0 como valor final. Ponha a transição de hover nos filhos, não no elemento animado.
-- **GSAP lê o `translate(-50%,-50%)` do CSS** e soma com `xPercent`. Para centralizar algo que o GSAP vai mover, use `left: calc(50% - largura/2)`.
-- **`mix-blend-mode` dentro de seção fixada (pin) não enxerga o fundo do body.** Dê fundo à própria seção, ou recorte a imagem com alfa (preto → transparente) antes.
-- **Wordmark de tela cheia:** Archivo com largura 125 ocupa cerca de 4,1× o tamanho da fonte em "BRASA". Calcule o tamanho (~21,5vw), não chute.
-- **Dribbble bloqueia fetch automático** (responde 202 com corpo vazio). As referências vieram das notas e do NãoCodei.
+- **Correção do usuário:** a v1 (burger fatiado em camadas e Archivo esticada) não agradou. Uma foto plana cortada em fatias não parece 3D; prefira componentes feitos pra comida e fotos recortadas (alfa) inteiras.
+- **Fonte de hamburgueria:** condensada e alta (Big Shoulders) combina mais com o nicho do que uma grotesca larga de agência.
+- **Recorte com alfa resolve "caixa preta" de foto em fundo preto:** gere o canal alfa pelo brilho (`max(r,g,b)`) e use a imagem recortada em tudo que flutua.
+- **`whileInView` não pode ficar no elemento escondido pela máscara:** o observador vê o elemento fora da área visível e nunca dispara. Ponha o gatilho no pai (com `overflow:hidden`) e anime o filho por variants.
+- **Máscara de linha corta acentos de maiúsculas** (Ã, Á) com entrelinha baixa: dê `padding-top` com margem negativa na máscara.
+- **CountUp no modo "roll" quebra com fontes condensadas de entrelinha baixa;** use o modo de contagem.
+- **Registro do 21st.dev precisa de chave.** O `21st login` não funciona em container na nuvem (o retorno cai em `localhost`); use a chave de API pela API MCP (`POST /api/mcp` com `x-api-key`). O plano grátis libera 2 componentes por dia: escolha os que mudam a página.
+- **Dribbble bloqueia fetch automático** (202 com corpo vazio).
 
-Related: [Demo Tutifruti](demo-tutifruti.md) · [Movimento](regras/movimento.md) · [Erros que eu cometia](regras/erros-que-eu-cometia.md) · [Checklist de entrega](checklist-de-entrega.md)
+## Versão 1
+
+HTML puro com GSAP, burger que desmontava em 4 fatias no scroll. Fica no histórico do git (commit "BRASA: landing de hamburgueria smash…").
+
+Related: [Demo Tutifruti](demo-tutifruti.md) · [Movimento](regras/movimento.md) · [Tipografia](regras/tipografia.md) · [Erros que eu cometia](regras/erros-que-eu-cometia.md) · [Checklist de entrega](checklist-de-entrega.md)

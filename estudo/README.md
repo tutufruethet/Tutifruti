@@ -35,5 +35,5 @@ Mapa das notas. Comece pelas **regras** quando for desenhar algo; volte às **re
 ## Prática
 - [Demo Tutifruti](demo-tutifruti.md): landing page que aplica todas as regras.
 - [Ilha 3D](mundo-3d.md): portfólio em dois níveis com mundo 3D dirigível (a prova real).
-- [BRASA](brasa.md): hamburgueria de madrugada com GSAP, burger que desmonta no scroll.
+- [BRASA](brasa.md): hamburgueria de madrugada em React + Motion, com componentes do 21st.dev, React Bits e Aceternity.
 - [Football Legacy](football-legacy.md): app de jogo denso (tabelas, chat, painel) com as mesmas regras.

@@ -18,6 +18,8 @@ tags: [regra, design, antipadrao]
 | Classe CSS própria solta no Tailwind v4 anulando `hidden`/`sm:` | Classes de componente dentro de `@layer components` |
 | `transition` CSS na mesma propriedade que o GSAP anima | Transição de hover nos filhos; GSAP no pai |
 | Centralizar com `translate(-50%,-50%)` algo que o GSAP move | `left: calc(50% - largura/2)` |
+| Foto plana fatiada pra fingir 3D | Foto recortada inteira + componente feito pro nicho |
+| `whileInView` no filho escondido pela máscara | Gatilho no pai, filho animado por variants |
 | Verde/vermelho para vitória/derrota | Forma: bloco cheio, bloco cinza, só contorno |
 
 Related: [BRASA](../brasa.md) · [Football Legacy](../football-legacy.md) · [Cor e paleta](cor-e-paleta.md) · [Tipografia](tipografia.md) · [Checklist de entrega](../checklist-de-entrega.md)
