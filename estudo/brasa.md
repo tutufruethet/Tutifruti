@@ -30,6 +30,10 @@ Regra que fica: **imagem e animação em primeiro plano; cada texto precisa just
 
 Bug que o usuário achou: rolar pra cima pulava 2 itens. Mapear o item pela distância rolada deixa um giro forte (ou a barra do navegador mudando a altura no celular) atravessar dois trechos. Correção: enquanto o palco está fixo, **um gesto = um item**. Roda e dedo são interceptados (`preventDefault` em `wheel`/`touchmove`), cada gesto chama `goTo(i±1)` e a trava só solta quando a animação acabou **e** a roda parou (a inércia do trackpad conta como o mesmo gesto). Nas pontas (primeiro item pra cima, último pra baixo) a página volta a rolar normal. Testar com eventos realistas: trackpad = dezenas de eventos a cada 16 ms.
 
+Segunda rodada no celular (usuário: "delay ao trocar" e "precisa puxar 2 vezes pra sair"): misturar gesto com rolagem nativa + Lenis + barra do navegador não fica confiável. Solução final: **o palco ocupa uma tela só** e o índice é estado, trocado no instante do gesto. Enquanto o palco está no topo, `touch-action: none` nele (o toque não rola a página) e o gesto decide; no último item, um gesto a mais rola até a próxima seção com `window.scrollTo` nativo (o Lenis ignora rolagem por código durante o toque). Testar toque com `Input.dispatchTouchEvent` do CDP: o `synthesizeScrollGesture` não dispara eventos de toque no headless.
+
+Recorte de foto com fumaça e fagulhas: máscara no formato do produto (elipses e retângulos arredondados) × recorte por brilho nas bordas, e miolo 100% sólido, senão o texto atrás aparece pelas partes escuras.
+
 Armadilha: `text-transparent` + `-webkit-text-stroke: currentColor` deixa o contorno invisível (a cor atual vira transparente). Use `-webkit-text-fill-color: transparent`. Ver [Erros que eu cometia](regras/erros-que-eu-cometia.md).
 
 ## Versão 2

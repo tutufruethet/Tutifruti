@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform, useVelocity, type PanInfo } from 'motion/react'
+import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useScroll, useSpring, useTransform, useVelocity, type PanInfo } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { EASE, ITEMS, brl } from '@/data'
 import { useCart } from '@/cart'
@@ -7,7 +7,6 @@ import { Embers } from './Embers'
 import Magnet from './reactbits/Magnet'
 
 const N = ITEMS.length
-const STEP = 75 // svh de scroll por item
 
 // partículas da explosão (gergelim e brasa), sorteadas uma vez
 const PARTS = Array.from({ length: 26 }, (_, k) => {
@@ -50,76 +49,76 @@ export function Stage({ started }: { started: boolean }) {
   const imgRef = useRef<HTMLDivElement>(null)
   const { add } = useCart()
 
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  useMotionValueEvent(p, 'change', v => {
-    const n = Math.min(N - 1, Math.max(0, Math.floor(v * N * 0.999)))
-    if (n !== i) { setBase(ITEMS[i].bg); set([n, n > i ? 1 : -1]) }
-  })
-  const bar = useTransform(p, [0, 1], [0, 1])
-  const spin = useTransform(p, v => Math.sin(v * N * Math.PI * 2) * 6)
-
-  const goTo = (n: number) => {
-    const el = ref.current
-    if (!el) return
-    const n2 = (n + N) % N
-    const top = el.getBoundingClientRect().top + scrollY
-    const y = top + ((n2 + 0.5) / N) * (el.offsetHeight - innerHeight)
-    const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: object) => void } }).__lenis
-    if (lenis) lenis.scrollTo(y, { duration: 0.9, force: true })
-    else scrollTo({ top: y, behavior: 'smooth' })
-  }
-
-  // um gesto = um item: enquanto o palco está fixo na tela, a roda/trackpad/dedo
-  // não rola livre (o que pulava itens); cada gesto avança ou volta exatamente um.
   const iRef = useRef(i)
   iRef.current = i
+  const bar = (i + 1) / N
+  const goTo = (n: number) => {
+    const n2 = (n + N) % N
+    const cur = iRef.current
+    if (n2 === cur) return
+    setBase(ITEMS[cur].bg)
+    set([n2, n2 > cur ? 1 : -1])
+    iRef.current = n2
+  }
+
+  // Um gesto = um item. O palco ocupa uma tela; enquanto ele está no topo,
+  // roda/trackpad/dedo trocam o item na hora (sem esperar rolagem).
+  // No último item (pra baixo) ou no primeiro (pra cima) o gesto passa e a página rola normal.
   const goRef = useRef(goTo)
   goRef.current = goTo
   useEffect(() => {
-    let lock = false, lockAt = 0, last = 0, acc = 0, ty = 0, tracking = false
-    const pinned = () => {
+    let lock = false, lockAt = 0, last = 0, acc = 0, ty = 0, tracking = false, fired = false
+    const atStage = () => {
       const el = ref.current
-      if (!el) return false
-      const r = el.getBoundingClientRect()
-      return r.top <= 2 && r.bottom >= innerHeight - 2
+      return !!el && Math.abs(el.getBoundingClientRect().top) <= 2
     }
-    // deixa a página rolar normal ao sair pelas pontas
     const passThrough = (d: number) => (d < 0 && iRef.current === 0) || (d > 0 && iRef.current === N - 1)
-    const step = (d: number) => {
-      lock = true
-      lockAt = performance.now()
-      acc = 0
-      goRef.current(iRef.current + d)
-    }
-    // destrava só depois da animação E de a roda parar (inércia do trackpad conta como o mesmo gesto)
-    const free = (now: number) => lock && now - lockAt > 900 && now - last > 220
+    const step = (d: number) => { lock = true; lockAt = performance.now(); acc = 0; goRef.current(iRef.current + d) }
+    // destrava depois da animação E de a roda parar (a inércia do trackpad é o mesmo gesto)
     const onWheel = (e: WheelEvent) => {
-      if (!pinned()) return
+      if (!atStage()) return
       const d = Math.sign(e.deltaY)
-      if (!d || passThrough(d)) return
-      e.preventDefault(); e.stopImmediatePropagation()
       const now = performance.now()
-      if (free(now)) lock = false
       const gap = now - last
       last = now
+      if (lock && now - lockAt > 450 && gap > 180) lock = false
+      if (!d || (!lock && passThrough(d))) return
+      e.preventDefault(); e.stopImmediatePropagation()
       if (lock) return
-      if (gap > 220) acc = 0
+      if (gap > 180) acc = 0
       acc += e.deltaY
-      if (Math.abs(acc) > 30) step(Math.sign(acc))
+      if (Math.abs(acc) > 25) step(Math.sign(acc))
     }
-    const onStart = (e: TouchEvent) => { ty = e.touches[0].clientY; tracking = pinned() }
+    const onStart = (e: TouchEvent) => { ty = e.touches[0].clientY; tracking = atStage(); fired = false }
     const onMove = (e: TouchEvent) => {
       if (!tracking) return
-      const d = Math.sign(ty - e.touches[0].clientY)
-      if (!d || passThrough(d)) return
+      const dy = ty - e.touches[0].clientY
+      const d = Math.sign(dy)
+      if (fired) { e.preventDefault(); return } // um passo por toque; o resto do arrasto não rola a página
+      if (!d || Math.abs(dy) < 24) return
+      fired = true
       e.preventDefault()
-      if (lock && performance.now() - lockAt > 900) lock = false
-      if (!lock && Math.abs(ty - e.touches[0].clientY) > 40) { step(d); ty = e.touches[0].clientY }
+      if (d < 0 && iRef.current === 0) return
+      if (d > 0 && iRef.current === N - 1) { exit(); return } // último item: um gesto sai do palco
+      step(d)
     }
+    // sai do palco rolando até a próxima seção
+    const exit = () => {
+      const el = ref.current
+      if (!el) return
+      const y = el.getBoundingClientRect().bottom + scrollY
+      el.style.touchAction = ''
+      window.scrollTo({ top: y, behavior: 'smooth' }) // nativo: o Lenis ignora rolagem por código durante o toque
+    }
+    // no topo, o toque não rola a página nativamente (quem decide é o gesto)
+    const syncTouch = () => { const el = ref.current; if (el) el.style.touchAction = atStage() ? 'none' : '' }
+    syncTouch()
+    window.addEventListener('scroll', syncTouch, { passive: true })
     window.addEventListener('wheel', onWheel, { passive: false, capture: true })
     window.addEventListener('touchstart', onStart, { passive: true, capture: true })
     window.addEventListener('touchmove', onMove, { passive: false, capture: true })
     return () => {
+      window.removeEventListener('scroll', syncTouch)
       window.removeEventListener('wheel', onWheel, { capture: true })
       window.removeEventListener('touchstart', onStart, { capture: true })
       window.removeEventListener('touchmove', onMove, { capture: true })
@@ -152,9 +151,9 @@ export function Stage({ started }: { started: boolean }) {
   const dark = item.fg !== '#f3ece1'
 
   return (
-    <section ref={ref} id="top" style={{ height: `calc(${N * STEP}svh + 100svh)` }} className="relative">
+    <section ref={ref} id="top" className="relative h-[100svh] min-h-[600px]">
       <motion.div
-        className="sticky top-0 h-[100svh] min-h-[600px] overflow-hidden"
+        className="relative h-full overflow-hidden"
         style={{ backgroundColor: base }}
         animate={{ color: item.fg }}
         transition={{ duration: 0.9, ease: EASE }}
@@ -253,7 +252,7 @@ export function Stage({ started }: { started: boolean }) {
                   animate={{ scaleX: [1, 0.82, 1], opacity: [0.7, 0.4, 0.7] }}
                   transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
                 />
-                <motion.div className="h-full w-full" style={{ rotateX: rx, rotateY: ry, rotate: spin }}>
+                <motion.div className="h-full w-full" style={{ rotateX: rx, rotateY: ry }}>
                   <motion.img
                     src={item.img}
                     alt={`${item.name}: ${item.desc}`}
@@ -299,7 +298,7 @@ export function Stage({ started }: { started: boolean }) {
                   </motion.span>
                 </AnimatePresence>
               </span>
-              <span className="relative h-px w-20 bg-current/25"><motion.span className="absolute inset-0 origin-left bg-current" style={{ scaleX: bar }} /></span>
+              <span className="relative h-px w-20 bg-current/25"><motion.span className="absolute inset-0 origin-left bg-current" animate={{ scaleX: bar }} transition={{ duration: 0.6, ease: EASE }} /></span>
               <span className="tabular-nums">0{N}</span>
             </div>
             <div className="mt-3 flex gap-1.5">
@@ -352,7 +351,7 @@ export function Stage({ started }: { started: boolean }) {
 
         <motion.div className="label pointer-events-none absolute left-1/2 top-[calc(clamp(1rem,2.4vw,2rem)+3.6rem)] -translate-x-1/2 opacity-70"
           initial={{ opacity: 0 }} animate={started ? { opacity: 0.7 } : {}} transition={{ delay: 1 }}>
-          Role ou clique ↓
+          Role, arraste ou clique
         </motion.div>
       </motion.div>
     </section>
