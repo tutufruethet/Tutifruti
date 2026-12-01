@@ -258,7 +258,7 @@ export function Toss() {
 const NIGHT = [
   { h: '22h', t: 'A chapa acende', d: 'Ferro a 180 °C, primeira bola de carne às 22h01.', img: './img/chapa.webp' },
   { h: '00h', t: 'Começa a fila', d: 'Quem sai do bar, quem sai do plantão, quem só tava com fome.', img: './img/madrugada.webp' },
-  { h: '02h', t: 'Pico da noite', d: 'Cheddar escorrendo, Inferno saindo em dupla.', img: './img/queijo.webp' },
+  { h: '02h', t: 'Pico da noite', d: 'Cheddar escorrendo, Picante saindo em dupla.', img: './img/queijo.webp' },
   { h: '04h', t: 'Acabou a carne', d: 'Ou acabou a noite. O que vier primeiro.', img: './img/hero-cut.webp' },
 ]
 

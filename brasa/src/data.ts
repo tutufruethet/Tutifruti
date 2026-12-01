@@ -33,7 +33,7 @@ export const ITEMS: Item[] = [
     ings: ['3× smash 80g', 'Bacon no carvalho', 'Barbecue escuro', 'Cheddar'],
   },
   {
-    bg: '#26351b', fg: '#f3ece1', word: 'Inferno', specs: [['Jalapeño', 'fresco'], ['Chipotle', 'na maionese']], id: 'inferno', name: 'Inferno', short: 'Inferno', img: img('picante-cut'), price: 39, tag: 'Arde de verdade', burger: true,
+    bg: '#26351b', fg: '#f3ece1', word: 'Picante', specs: [['Jalapeño', 'fresco'], ['Chipotle', 'na maionese']], id: 'inferno', name: 'Picante', short: 'Picante', img: img('picante-cut'), price: 39, tag: 'Arde de verdade', burger: true,
     desc: 'Pepper jack derretido, jalapeño fresco e maionese de chipotle. Peça um shake junto.',
     ings: ['Smash 80g', 'Pepper jack', 'Jalapeño fresco', 'Mayo de chipotle'],
   },
