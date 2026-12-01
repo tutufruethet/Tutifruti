@@ -16,6 +16,8 @@ tags: [regra, design, antipadrao]
 | Emojis como ícones, glassmorphism sem motivo | Setas tipográficas (↗ ↓), nada decorativo |
 | `fade-in` genérico de 0,3s com `ease` | Expo-out de 1s, reveal por linha com máscara |
 | Classe CSS própria solta no Tailwind v4 anulando `hidden`/`sm:` | Classes de componente dentro de `@layer components` |
+| `transition` CSS na mesma propriedade que o GSAP anima | Transição de hover nos filhos; GSAP no pai |
+| Centralizar com `translate(-50%,-50%)` algo que o GSAP move | `left: calc(50% - largura/2)` |
 | Verde/vermelho para vitória/derrota | Forma: bloco cheio, bloco cinza, só contorno |
 
-Related: [Football Legacy](../football-legacy.md) · [Cor e paleta](cor-e-paleta.md) · [Tipografia](tipografia.md) · [Checklist de entrega](../checklist-de-entrega.md)
+Related: [BRASA](../brasa.md) · [Football Legacy](../football-legacy.md) · [Cor e paleta](cor-e-paleta.md) · [Tipografia](tipografia.md) · [Checklist de entrega](../checklist-de-entrega.md)
