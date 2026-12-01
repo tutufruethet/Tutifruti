@@ -19,7 +19,16 @@ Correção do usuário: a v2 ficou com informação demais. Os sites que ele usa
 | Pouco texto | Nome, preço, "Pedir" e 2 especificações pequenas nas laterais |
 | Resto da página | Só a chapa, o queijo, uma faixa e o pedido final |
 
-Regra que fica: **imagem e animação em primeiro plano; cada texto precisa justificar o lugar.** Ver [Erros que eu cometia](regras/erros-que-eu-cometia.md).
+Depois, ele pediu **muita animação mesmo com pouca informação**. Animação que não acrescenta texto:
+- a cor nova invade em círculo a partir do produto (`clipPath` circle), em vez de só esmaecer;
+- onda de choque e explosão de partículas (gergelim e brasa) a cada troca;
+- faixas com a palavra em contorno correndo atrás, em sentidos opostos;
+- palavra gigante que entorta com a velocidade do scroll (`useVelocity` → `skewX`);
+- arrastar o produto pro lado troca o item; sombra que respira; luz que segue o cursor.
+
+Regra que fica: **imagem e animação em primeiro plano; cada texto precisa justificar o lugar. Movimento pode ser muito, informação não.**
+
+Armadilha: `text-transparent` + `-webkit-text-stroke: currentColor` deixa o contorno invisível (a cor atual vira transparente). Use `-webkit-text-fill-color: transparent`. Ver [Erros que eu cometia](regras/erros-que-eu-cometia.md).
 
 ## Versão 2
 
