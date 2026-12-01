@@ -30,6 +30,10 @@ Landing page de uma hamburgueria smash fictícia, aberta de madrugada, em [brasa
 | Do lado: cartas que quicam e pilha de fotos arrastável | BounceCards, Stack, BlurText, ShinyText (React Bits) |
 | Rótulos que se decifram | DecryptedText (React Bits) |
 | CTA: cartão 3D inclinável, botão com estrelas, reflexo | TiltedCard, StarBorder, GlareHover (React Bits) |
+| Painel da órbita: preço que rola e ingredientes que entram um a um | AnimatedList (React Bits), no lugar do card de nota |
+| Ingredientes que caem com física e podem ser arrastados | FallingText (React Bits, matter-js) |
+| A noite da chapa em cartas que trocam sozinhas | CardSwap (React Bits) |
+| Texto sendo digitado no cardápio | TextType (React Bits) |
 
 Fontes: **Big Shoulders Display** (condensada, cara de letreiro de lanchonete) + **Instrument Serif** (corpo e itálico de destaque).
 
@@ -43,7 +47,8 @@ Fontes: **Big Shoulders Display** (condensada, cara de letreiro de lanchonete) +
 - **CountUp no modo "roll" quebra com fontes condensadas de entrelinha baixa;** use o modo de contagem.
 - **Registro do 21st.dev precisa de chave.** O `21st login` não funciona em container na nuvem (o retorno cai em `localhost`); use a chave de API pela API MCP (`POST /api/mcp` com `x-api-key`). O plano grátis libera 2 componentes por dia: escolha os que mudam a página.
 - **Dribbble bloqueia fetch automático** (202 com corpo vazio).
-- **ScrollFloat termina tarde por padrão:** ajuste `scrollStart`/`scrollEnd` (ex.: `top 92%` → `top 45%`), senão o título fica invisível na maior parte do scroll.
+- **ScrollFloat (GSAP) quebrou na página:** as posições são calculadas antes de outra seção fixada (pin) entrar, e o título nunca completa. Troquei por BlurText (Motion, dispara por visibilidade).
+- **Correção do usuário:** o card de nota/chapeiro/curtidas do carrossel 21st.dev pareceu enfeite. Ao usar componente de terceiros, troque o conteúdo genérico pelo que importa pra marca (preço, ingredientes, pedir).
 - **Artefato do claude.ai:** dá pra publicar o build do Vite. CSS inline na página, JS e imagens como arquivos de apoio, caminhos relativos (`base: './'`).
 
 ## Versão 1

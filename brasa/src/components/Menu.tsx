@@ -5,6 +5,7 @@ import { useOutsideClick } from '@/hooks/use-outside-click'
 import { ITEMS, brl, type Item } from '@/data'
 import { useCart } from '@/cart'
 import { Line } from './Reveal'
+import TextType from './reactbits/TextType'
 
 /**
  * Cardápio em cards que expandem em tela cheia (Aceternity "Expandable Card"),
@@ -34,7 +35,19 @@ export function Menu() {
           <Line>O que sai</Line>
           <Line delay={0.08}>da <span className="ital text-ember">chapa</span></Line>
         </h2>
-        <p className="col-span-12 max-w-[30ch] text-paper/70 md:col-span-4">Toque num item pra abrir. Tudo sai na hora, nada fica esperando no balcão.</p>
+        <p className="col-span-12 min-h-[3em] min-w-0 max-w-[30ch] text-paper/70 md:col-span-4">
+          <TextType
+            text={['Toque num item pra abrir.', 'Tudo sai na hora.', 'Nada fica esperando no balcão.']}
+            typingSpeed={45}
+            deletingSpeed={25}
+            pauseDuration={1800}
+            cursorCharacter="▍"
+            cursorColor="#ff4d1f"
+            typeEffect="rise"
+            startOnVisible
+            loop
+          />
+        </p>
       </div>
 
       {/* modal expandido */}

@@ -7,8 +7,9 @@ import BounceCards from './reactbits/BounceCards'
 import Stack from './reactbits/Stack'
 import StickerPeel from './reactbits/StickerPeel'
 import BlurText from './reactbits/BlurText'
-import ScrollFloat from './reactbits/ScrollFloat'
 import ShinyText from './reactbits/ShinyText'
+import FallingText from './reactbits/FallingText'
+import CardSwap, { Card } from './reactbits/CardSwap'
 import { ITEMS } from '@/data'
 import { useCart } from '@/cart'
 
@@ -96,17 +97,9 @@ export function Process() {
   return (
     <section className="px-site py-sec">
       <Label n="04">Como nasce</Label>
-      <ScrollFloat
-        effect="float"
-        splitBy="chars"
-        stagger={0.03}
-        scrollStart="top 92%"
-        scrollEnd="top 45%"
-        containerClassName="!my-0"
-        textClassName="display !text-left !leading-[.85] !font-black text-[clamp(3.6rem,12vw,13rem)]"
-      >
-        Quatro passos
-      </ScrollFloat>
+      <h2 className="display text-[clamp(3.6rem,12vw,13rem)]">
+        <BlurText text="Quatro passos" animateBy="letters" effect="tilt" delay={45} className="block" />
+      </h2>
       <p className="mt-6 max-w-[34ch] text-paper/70">Passe o mouse (ou toque) em cada passo pra ver a chapa trabalhando.</p>
       <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {STEPS.map((s, i) => (
@@ -224,6 +217,81 @@ export function Sides() {
           <div className="label text-ember"><ShinyText text="Da chapa pro seu feed" color="#ff4d1f" shineColor="#ffd2a6" speed={2.4} /></div>
           <h3 className="display mt-4 text-[clamp(3rem,7vw,7rem)]">Arraste a pilha</h3>
           <p className="mt-4 max-w-[34ch] text-paper/75">Cada foto foi tirada às 2 da manhã, no balcão, com a chapa ainda estalando. Jogue pro lado pra ver a próxima.</p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** Joga os ingredientes: palavras que caem com física e podem ser arrastadas (FallingText). */
+export function Toss() {
+  return (
+    <section className="px-site py-sec">
+      <Label n="06">Ingredientes</Label>
+      <div className="grid grid-cols-12 items-end gap-6">
+        <h2 className="display col-span-12 min-w-0 text-[clamp(3.4rem,9vw,10rem)] lg:col-span-8">
+          <BlurText text="Joga tudo" animateBy="letters" effect="drift" delay={40} className="block" />
+          <span className="ital text-ember"><BlurText text="na chapa." animateBy="letters" effect="blur" delay={50} className="block" /></span>
+        </h2>
+        <p className="col-span-12 min-w-0 max-w-[30ch] text-paper/70 lg:col-span-4">Role até aqui e os ingredientes despencam. Arraste com o mouse ou o dedo.</p>
+      </div>
+      <div className="mt-10 h-[min(62vh,560px)] overflow-hidden rounded-[28px] border border-paper/10 bg-coal" data-cursor="Arraste">
+        <FallingText
+          text="Brioche Smash Cheddar Picles Cebola Bacon Jalapeño Chipotle Manteiga Flor-de-sal Pepper-jack Barbecue Fogo"
+          highlightWords={['Smash', 'Cheddar', 'Fogo', 'Bacon']}
+          trigger="scroll"
+          variant="tiles"
+          gravity={0.9}
+          bounciness={0.35}
+          draggable
+          fontSize="clamp(1.4rem, 3.2vw, 3rem)"
+          accentColor="#ff4d1f"
+          theme="dark"
+          backgroundColor="transparent"
+          className="h-full font-display font-black uppercase"
+        />
+      </div>
+    </section>
+  )
+}
+
+const NIGHT = [
+  { h: '22h', t: 'A chapa acende', d: 'Ferro a 180 °C, primeira bola de carne às 22h01.', img: './img/chapa.webp' },
+  { h: '00h', t: 'Começa a fila', d: 'Quem sai do bar, quem sai do plantão, quem só tava com fome.', img: './img/madrugada.webp' },
+  { h: '02h', t: 'Pico da noite', d: 'Cheddar escorrendo, Inferno saindo em dupla.', img: './img/queijo.webp' },
+  { h: '04h', t: 'Acabou a carne', d: 'Ou acabou a noite. O que vier primeiro.', img: './img/hero-cut.webp' },
+]
+
+/** A noite da chapa: cartas que trocam sozinhas (CardSwap). */
+export function Night() {
+  const small = typeof window !== 'undefined' && innerWidth < 520
+  return (
+    <section className="px-site py-sec overflow-hidden">
+      <Label n="09">A noite</Label>
+      <div className="grid grid-cols-12 items-center gap-10">
+        <div className="col-span-12 min-w-0 lg:col-span-5">
+          <h2 className="display text-[clamp(3.4rem,9vw,9.6rem)]">
+            <BlurText text="Uma noite" animateBy="letters" effect="tilt" delay={45} className="block" />
+            <span className="ital text-ember"><BlurText text="na chapa." animateBy="letters" effect="blur" delay={55} className="block" /></span>
+          </h2>
+          <p className="mt-6 max-w-[32ch] text-paper/70">Das 22h até a carne acabar. As cartas passam sozinhas; arraste pra adiantar.</p>
+        </div>
+        <div className="relative col-span-12 flex min-h-[420px] min-w-0 items-center justify-center lg:col-span-7" data-cursor="Arraste">
+          <CardSwap width={small ? 250 : 380} height={small ? 330 : 460} cardDistance={small ? 22 : 46} verticalDistance={small ? 30 : 56} delay={3200} pauseOnHover draggable skewAmount={5} theme="dark" cardRadius={26}>
+            {NIGHT.map(n => (
+              <Card key={n.h} customClass="overflow-hidden border border-paper/15 bg-coal">
+                <div className="relative h-full w-full">
+                  <img src={n.img} alt="" className={`absolute inset-0 h-full w-full ${n.img.includes('cut') ? 'object-contain p-8' : 'object-cover'} opacity-80`} draggable={false} />
+                  <div className="absolute inset-0 bg-[linear-gradient(transparent_35%,rgba(10,8,7,.92))]" />
+                  <div className="absolute inset-x-0 bottom-0 p-6">
+                    <div className="display text-[5.5rem] leading-[.8] text-ember">{n.h}</div>
+                    <div className="display mt-2 text-4xl">{n.t}</div>
+                    <p className="mt-2 text-[15px] leading-snug text-paper/75">{n.d}</p>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </CardSwap>
         </div>
       </div>
     </section>

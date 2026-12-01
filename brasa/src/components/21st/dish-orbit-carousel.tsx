@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import type React from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
@@ -53,6 +54,8 @@ export type DishOrbitCarouselProps = {
   onPlay?: (dish: Dish, index: number) => void
   onOrder?: (dish: Dish, index: number) => void
   onChange?: (index: number) => void
+  /** Replaces the rating card with custom content for the current dish. */
+  renderPanel?: (dish: Dish, index: number) => React.ReactNode
   className?: string
 }
 
@@ -240,6 +243,7 @@ export function DishOrbitCarousel({
   onPlay,
   onOrder,
   onChange,
+  renderPanel,
   className,
 }: DishOrbitCarouselProps) {
   const n = dishes.length
@@ -502,6 +506,9 @@ export function DishOrbitCarousel({
           <button type="button" className="dsh-btn" onClick={() => dish && onOrder?.(dish, index)}>{Icon.order}Pedir esse</button>
         </div>
 
+        {renderPanel && dish ? (
+          <div className="dsh-card">{renderPanel(dish, index)}</div>
+        ) : (
         <div className="dsh-card">
           <div className="dsh-tabs" role="tablist" aria-label="Detalhes do burger">
             {["overview", "ingredients"].map((t) => (
@@ -540,6 +547,7 @@ export function DishOrbitCarousel({
             ))}
           </div>
         </div>
+        )}
 
         <div className="dsh-strip">
           <button type="button" className="dsh-btn dsh-arrow" aria-label="Burger anterior" onClick={() => step(-1)}>

@@ -1,7 +1,8 @@
 import { Label } from './Extras'
-import { motion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
+import AnimatedList from './reactbits/AnimatedList'
 import DishOrbitCarousel, { type Dish } from './21st/dish-orbit-carousel'
-import { BURGERS } from '@/data'
+import { BURGERS, brl } from '@/data'
 import { useCart } from '@/cart'
 import { scrollToId } from './Nav'
 import { Line } from './Reveal'
@@ -54,6 +55,48 @@ export function Orbit() {
           loop={false}
           onOrder={(d, i) => add(BURGERS[i], document.querySelectorAll<HTMLElement>('.dsh-orbit img')[i] ?? null) ?? void d}
           onPlay={() => scrollToId('chapa')}
+          renderPanel={(_, i) => {
+            const b = BURGERS[i]
+            return (
+              <div className="flex flex-col gap-3 font-display">
+                <div className="flex items-end justify-between">
+                  <span className="label text-[10px] text-ash">Preço</span>
+                  <span className="relative block h-[1em] overflow-hidden text-[44px] font-black leading-none">
+                    <AnimatePresence mode="popLayout" initial={false}>
+                      <motion.span key={b.id} className="block" initial={{ y: '100%' }} animate={{ y: '0%' }} exit={{ y: '-100%' }} transition={{ type: 'spring', stiffness: 260, damping: 24 }}>
+                        {brl(b.price)}
+                      </motion.span>
+                    </AnimatePresence>
+                  </span>
+                </div>
+                <span className="label text-[10px] text-ash">Vai dentro</span>
+                <AnimatedList
+                  key={b.id}
+                  items={b.ings}
+                  theme="dark"
+                  accentColor="#ff4d1f"
+                  animation="pop"
+                  stagger={0.09}
+                  showGradients={false}
+                  displayScrollbar={false}
+                  gap={6}
+                  radius={12}
+                  width="100%"
+                  maxHeight="none"
+                  className="!text-[15px]"
+                />
+                <motion.button
+                  onClick={e => add(b, e.currentTarget)}
+                  className="label mt-1 rounded-full bg-ember py-3 text-[11px] text-ink"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.92 }}
+                  data-hover
+                >
+                  + Adicionar ao pedido
+                </motion.button>
+              </div>
+            )
+          }}
         />
       </div>
     </section>

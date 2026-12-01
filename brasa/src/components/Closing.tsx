@@ -68,7 +68,7 @@ export function Hours() {
     <section ref={ref} id="horario" className="px-site py-sec relative isolate overflow-hidden">
       <motion.img src="./img/madrugada.webp" alt="" aria-hidden className="absolute inset-0 -z-10 h-[120%] w-full object-cover opacity-60" style={{ y }} loading="lazy" />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(var(--color-ink),rgba(10,8,7,.3)_35%,rgba(10,8,7,.55)_70%,var(--color-ink))]" />
-      <Label n="08">Horário</Label>
+      <Label n="10">Horário</Label>
       <Rise className="label flex items-center gap-2">
         {open ? <><motion.span className="h-2 w-2 rounded-full bg-ember" animate={{ opacity: [1, 0.2, 1] }} transition={{ duration: 1.2, repeat: Infinity }} /><span className="text-ember">Chapa acesa</span> — fecha em</> : 'A chapa acende em'}
       </Rise>
@@ -100,7 +100,7 @@ export function Cta() {
   const classico = ITEMS.find(i => i.id === 'classico')!
   return (
     <section id="pedir" className="px-site py-sec overflow-hidden">
-      <Label n="09">Pedir</Label>
+      <Label n="11">Pedir</Label>
       <div className="grid grid-cols-12 items-center gap-10">
         <div className="col-span-12 min-w-0 lg:col-span-7">
           <h2 className="display text-[clamp(3.2rem,7.4vw,8.4rem)]">
