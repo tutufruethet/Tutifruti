@@ -2,7 +2,7 @@ import { Label } from './Extras'
 import { motion, useScroll, useTransform, type MotionValue } from 'motion/react'
 import { useRef } from 'react'
 import CountUp from './reactbits/CountUp'
-import { Line, Rise } from './Reveal'
+import { Line } from './Reveal'
 import { Spotlight } from './aceternity/spotlight-new'
 
 /** Palavra que acende conforme o scroll avança. */
@@ -56,7 +56,7 @@ export function Chapa() {
           <motion.img src="./img/chapa.webp" alt="Espátula esmagando a carne na chapa quente" className="h-full w-full object-cover" style={{ scale, rotate: rot }} />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,rgba(10,8,7,.8)_100%),linear-gradient(transparent_45%,rgba(10,8,7,.85))]" />
         </motion.div>
-        <div className="label absolute left-1/2 top-[calc(50%+11vmin)] -translate-x-1/2 text-ash">(07) — A chapa</div>
+        <div className="label absolute left-1/2 top-[calc(50%+11vmin)] -translate-x-1/2 text-ash">(01) — A chapa</div>
         <motion.div className="px-site absolute inset-x-0 bottom-0 grid grid-cols-12 items-end gap-5 pb-[clamp(1.5rem,4vw,3rem)]" style={{ opacity: txtO, y: txtY }}>
           <div className="display col-span-12 text-[clamp(6rem,24vw,24rem)] leading-[.78] md:col-span-8">
             <CountUp to={180} from={0} duration={1.6} />
@@ -64,7 +64,7 @@ export function Chapa() {
           </div>
           <div className="col-span-12 md:col-span-4">
             <div className="label text-ember">Reação de Maillard</div>
-            <p className="mt-3 max-w-[30ch] text-paper/85">Três segundos de pressão, contato total com o ferro. É isso que deixa a casca crocante e o meio suculento.</p>
+            <p className="mt-3 max-w-[26ch] text-paper/85">Três segundos de pressão. A borda vira renda.</p>
           </div>
         </motion.div>
       </div>
@@ -92,13 +92,12 @@ export function Cheese() {
         gradientSecond="radial-gradient(50% 50% at 50% 50%, hsla(20, 100%, 75%, .1) 0, hsla(20, 100%, 55%, .03) 80%, transparent 100%)"
         gradientThird="radial-gradient(50% 50% at 50% 50%, hsla(20, 100%, 75%, .07) 0, hsla(20, 100%, 45%, .02) 80%, transparent 100%)"
       />
-      <div className="label px-site absolute inset-x-0 top-[clamp(6rem,14vw,12rem)] flex items-center gap-4 text-ash">(08) — Detalhe<span className="hair h-px flex-1 border-t" /></div>
+      <div className="label px-site absolute inset-x-0 top-[clamp(6rem,14vw,12rem)] flex items-center gap-4 text-ash">(02) — Detalhe<span className="hair h-px flex-1 border-t" /></div>
       <div className="px-site absolute inset-x-0 bottom-[clamp(6rem,14vw,12rem)]">
         <h2 className="display text-[clamp(3.6rem,13vw,14rem)]">
           <Line>O queijo não</Line>
           <Line delay={0.08}>cobre. Ele <span className="ital text-[1.1em] text-ember">escorre.</span></Line>
         </h2>
-        <Rise delay={0.3} className="mt-8 max-w-[34ch] text-paper/80 md:ml-[58.33%]">Cheddar inglês curado, derretido em cima da carne ainda na chapa. Sem tampa, sem vapor. Só calor.</Rise>
       </div>
     </section>
   )

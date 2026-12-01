@@ -20,6 +20,7 @@ tags: [regra, design, antipadrao]
 | Centralizar com `translate(-50%,-50%)` algo que o GSAP move | `left: calc(50% - largura/2)` |
 | Foto plana fatiada pra fingir 3D | Foto recortada inteira + componente feito pro nicho |
 | `whileInView` no filho escondido pela máscara | Gatilho no pai, filho animado por variants |
+| Empilhar muitos componentes e seções de texto numa landing | Palco com o produto em destaque, troca por clique/scroll, pouco texto |
 | Verde/vermelho para vitória/derrota | Forma: bloco cheio, bloco cinza, só contorno |
 
 Related: [BRASA](../brasa.md) · [Football Legacy](../football-legacy.md) · [Cor e paleta](cor-e-paleta.md) · [Tipografia](tipografia.md) · [Checklist de entrega](../checklist-de-entrega.md)

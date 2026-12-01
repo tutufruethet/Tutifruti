@@ -8,7 +8,20 @@ tags: [pratica, landing, motion, react]
 
 Landing page de uma hamburgueria smash fictícia, aberta de madrugada, em [brasa/](../brasa/). Feita em React + Vite + Tailwind v4, com **Motion** (Framer Motion) como motor principal de animação. Para rodar: `cd brasa && npm install && npm run dev`.
 
-## Versão 2 (atual)
+## Versão 3 (atual): palco minimalista
+
+Correção do usuário: a v2 ficou com informação demais. Os sites que ele usa de referência (COFFEE, NOISE, CLOUD, do Pinterest) têm **uma palavra gigante atrás do produto, o produto no centro, cor de fundo própria por item e quase nenhum texto**. O item troca quando clica ou rola.
+
+| Parte | Como foi feito |
+|---|---|
+| Palco fixo: 6 itens, um por trecho de scroll | Seção alta + `sticky`, `useScroll` → índice; setas e pontos rolam até o trecho (Lenis) |
+| Troca de item | Palavra sai e entra letra por letra; produto sai girando e o novo entra com mola e desfoque; fundo muda de cor (`animate backgroundColor`) |
+| Pouco texto | Nome, preço, "Pedir" e 2 especificações pequenas nas laterais |
+| Resto da página | Só a chapa, o queijo, uma faixa e o pedido final |
+
+Regra que fica: **imagem e animação em primeiro plano; cada texto precisa justificar o lugar.** Ver [Erros que eu cometia](regras/erros-que-eu-cometia.md).
+
+## Versão 2
 
 | Parte da página | Como foi feito |
 |---|---|

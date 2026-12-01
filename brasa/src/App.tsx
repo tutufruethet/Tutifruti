@@ -5,12 +5,9 @@ import { CartProvider } from './cart'
 import { Loader } from './components/Loader'
 import { Nav } from './components/Nav'
 import { Cursor } from './components/Cursor'
-import { Hero } from './components/Hero'
-import { Orbit } from './components/Orbit'
-import { Chapa, Cheese, Manifesto } from './components/Story'
-import { Menu } from './components/Menu'
-import { CartDrawer, Cta, Footer, Hours, Velocity } from './components/Closing'
-import { Loop, Night, Process, Sides, Toss } from './components/Extras'
+import { Chapa, Cheese } from './components/Story'
+import { Stage } from './components/Stage'
+import { CartDrawer, Cta, Footer, Velocity } from './components/Closing'
 import ClickSpark from './components/reactbits/ClickSpark'
 
 export default function App() {
@@ -41,19 +38,10 @@ export default function App() {
           </AnimatePresence>
           <Nav />
           <main>
-            <Hero started={started || !loading} />
-            <Orbit />
-            <Loop />
-            <Manifesto />
-            <Menu />
-            <Process />
-            <Sides />
-            <Toss />
+            <Stage started={started || !loading} />
             <Chapa />
             <Velocity />
             <Cheese />
-            <Night />
-            <Hours />
             <Cta />
           </main>
           <Footer />

@@ -4,10 +4,9 @@ import { useCart } from '@/cart'
 import { EASE } from '@/data'
 
 const LINKS = [
-  { id: 'burgers', label: 'Burgers' },
-  { id: 'cardapio', label: 'Cardápio' },
+  { id: 'top', label: 'Cardápio' },
   { id: 'chapa', label: 'A chapa' },
-  { id: 'horario', label: 'Horário' },
+  { id: 'pedir', label: 'Pedir' },
 ]
 
 export function scrollToId(id: string) {
@@ -34,10 +33,7 @@ export function Nav() {
   useEffect(() => {
     const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-45% 0px -50% 0px' })
     LINKS.forEach(l => { const el = document.getElementById(l.id); if (el) io.observe(el) })
-    const top = document.getElementById('top')
-    const io2 = new IntersectionObserver(([e]) => e.isIntersecting && setActive(null), { rootMargin: '-50% 0px -50% 0px' })
-    if (top) io2.observe(top)
-    return () => { io.disconnect(); io2.disconnect() }
+    return () => io.disconnect()
   }, [])
 
   useEffect(() => { if (bump) setHidden(false) }, [bump])

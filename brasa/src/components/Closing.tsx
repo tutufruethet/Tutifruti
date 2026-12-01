@@ -5,8 +5,6 @@ import CountUp from './reactbits/CountUp'
 import Magnet from './reactbits/Magnet'
 import TiltedCard from './reactbits/TiltedCard'
 import StarBorder from './reactbits/StarBorder'
-import GlareHover from './reactbits/GlareHover'
-import RotatingText from './reactbits/RotatingText'
 import { ScrollVelocity } from './reactbits/ScrollVelocity'
 import { Letters, Line, Rise } from './Reveal'
 import { useCart } from '@/cart'
@@ -97,34 +95,26 @@ export function Hours() {
 
 export function Cta() {
   const { setOpen, count, add } = useCart()
+  const { open, hh, mm } = useClock()
   const classico = ITEMS.find(i => i.id === 'classico')!
   return (
     <section id="pedir" className="px-site py-sec overflow-hidden">
-      <Label n="11">Pedir</Label>
+      <Label n="03">Pedir</Label>
       <div className="grid grid-cols-12 items-center gap-10">
         <div className="col-span-12 min-w-0 lg:col-span-7">
-          <h2 className="display text-[clamp(3.2rem,7.4vw,8.4rem)]">
-            <Line>Fome não tem</Line>
-            <Line delay={0.08}>horário. <span className="ital text-ember">A gente</span></Line>
-            <Line delay={0.16}>também não.</Line>
+          <h2 className="display text-[clamp(3.4rem,8vw,9rem)]">
+            <Line>Fome não</Line>
+            <Line delay={0.08}>tem <span className="ital text-ember">horário.</span></Line>
           </h2>
-          <p className="mt-10 max-w-[34ch] text-paper/75">
-            Entrega até 4h num raio de 6 km, ou passa no balcão. Hoje a fome pede{' '}
-            <RotatingText
-              texts={['um Duplo.', 'um Inferno.', 'fritas.', 'um shake.', 'tudo.']}
-              mainClassName="ital inline-flex overflow-hidden rounded-md bg-ember px-2 text-ink"
-              staggerFrom="last"
-              staggerDuration={0.025}
-              rotationInterval={2200}
-              splitLevelClassName="overflow-hidden pb-0.5"
-              transition={{ type: 'spring', damping: 30, stiffness: 400 }}
-            />
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="label mt-8 flex items-center gap-2 text-ash">
+            <motion.span className="h-2 w-2 rounded-full bg-ember" animate={{ opacity: [1, 0.2, 1] }} transition={{ duration: 1.2, repeat: Infinity }} />
+            {open ? <>Chapa acesa · fecha em {hh}h{mm}</> : <>Chapa acende em {hh}h{mm}</>}
+          </div>
+          <div className="mt-10">
             <Magnet padding={80} magnetStrength={3}>
               <StarBorder
                 as="button"
-                onClick={() => (count ? setOpen(true) : scrollToId('cardapio'))}
+                onClick={() => (count ? setOpen(true) : scrollToId('top'))}
                 color="#ff4d1f"
                 trailColor="#ffd2a6"
                 backgroundColor="#15110e"
@@ -141,9 +131,6 @@ export function Cta() {
                 {count ? 'Ver meu pedido ↗' : 'Montar pedido ↗'}
               </StarBorder>
             </Magnet>
-            <GlareHover width="auto" height="auto" background="transparent" borderRadius="999px" borderColor="rgba(243,236,225,.2)" glareColor="#ff4d1f" glareOpacity={0.5} mode="loop" interval={2600}>
-              <a href="#horario" onClick={e => { e.preventDefault(); scrollToId('horario') }} className="label block px-6 py-5" data-hover>Ver horário</a>
-            </GlareHover>
           </div>
         </div>
         <div className="col-span-12 flex min-w-0 justify-center lg:col-span-5" data-cursor="Inclina">
@@ -164,12 +151,9 @@ export function Cta() {
             displayOverlayContent
             overlayDepth={60}
             overlayContent={
-              <div className="flex h-full w-full flex-col justify-between p-6">
-                <span className="label self-start rounded-full bg-ember px-3 py-1.5 text-ink">O original</span>
-                <div className="flex items-end justify-between">
-                  <span className="display text-6xl drop-shadow-[0_6px_20px_rgba(0,0,0,.8)]">Clássico</span>
-                  <motion.button onClick={e => { e.stopPropagation(); add(classico, e.currentTarget) }} className="label rounded-full bg-paper px-4 py-3 text-ink" whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.9 }} data-hover>+ R$ 34</motion.button>
-                </div>
+              <div className="flex h-full w-full items-end justify-between gap-2 p-4 md:p-6">
+                <span className="display text-4xl drop-shadow-[0_6px_20px_rgba(0,0,0,.8)] md:text-6xl">Clássico</span>
+                <motion.button onClick={e => { e.stopPropagation(); add(classico, e.currentTarget) }} className="label rounded-full bg-paper px-4 py-3 text-ink" whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.9 }} data-hover>+ R$ 34</motion.button>
               </div>
             }
           />
@@ -192,7 +176,7 @@ export function Footer() {
       <div className="display overflow-hidden text-center text-[34vw] leading-[.78] text-paper">
         <Letters text="BRASA" inView stagger={0.07} />
       </div>
-      <p className="label mt-6 max-w-[80ch] text-[11px] text-ash">Feito com Motion, GSAP, Lenis, componentes do 21st.dev (Food Menu Scroll Carousel, Cursor Image Trail), React Bits (RotatingText, ScrollVelocity, CountUp, Magnet, ClickSpark), Aceternity (Expandable Card, Spotlight) e o padrão Tubelight Navbar do 21st.dev. Marca fictícia.</p>
+      <p className="label mt-6 max-w-[80ch] text-[11px] text-ash">Feito com Motion, Lenis e componentes de React Bits (ClickSpark, Magnet, CountUp, ScrollVelocity, StarBorder, TiltedCard), Aceternity (Spotlight) e o padrão Tubelight Navbar do 21st.dev. Marca fictícia.</p>
     </footer>
   )
 }
