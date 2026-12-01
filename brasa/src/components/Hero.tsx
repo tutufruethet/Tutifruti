@@ -7,6 +7,7 @@ import RotatingText from './reactbits/RotatingText'
 import Magnet from './reactbits/Magnet'
 import { EASE } from '@/data'
 import { scrollToId } from './Nav'
+import { Seal, Sticker } from './Extras'
 
 const TRAIL = ['hero-cut', 'classico-cut', 'fritas-cut', 'bacon-cut', 'shake-cut', 'picante-cut'].map(n => `./img/${n}.webp`)
 
@@ -81,6 +82,19 @@ export function Hero({ started }: { started: boolean }) {
             </motion.div>
           </motion.div>
         </motion.div>
+
+        {/* selo giratório + adesivo */}
+        <motion.div
+          className="pointer-events-auto absolute bottom-[22%] left-[7vw] z-10 hidden md:block"
+          style={{ opacity: fade }}
+          initial={{ scale: 0, rotate: -180 }}
+          animate={started ? { scale: 1, rotate: 0 } : {}}
+          transition={{ type: 'spring', stiffness: 90, damping: 12, delay: 1.1 }}
+          data-hover
+        >
+          <Seal />
+        </motion.div>
+        {started && <Sticker />}
 
         {/* metadados */}
         <motion.div

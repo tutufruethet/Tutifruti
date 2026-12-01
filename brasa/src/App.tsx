@@ -10,6 +10,7 @@ import { Orbit } from './components/Orbit'
 import { Chapa, Cheese, Manifesto } from './components/Story'
 import { Menu } from './components/Menu'
 import { CartDrawer, Cta, Footer, Hours, Velocity } from './components/Closing'
+import { Loop, Process, Sides } from './components/Extras'
 import ClickSpark from './components/reactbits/ClickSpark'
 
 export default function App() {
@@ -42,8 +43,11 @@ export default function App() {
           <main>
             <Hero started={started || !loading} />
             <Orbit />
+            <Loop />
             <Manifesto />
             <Menu />
+            <Process />
+            <Sides />
             <Chapa />
             <Velocity />
             <Cheese />

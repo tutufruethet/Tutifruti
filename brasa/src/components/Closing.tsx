@@ -1,7 +1,11 @@
+import { Label } from './Extras'
 import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import CountUp from './reactbits/CountUp'
 import Magnet from './reactbits/Magnet'
+import TiltedCard from './reactbits/TiltedCard'
+import StarBorder from './reactbits/StarBorder'
+import GlareHover from './reactbits/GlareHover'
 import RotatingText from './reactbits/RotatingText'
 import { ScrollVelocity } from './reactbits/ScrollVelocity'
 import { Letters, Line, Rise } from './Reveal'
@@ -64,7 +68,7 @@ export function Hours() {
     <section ref={ref} id="horario" className="px-site py-sec relative isolate overflow-hidden">
       <motion.img src="./img/madrugada.webp" alt="" aria-hidden className="absolute inset-0 -z-10 h-[120%] w-full object-cover opacity-60" style={{ y }} loading="lazy" />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(var(--color-ink),rgba(10,8,7,.3)_35%,rgba(10,8,7,.55)_70%,var(--color-ink))]" />
-      <div className="label mb-10 flex items-center gap-4 text-ash">(06) — Horário<span className="hair h-px flex-1 border-t" /></div>
+      <Label n="08">Horário</Label>
       <Rise className="label flex items-center gap-2">
         {open ? <><motion.span className="h-2 w-2 rounded-full bg-ember" animate={{ opacity: [1, 0.2, 1] }} transition={{ duration: 1.2, repeat: Infinity }} /><span className="text-ember">Chapa acesa</span> — fecha em</> : 'A chapa acende em'}
       </Rise>
@@ -92,39 +96,84 @@ export function Hours() {
 }
 
 export function Cta() {
-  const { setOpen, count } = useCart()
+  const { setOpen, count, add } = useCart()
+  const classico = ITEMS.find(i => i.id === 'classico')!
   return (
-    <section id="pedir" className="px-site py-sec">
-      <div className="label mb-10 flex items-center gap-4 text-ash">(07) — Pedir<span className="hair h-px flex-1 border-t" /></div>
-      <h2 className="display text-[clamp(3.6rem,11vw,12rem)]">
-        <Line>Fome não tem</Line>
-        <Line delay={0.08}>horário. <span className="ital text-ember">A gente</span></Line>
-        <Line delay={0.16}>também não.</Line>
-      </h2>
-      <div className="mt-14 flex flex-wrap items-center justify-between gap-8">
-        <p className="max-w-[34ch] text-paper/75">
-          Entrega até 4h num raio de 6 km, ou passa no balcão. Hoje a fome pede{' '}
-          <RotatingText
-            texts={['um Duplo.', 'um Inferno.', 'fritas.', 'um shake.', 'tudo.']}
-            mainClassName="ital inline-flex overflow-hidden rounded-md bg-ember px-2 text-ink"
-            staggerFrom="last"
-            staggerDuration={0.025}
-            rotationInterval={2200}
-            splitLevelClassName="overflow-hidden pb-0.5"
-            transition={{ type: 'spring', damping: 30, stiffness: 400 }}
+    <section id="pedir" className="px-site py-sec overflow-hidden">
+      <Label n="09">Pedir</Label>
+      <div className="grid grid-cols-12 items-center gap-10">
+        <div className="col-span-12 min-w-0 lg:col-span-7">
+          <h2 className="display text-[clamp(3.2rem,7.4vw,8.4rem)]">
+            <Line>Fome não tem</Line>
+            <Line delay={0.08}>horário. <span className="ital text-ember">A gente</span></Line>
+            <Line delay={0.16}>também não.</Line>
+          </h2>
+          <p className="mt-10 max-w-[34ch] text-paper/75">
+            Entrega até 4h num raio de 6 km, ou passa no balcão. Hoje a fome pede{' '}
+            <RotatingText
+              texts={['um Duplo.', 'um Inferno.', 'fritas.', 'um shake.', 'tudo.']}
+              mainClassName="ital inline-flex overflow-hidden rounded-md bg-ember px-2 text-ink"
+              staggerFrom="last"
+              staggerDuration={0.025}
+              rotationInterval={2200}
+              splitLevelClassName="overflow-hidden pb-0.5"
+              transition={{ type: 'spring', damping: 30, stiffness: 400 }}
+            />
+          </p>
+          <div className="mt-10 flex flex-wrap items-center gap-4">
+            <Magnet padding={80} magnetStrength={3}>
+              <StarBorder
+                as="button"
+                onClick={() => (count ? setOpen(true) : scrollToId('cardapio'))}
+                color="#ff4d1f"
+                trailColor="#ffd2a6"
+                backgroundColor="#15110e"
+                textColor="#f3ece1"
+                radius={999}
+                stars={3}
+                glow={0.8}
+                sparkle
+                hover="brighten"
+                clickPulse
+                className="display !px-10 !py-6 text-[clamp(1.6rem,2.6vw,2.4rem)]"
+                data-hover
+              >
+                {count ? 'Ver meu pedido ↗' : 'Montar pedido ↗'}
+              </StarBorder>
+            </Magnet>
+            <GlareHover width="auto" height="auto" background="transparent" borderRadius="999px" borderColor="rgba(243,236,225,.2)" glareColor="#ff4d1f" glareOpacity={0.5} mode="loop" interval={2600}>
+              <a href="#horario" onClick={e => { e.preventDefault(); scrollToId('horario') }} className="label block px-6 py-5" data-hover>Ver horário</a>
+            </GlareHover>
+          </div>
+        </div>
+        <div className="col-span-12 flex min-w-0 justify-center lg:col-span-5" data-cursor="Inclina">
+          <TiltedCard
+            imageSrc="./img/classico-sq.webp"
+            altText="Clássico"
+            containerHeight="min(460px, 86vw)"
+            containerWidth="min(460px, 86vw)"
+            imageHeight="min(460px, 86vw)"
+            imageWidth="min(460px, 86vw)"
+            rotateAmplitude={16}
+            scaleOnHover={1.06}
+            radius={32}
+            glare={0.35}
+            glareColor="#ffb27a"
+            parallax={1}
+            floating
+            displayOverlayContent
+            overlayDepth={60}
+            overlayContent={
+              <div className="flex h-full w-full flex-col justify-between p-6">
+                <span className="label self-start rounded-full bg-ember px-3 py-1.5 text-ink">O original</span>
+                <div className="flex items-end justify-between">
+                  <span className="display text-6xl drop-shadow-[0_6px_20px_rgba(0,0,0,.8)]">Clássico</span>
+                  <motion.button onClick={e => { e.stopPropagation(); add(classico, e.currentTarget) }} className="label rounded-full bg-paper px-4 py-3 text-ink" whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.9 }} data-hover>+ R$ 34</motion.button>
+                </div>
+              </div>
+            }
           />
-        </p>
-        <Magnet padding={80} magnetStrength={3}>
-          <motion.button
-            onClick={() => (count ? setOpen(true) : scrollToId('cardapio'))}
-            className="fire-border display relative rounded-full bg-coal px-10 py-7 text-[clamp(1.6rem,2.6vw,2.4rem)]"
-            whileHover={{ scale: 1.06, backgroundColor: '#ff4d1f', color: '#0a0807' }}
-            whileTap={{ scale: 0.94 }}
-            data-hover
-          >
-            {count ? 'Ver meu pedido ↗' : 'Montar pedido ↗'}
-          </motion.button>
-        </Magnet>
+        </div>
       </div>
     </section>
   )

@@ -1,3 +1,4 @@
+import { Label } from './Extras'
 import { motion } from 'motion/react'
 import DishOrbitCarousel, { type Dish } from './21st/dish-orbit-carousel'
 import { BURGERS } from '@/data'
@@ -36,7 +37,7 @@ export function Orbit() {
   return (
     <section id="burgers" className="relative">
       <div className="px-site pt-[clamp(6rem,12vw,10rem)] pb-10">
-        <div className="label mb-10 flex items-center gap-4 text-ash">(01) — Os burgers<span className="hair h-px flex-1 border-t" /></div>
+        <Label n="01">Os burgers</Label>
         <h2 className="display text-[clamp(3.6rem,12vw,13rem)]">
           <Line>Quatro jeitos</Line>
           <Line delay={0.08}>de <span className="ital text-ember">perder</span> o sono</Line>

@@ -1,3 +1,4 @@
+import { Label } from './Extras'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { useOutsideClick } from '@/hooks/use-outside-click'
@@ -27,7 +28,7 @@ export function Menu() {
 
   return (
     <section id="cardapio" className="px-site py-sec relative">
-      <div className="label mb-10 flex items-center gap-4 text-ash">(03) — Cardápio<span className="hair h-px flex-1 border-t" /></div>
+      <Label n="03">Cardápio</Label>
       <div className="grid grid-cols-12 items-end gap-5">
         <h2 className="display col-span-12 text-[clamp(3.6rem,12vw,13rem)] md:col-span-8">
           <Line>O que sai</Line>

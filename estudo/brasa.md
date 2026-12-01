@@ -24,6 +24,12 @@ Landing page de uma hamburgueria smash fictícia, aberta de madrugada, em [brasa
 | Pedido: foto voa até o carrinho, gaveta com itens animados | keyframes em arco + `layout` |
 | Navbar com lâmpada que desliza | padrão Tubelight Navbar (21st.dev), `layoutId="lamp"` |
 | Faíscas no clique, botão magnético, texto que gira | ClickSpark, Magnet, RotatingText (React Bits) |
+| Selo giratório e adesivo que descola no hero | CircularText, StickerPeel (React Bits) |
+| Faixa de texto em arco | CurvedLoop (React Bits) |
+| Como nasce: 4 passos com transição de pixels | PixelTransition + ScrollFloat (React Bits) |
+| Do lado: cartas que quicam e pilha de fotos arrastável | BounceCards, Stack, BlurText, ShinyText (React Bits) |
+| Rótulos que se decifram | DecryptedText (React Bits) |
+| CTA: cartão 3D inclinável, botão com estrelas, reflexo | TiltedCard, StarBorder, GlareHover (React Bits) |
 
 Fontes: **Big Shoulders Display** (condensada, cara de letreiro de lanchonete) + **Instrument Serif** (corpo e itálico de destaque).
 
@@ -37,6 +43,8 @@ Fontes: **Big Shoulders Display** (condensada, cara de letreiro de lanchonete) +
 - **CountUp no modo "roll" quebra com fontes condensadas de entrelinha baixa;** use o modo de contagem.
 - **Registro do 21st.dev precisa de chave.** O `21st login` não funciona em container na nuvem (o retorno cai em `localhost`); use a chave de API pela API MCP (`POST /api/mcp` com `x-api-key`). O plano grátis libera 2 componentes por dia: escolha os que mudam a página.
 - **Dribbble bloqueia fetch automático** (202 com corpo vazio).
+- **ScrollFloat termina tarde por padrão:** ajuste `scrollStart`/`scrollEnd` (ex.: `top 92%` → `top 45%`), senão o título fica invisível na maior parte do scroll.
+- **Artefato do claude.ai:** dá pra publicar o build do Vite. CSS inline na página, JS e imagens como arquivos de apoio, caminhos relativos (`base: './'`).
 
 ## Versão 1
 
