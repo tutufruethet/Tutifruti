@@ -23,6 +23,7 @@ Curta de ~32s em loop em [motion/index.html](../motion/index.html): 160 mil part
 - **Escuro vale mais que luz:** a singularidade ficou boa quando deixou de ser um núcleo brilhante e virou sombra escura com anel fino e disco (estilo buraco negro).
 - **`mix-blend-mode: difference` sobre fundo claro sai da paleta** (legenda ficou azul-esverdeada sobre o bloom). Com fundo vivo e brilhante, texto liso com sombra suave.
 - **Máscara de linha corta acento** (Ó, É): além do padding de baixo, dar padding em cima.
+- **Vídeo sem GPU:** `?capture` desliga o relógio; `window.__m.capture(segundos)` desenha um quadro exato (legendas também são calculadas pelo tempo, sem transição CSS). Um script do Playwright tira um JPEG por quadro e manda direto pro ffmpeg: o vídeo sai liso mesmo com o renderizador lento (~0,7s por quadro em 1080p). A trilha é sintetizada à parte nos mesmos tempos e juntada no MP4.
 - **Teste congelado:** `?t=12.5` fixa o tempo e `?n=` muda a quantidade de partículas; dá para revisar cada momento do loop com screenshot, sem depender do FPS do renderizador por software.
 
 Related: [Ilha 3D](mundo-3d.md) · [Movimento](regras/movimento.md) · [Fundo vivo e 3D](regras/fundo-vivo-e-3d.md) · [Checklist de entrega](checklist-de-entrega.md)

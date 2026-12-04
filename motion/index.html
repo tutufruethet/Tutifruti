@@ -77,6 +77,8 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 .nogl{display:none;position:fixed;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:1rem;text-align:center;padding:var(--m)}
 .nogl h1{font-size:clamp(3rem,16vw,14rem);font-weight:500;letter-spacing:-.05em;line-height:.9}
 body.no-gl .nogl{display:flex}
+body.capture .ctl,body.capture .cur,body.capture .ld{display:none}
+body.capture .cap__w{transition:none}
 body.no-gl canvas,body.no-gl .ld,body.no-gl .bar,body.no-gl .cap,body.no-gl .ctl{display:none}
 
 @media (max-width:700px){
@@ -131,7 +133,8 @@ const Q = new URLSearchParams(location.search);
 const mobile = matchMedia('(pointer:coarse)').matches || innerWidth < 700;
 const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const N = +Q.get('n') || (mobile ? 70000 : 160000);
-const FROZEN = Q.has('t') ? +Q.get('t') : null;
+const CAPTURE = Q.has('capture');
+const FROZEN = Q.has('t') ? +Q.get('t') : CAPTURE ? 0 : null;
 const DPR = Math.min(devicePixelRatio, mobile ? 1.5 : 1.75);
 const FOV = 35;
 
@@ -532,11 +535,12 @@ const segs = S.map((s, i) => {
   b.onclick = e => { e.stopPropagation(); seek(i); };
   bar.appendChild(b); return b;
 });
-let capEl = null;
+let capEl = null, capOld = null, capBorn = 0;
 function caption(i) {
   capi.textContent = `(0${i + 1}) — 05`;
   const w = document.createElement('em'); w.className = 'cap__w'; w.textContent = S[i].name;
   capb.appendChild(w);
+  if (CAPTURE) { if (capOld) capOld.remove(); capOld = capEl; capEl = w; capBorn = S[i].start; return; }
   if (capEl) { const old = capEl; old.classList.add('out'); setTimeout(() => old.remove(), 1200); }
   capEl = w; requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add('in')));
 }
@@ -593,8 +597,12 @@ let last = performance.now(), started = false;
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min((now - last) / 1000, .1); last = now;
+  if (CAPTURE) return;
   if (FROZEN === null && !paused && !reduced && started) { T = (T + dt) % TOTAL; clock += dt; }
   if (FROZEN !== null) clock = FROZEN;
+  update();
+}
+function update() {
 
   const i = sceneAt(T), s = S[i], pv = S[(i + S.length - 1) % S.length], local = T - s.start;
   if (i !== lastI) { if (started) onScene(i); lastI = i; }
@@ -641,7 +649,14 @@ function frame(now) {
   grade.uniforms.uFlash.value = flash;
 
   // HUD
-  const sec = Math.floor(T), fr = Math.floor((T % 1) * 24);
+  if (CAPTURE) {
+    let lc = T - capBorn; if (lc < 0) lc += TOTAL;
+    const pc = 1 - Math.pow(2, -10 * clamp(lc / 1.1, 0, 1));
+    if (capEl) capEl.style.transform = `translateY(${110 * (1 - pc)}%)`;
+    if (capOld) capOld.style.transform = `translateY(${-110 * pc}%)`;
+  }
+  const HT = CAPTURE ? clock : T;
+  const sec = Math.floor(HT), fr = Math.floor((HT % 1) * 24);
   tc.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}:${String(fr).padStart(2, '0')}`;
   segs.forEach((g, k2) => g.style.setProperty('--p', k2 < i ? 1 : k2 > i ? 0 : clamp(local / (s.trans + s.hold), 0, 1)));
 
@@ -659,8 +674,12 @@ function frame(now) {
   $('ld').classList.add('done');
   started = true; lastI = -1;
   if (FROZEN !== null) $('ld').style.display = 'none';
+  if (CAPTURE) document.body.classList.add('capture');
   requestAnimationFrame(frame);
-  window.__m = { seek, S, get T() { return T; }, set T(v) { T = v; } };
+  const T0 = S[0].trans;
+  window.__m = { seek, S, TOTAL, get T() { return T; }, set T(v) { T = v; },
+    capture(vt) { T = (T0 + vt) % TOTAL; clock = vt; update(); return T; } };
+  if (CAPTURE) { lastI = -1; window.__m.capture(0); }
 })();
 </script>
 </body>
