@@ -1,0 +1,5 @@
+node_modules/
+out/
+# Fotos, logo e áudios são da VR Arena Janga / gerados no Higgsfield: ficam fora do git.
+public/img/
+public/audio/
