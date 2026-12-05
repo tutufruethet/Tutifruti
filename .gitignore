@@ -1,4 +1,29 @@
-# Obsidian: per-machine state stays local; app.json travels
+# Dependências e builds
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Segredos
+.env*
+!.env.example
+
+# Vercel
+.vercel/
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Obsidian: o estado de cada máquina fica local; app.json viaja
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
 .obsidian/cache

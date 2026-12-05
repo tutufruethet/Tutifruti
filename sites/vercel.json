@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [{ "source": "/", "destination": "/mundo/", "permanent": false }],
+  "headers": [
+    {
+      "source": "/(.*)\\.(webp|jpg|png|glb|gltf|hdr)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    }
+  ]
+}
