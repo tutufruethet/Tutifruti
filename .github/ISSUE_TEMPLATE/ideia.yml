@@ -1,0 +1,18 @@
+name: Ideia
+description: Feature nova ou melhoria
+labels: [ideia]
+body:
+  - type: dropdown
+    id: projeto
+    attributes:
+      label: Projeto
+      options: [Football Legacy, Mundo (Ilha 3D), Portfólio, Demo, Repositório, Projeto novo]
+    validations:
+      required: true
+  - type: textarea
+    id: ideia
+    attributes:
+      label: A ideia
+      description: O que e, principalmente, por quê.
+    validations:
+      required: true

@@ -1,0 +1,35 @@
+name: Football Legacy
+
+on:
+  push:
+    branches: [Main]
+    paths: ["apps/football-legacy/**", ".github/workflows/football-legacy.yml"]
+  pull_request:
+    paths: ["apps/football-legacy/**", ".github/workflows/football-legacy.yml"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: apps/football-legacy
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/football-legacy/package-lock.json
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Testes
+        run: npm test
+      - name: Build
+        run: npm run build

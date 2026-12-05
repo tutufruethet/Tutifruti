@@ -1,0 +1,28 @@
+name: Bug
+description: Algo quebrou ou está estranho
+labels: [bug]
+body:
+  - type: dropdown
+    id: projeto
+    attributes:
+      label: Projeto
+      options: [Football Legacy, Mundo (Ilha 3D), Portfólio, Demo, Outro]
+    validations:
+      required: true
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu
+      description: E o que você esperava que acontecesse.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir
+      placeholder: "1. Abri...\n2. Cliquei em...\n3. Apareceu..."
+  - type: input
+    id: aparelho
+    attributes:
+      label: Aparelho e navegador
+      placeholder: iPhone 15, Safari
