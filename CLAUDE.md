@@ -18,7 +18,7 @@ A raiz guarda só arquivos de configuração e documentação. Não crie pastas 
 1. Escolha o lugar: tem build (`npm run build`)? Vai em `apps/<nome>`. É HTML estático? Vai em `sites/<nome>`.
 2. Nome da pasta em kebab-case, sem acento (`hamburgueria-centro`, não `Hamburgueria Centro`).
 3. Todo projeto tem um `README.md` curto: o que é, como rodar e como testar.
-4. Coloque uma linha na tabela de projetos do [README.md](README.md) raiz, com print em `.github/assets/<nome>.png` (1440×900).
+4. Coloque uma linha na tabela de projetos do [README.md](README.md) raiz, com print em `.github/assets/<nome>.webp` (1440×900).
 5. App em `apps/` com testes: crie um workflow em [.github/workflows/](.github/workflows/) seguindo o do Football Legacy.
 6. Projeto visual: crie a nota de prática em `docs/estudo/` e ligue no índice.
 
