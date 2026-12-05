@@ -6,7 +6,7 @@ tags: [pratica, demo]
 
 # Demo Tutifruti
 
-Landing page em [demo/index.html](../demo/index.html), sem dependências (WebGL puro). Abra direto no navegador.
+Landing page em [sites/demo/index.html](../../sites/demo/index.html), sem dependências (WebGL puro). Abra direto no navegador.
 
 | Parte da página | Regra aplicada |
 |---|---|

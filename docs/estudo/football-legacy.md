@@ -6,7 +6,7 @@ tags: [pratica, app, jogo]
 
 # Football Legacy (app de jogo)
 
-Simulador de carreira de futebol em [football-legacy/](../football-legacy/README.md) (Next.js). Primeiro uso das regras numa **interface densa** (tabelas, chat, painel), não numa landing page.
+Simulador de carreira de futebol em [apps/football-legacy/](../../apps/football-legacy/README.md) (Next.js). Primeiro uso das regras numa **interface densa** (tabelas, chat, painel), não numa landing page.
 
 | Parte do app | Regra aplicada |
 |---|---|

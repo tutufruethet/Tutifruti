@@ -6,7 +6,7 @@ tags: [pratica, 3d, webgl]
 
 # Ilha 3D (prova real)
 
-Portfólio em dois níveis em [mundo/index.html](../mundo/index.html): o **nível 1** é a página editorial; o **nível 2** é uma ilha em Three.js com um carro para dirigir até os outdoors das fotos.
+Portfólio em dois níveis em [sites/mundo/index.html](../../sites/mundo/index.html): o **nível 1** é a página editorial; o **nível 2** é uma ilha em Three.js com um carro para dirigir até os outdoors das fotos.
 
 | Parte | Técnica | De onde veio |
 |---|---|---|
