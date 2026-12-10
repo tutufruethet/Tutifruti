@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como colocar a fonte no PC, cabo por cabo</title>
+<meta name="description" content="Tutorial visual: como instalar a fonte de alimentação no gabinete, onde vai cada cabo e onde ele nunca deve ir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0b0c; --paper:#edebe6; --gray:#8a8883; --accent:#ff4d1f;
+  --line:rgba(237,235,230,.14);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --m:clamp(1rem,3vw,2.5rem);
+  --sans:"Instrument Sans",system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+em{font-family:var(--serif);font-style:italic;font-weight:400}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--gray);font-weight:500}
+.acc{color:var(--accent)}
+a{color:inherit}
+
+/* Menu */
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:1.1rem var(--m);mix-blend-mode:difference;color:#fff}
+.nav b{font-weight:600;letter-spacing:-.01em}
+.nav nav{display:flex;gap:1.6rem}
+.nav nav a{text-decoration:none;font-size:12px;text-transform:uppercase;letter-spacing:.08em;position:relative}
+.nav nav a::after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.nav nav a:hover::after{transform:scaleX(1)}
+
+/* Hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.25rem;padding:0 var(--m) 2.5rem;align-content:end;position:relative}
+.hero h1{grid-column:1/-1;font-size:clamp(2.6rem,11vw,11rem);line-height:.9;letter-spacing:-.045em;font-weight:500}
+.line{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.16em}
+.line>span{display:block;transform:translateY(110%);transition:transform 1.1s var(--ease)}
+.ready .line>span{transform:none}
+.ready .line:nth-child(2)>span{transition-delay:.08s}
+.ready .line:nth-child(3)>span{transition-delay:.16s}
+.hero .meta{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line)}
+.hero .lead{max-width:30rem;color:var(--paper);opacity:.75}
+.hero .top{position:absolute;top:5rem;left:var(--m);right:var(--m);display:flex;justify-content:space-between}
+
+/* Antes */
+.sec{padding:clamp(6rem,14vw,12rem) var(--m);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.25rem}
+.sec>*{min-width:0}
+.sec .head{grid-column:1/5}
+.sec .head h2{font-size:clamp(2.2rem,5vw,4.6rem);line-height:.95;letter-spacing:-.04em;font-weight:500;margin-top:1rem}
+.sec .body{grid-column:6/-1}
+.rows{list-style:none;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:1rem;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.rows li .n{color:var(--gray);font-size:12px;letter-spacing:.08em;padding-top:.3rem}
+.rows li b{font-weight:500;display:block;font-size:1.15rem;letter-spacing:-.01em}
+.rows li p{color:var(--gray);margin-top:.2rem}
+.rows li p strong{color:var(--paper);font-weight:500}
+
+/* Palco */
+.stage{position:relative;height:calc(var(--steps) * 85vh)}
+.pin{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.25rem;padding:5rem var(--m) 2rem;overflow:hidden}
+.pin>*{min-width:0}
+.bignum{position:absolute;right:calc(var(--m) - .05em);bottom:-.18em;font-size:clamp(14rem,38vw,40rem);line-height:1;letter-spacing:-.06em;font-weight:500;color:transparent;-webkit-text-stroke:1px rgba(237,235,230,.08);pointer-events:none;font-variant-numeric:tabular-nums}
+.copy{grid-column:1/6;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.steps{position:relative;min-height:25rem}
+.step{position:absolute;inset:0 0 auto;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s}
+.step.on{opacity:1;visibility:visible}
+.step .line>span{transition-duration:1s}
+.step:not(.on) .line>span{transform:translateY(110%)}
+.step.on .line>span{transform:none}
+.step h3{font-size:clamp(2rem,4.2vw,4rem);line-height:.95;letter-spacing:-.04em;font-weight:500;margin:.9rem 0 1.2rem}
+.step p{color:rgba(237,235,230,.72);max-width:28rem}
+.where{margin-top:1.4rem;border-top:1px solid var(--line)}
+.where div{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.8rem;padding:.7rem 0;border-bottom:1px solid var(--line);font-size:15px}
+.where dt{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--gray);padding-top:.15rem}
+.where .no dt{color:var(--accent)}
+.where dd{color:var(--paper)}
+.dots{display:flex;gap:.4rem;margin-top:2rem;flex-wrap:wrap}
+.dots button{all:unset;cursor:pointer;font-size:12px;letter-spacing:.08em;color:var(--gray);padding:.35rem .1rem;border-bottom:1px solid transparent;transition:color .4s var(--ease),border-color .4s var(--ease);font-variant-numeric:tabular-nums}
+.dots button.on{color:var(--paper);border-color:var(--accent)}
+.dots button:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+.viz{grid-column:6/-1;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.viz svg{width:100%;max-height:calc(100svh - 7rem);overflow:visible}
+.cap{position:absolute;left:0;bottom:0}
+
+/* SVG */
+svg .base{fill:none;stroke:rgba(237,235,230,.22);stroke-width:1.2}
+svg .soft{fill:none;stroke:rgba(237,235,230,.1);stroke-width:1}
+svg .part{fill:rgba(237,235,230,.03);stroke:rgba(237,235,230,.3);stroke-width:1.2;transition:stroke .7s var(--ease),fill .7s var(--ease)}
+svg .conn{fill:rgba(237,235,230,.08);stroke:rgba(237,235,230,.35);stroke-width:1;transition:fill .7s var(--ease),stroke .7s var(--ease)}
+svg text{font-family:var(--sans);font-size:11px;letter-spacing:.08em;text-transform:uppercase;fill:var(--gray);transition:fill .7s var(--ease)}
+svg .cable{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s var(--ease),opacity .7s var(--ease);opacity:.9}
+svg .cable.done{stroke:rgba(237,235,230,.55);stroke-width:2}
+svg .hot{stroke:var(--accent)!important;fill:rgba(255,77,31,.14)!important}
+svg .hot+text,svg text.hot-t{fill:var(--paper)}
+svg #psu{transition:transform 1.2s var(--ease)}
+svg .screw{fill:rgba(237,235,230,.2);transition:fill .6s var(--ease)}
+svg .screw.hot-s{fill:var(--accent)}
+svg .arrow{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:0;transition:opacity .6s var(--ease)}
+svg .arrow.show{opacity:1}
+svg .fanblade{transform-origin:160px 615px}
+.spin .fanblade{animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+svg .unplug{opacity:0;transition:opacity .6s var(--ease)}
+svg .unplug.show{opacity:1}
+
+/* Tabela de cabos */
+.table{grid-column:1/-1;margin-top:3rem;border-top:1px solid var(--line)}
+.tr{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,2.4fr) minmax(0,2.6fr);gap:1.25rem;padding:1.4rem 0;border-bottom:1px solid var(--line);transition:opacity .4s var(--ease)}
+.table:hover .tr:not(.th){opacity:.4}
+.table .tr:not(.th):hover{opacity:1}
+.tr.th{padding:.8rem 0}
+.tr.th span{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--gray)}
+.tr b{font-weight:500;font-size:1.2rem;letter-spacing:-.015em}
+.tr .pins{font-variant-numeric:tabular-nums;color:var(--gray)}
+.tr .yes{color:var(--paper)}
+.tr .no{color:var(--gray)}
+.tr .no::before{content:"× ";color:var(--accent)}
+.tr [data-k]::before{display:none}
+
+/* Nunca */
+.never{grid-column:1/-1;list-style:none;margin-top:3rem;counter-reset:n}
+.never li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.25rem;padding:2rem 0;border-top:1px solid var(--line);counter-increment:n}
+.never li:last-child{border-bottom:1px solid var(--line)}
+.never h4{font-size:clamp(1.4rem,2.6vw,2.2rem);line-height:1;letter-spacing:-.03em;font-weight:500}
+.never h4::before{content:"×";color:var(--accent);margin-right:.5rem}
+.never p{color:rgba(237,235,230,.7);max-width:36rem}
+
+/* Rodapé */
+footer{padding:4rem var(--m) 1.5rem;border-top:1px solid var(--line)}
+footer .row{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.wordmark{font-size:clamp(4rem,23vw,24rem);line-height:.8;letter-spacing:-.06em;font-weight:500;margin-top:3rem;white-space:nowrap}
+.wordmark em{color:var(--accent)}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .nav nav{display:none}
+  .sec .head,.sec .body{grid-column:1/-1}
+  .sec .body{margin-top:2rem}
+  .pin{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,42%) minmax(0,1fr);padding:4.2rem var(--m) 1.2rem;gap:.6rem}
+  .viz{grid-column:1;grid-row:1}
+  .viz svg{max-height:100%}
+  .copy{grid-column:1;grid-row:2;justify-content:flex-start}
+  .steps{min-height:0;height:100%}
+  .step h3{margin:.5rem 0 .6rem;font-size:clamp(1.7rem,8vw,2.4rem)}
+  .step p{font-size:15px}
+  .where{margin-top:.8rem}
+  .where div{padding:.5rem 0;font-size:14px;grid-template-columns:4.2rem minmax(0,1fr)}
+  .dots{position:absolute;bottom:0;left:0;margin:0}
+  .copy>.label{display:none}
+  .copy{position:relative;padding-bottom:2.2rem}
+  .bignum{font-size:60vw;bottom:auto;top:3rem}
+  .tr{grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1rem}
+  .tr.th{display:none}
+  .tr .yes,.tr .no{grid-column:1/-1}
+  .tr [data-k]::before{display:inline;content:attr(data-k) "  ";font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gray)}
+  .tr .no[data-k]::before{content:"× " attr(data-k) "  ";color:var(--accent)}
+  .never li{grid-template-columns:minmax(0,1fr);gap:.6rem}
+  .hero .meta{flex-direction:column;align-items:start}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+  .line>span{transform:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <b>Fonte↯PC</b>
+  <nav>
+    <a href="#antes">Antes</a>
+    <a href="#passos">Passo a passo</a>
+    <a href="#cabos">Cabos</a>
+    <a href="#nunca">Nunca faça</a>
+  </nav>
+</header>
+
+<section class="hero" id="topo">
+  <div class="top"><span class="label">(00) — Tutorial de montagem</span><span class="label">8 passos · ~15 min</span></div>
+  <h1>
+    <span class="line"><span>Coloque a</span></span>
+    <span class="line"><span><em>fonte</em> no PC</span></span>
+    <span class="line"><span>sem queimar nada.</span></span>
+  </h1>
+  <div class="meta">
+    <p class="lead">Onde cada cabo vai, onde ele <span class="acc">nunca</span> deve ir, e os erros que matam placa-mãe e placa de vídeo.</p>
+    <span class="label">Role ↓</span>
+  </div>
+</section>
+
+<section class="sec" id="antes">
+  <div class="head reveal">
+    <span class="label">(01) — Antes de abrir</span>
+    <h2>Prepare a <em>mesa</em>, não o PC.</h2>
+  </div>
+  <div class="body reveal">
+    <ul class="rows">
+      <li><span class="n">A</span><div><b>Desligue e tire da tomada</b><p>Não basta desligar no botão. Puxe o cabo da tomada e aperte o botão de ligar uma vez pra <strong>descarregar</strong> o que sobrou.</p></div></li>
+      <li><span class="n">B</span><div><b>Descarregue a estática</b><p>Toque numa parte de metal sem pintura do gabinete antes de pegar em peça. Nada de tapete, meia e blusa de lã.</p></div></li>
+      <li><span class="n">C</span><div><b>Ferramenta: chave Phillips nº 2</b><p>E abraçadeiras ou velcro pra organizar os cabos. Lanterna ajuda muito.</p></div></li>
+      <li><span class="n">D</span><div><b>Confira a voltagem</b><p>Fonte com chave <strong>110/220V</strong> atrás? Ajuste pra tensão da sua tomada. Em 110 numa tomada 220, ela queima. Fonte com PFC ativo é bivolt automática e não tem chave.</p></div></li>
+      <li><span class="n">E</span><div><b>Separe os cabos da caixa da fonte</b><p>Se a fonte é modular, use <strong>só os cabos que vieram com ela</strong>. Isso é tão importante que tem seção própria lá embaixo.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="stage" id="passos" style="--steps:8">
+  <div class="pin">
+    <div class="bignum" aria-hidden="true">01</div>
+
+    <div class="copy">
+      <span class="label">(02) — Passo a passo</span>
+      <div class="steps">
+
+        <article class="step on">
+          <span class="label">Passo 01 / 08</span>
+          <h3><span class="line"><span>Abra o gabinete</span></span></h3>
+          <p>Tire a tampa lateral (a do lado da placa-mãe). Normalmente são 2 parafusos atrás ou um vidro com parafusos de dedo.</p>
+          <dl class="where">
+            <div><dt>Onde</dt><dd>Gabinete deitado, lado aberto pra cima.</dd></div>
+            <div class="no"><dt>Não</dt><dd>Não trabalhe com o PC em pé na beira da mesa nem ligado na tomada.</dd></div>
+          </dl>
+        </article>
+
+        <article class="step">
+          <span class="label">Passo 02 / 08</span>
+          <h3><span class="line"><span>Encaixe a fonte</span></span></h3>
+          <p>A fonte vai no compartimento de baixo, atrás. Deslize por dentro (ou por trás, em alguns gabinetes) até encostar na chapa traseira.</p>
+          <dl class="where">
+            <div><dt>Onde</dt><dd>Ventoinha <strong>pra baixo</strong> se o gabinete tem furos e filtro no fundo. Sem furos? Pra cima.</dd></div>
+            <div class="no"><dt>Não</dt><dd>Ventoinha pra baixo com o PC em cima de tapete ou carpete: ela sufoca.</dd></div>
+          </dl>
+        </article>
+
+        <article class="step">
+          <span class="label">Passo 03 / 08</span>
+          <h3><span class="line"><span>Parafuse atrás</span></span></h3>
+          <p>4 parafusos na traseira prendem a fonte. Aperte em cruz, firme, sem forçar a rosca.</p>
+          <dl class="where">
+            <div><dt>Onde</dt><dd>Nos 4 furos da chapa traseira, com os parafusos grossos (6-32) que vêm com a fonte.</dd></div>
+            <div class="no"><dt>Não</dt><dd>Não deixe a fonte solta nem presa com 1 parafuso. Ela vibra e força os cabos.</dd></div>
+          </dl>
+        </article>
+
+        <article class="step">
+          <span class="label">Passo 04 / 08</span>
+          <h3><span class="line"><span>24 pinos na <em>placa-mãe</em></span></span></h3>
+          <p>O conector maior de todos. Alimenta a placa-mãe inteira. Encaixe até ouvir o <strong>clique</strong> da trava.</p>
+          <dl class="where">
+            <div><dt>Onde</dt><dd>Lateral direita da placa-mãe, perto da memória RAM.</dd></div>
+            <div class="no"><dt>Não</dt><dd>Não deixe meio encaixado: é a causa nº 1 de "PC não liga". Não puxe pelo fio, puxe pela trava.</dd></div>
+          </dl>
+        </article>
+
+        <article class="step">
+          <span class="label">Passo 05 / 08</span>
+          <h3><span class="line"><span>8 pinos do <em>processador</em></span></span></h3>
+          <p>Cabo escrito <strong>CPU</strong> ou <strong>EPS</strong> (vem 4+4). Passe por trás da bandeja antes de montar tudo, porque depois o espaço some.</p>
+          <dl class="where">
+            <div><dt>Onde</dt><dd>Canto de cima, à esquerda da placa-mãe (CPU_PWR1). Se tiver um segundo, é opcional.</dd></div>
+            <div class="no"><dt>Não</dt><dd>Nunca use o cabo <strong>PCIe</strong> aqui. Os dois têm 8 pinos, mas a pinagem é invertida. Se não entra fácil, é o cabo errado.</dd></div>
+          </dl>
+        </article>
+
+        <article class="step">
+          <span class="label">Passo 06 / 08</span>
+          <h3><span class="line"><span>PCIe na <em>placa de vídeo</em></span></span></h3>
+          <p>Cabo escrito <strong>PCIe</strong> ou <strong>VGA</strong> (6+2 pinos). RTX 40/50 usam o 12V-2x6 (12VHPWR) de 16 pinos.</p>
+          <dl class="where">
+            <div><dt>Onde</dt><dd>Na borda de cima da placa de vídeo. Um cabo separado pra cada entrada de 8 pinos, se der.</dd></div>
+            <div class="no"><dt>Não</dt><dd>Não use o cabo de CPU aqui. No 16 pinos: encaixe até o fim e não dobre o fio colado ao conector, ele derrete.</dd></div>
+          </dl>
+        </article>
+
+        <article class="step">
+          <span class="label">Passo 07 / 08</span>
+          <h3><span class="line"><span>SATA nos <em>discos</em></span></span></h3>
+          <p>Conector achatado em "L", 15 pinos. Vai no SSD 2,5" e no HD. O SSD M.2 (o fininho na placa-mãe) <strong>não usa cabo</strong>.</p>
+          <dl class="where">
+            <div><dt>Onde</dt><dd>Na entrada maior do disco. A menor é de dados e vai na placa-mãe, não na fonte.</dd></div>
+            <div class="no"><dt>Não</dt><dd>Evite adaptador Molex → SATA barato: derrete e leva o disco junto. Não force o "L" ao contrário.</dd></div>
+          </dl>
+        </article>
+
+        <article class="step">
+          <span class="label">Passo 08 / 08</span>
+          <h3><span class="line"><span>Feche e ligue</span></span></h3>
+          <p>Prenda os cabos com abraçadeira, longe das ventoinhas. Cabo de força na tomada, chave da fonte em <strong>I</strong>, botão de ligar.</p>
+          <dl class="where">
+            <div><dt>Onde</dt><dd>Cabo de força direto na parede ou num filtro de linha bom.</dd></div>
+            <div class="no"><dt>Não</dt><dd>Sem benjamim e sem T. Cheiro de queimado ou estalo: tire da tomada na hora.</dd></div>
+          </dl>
+        </article>
+
+      </div>
+      <div class="dots" role="tablist" aria-label="Passos"></div>
+    </div>
+
+    <div class="viz">
+      <svg viewBox="0 0 600 700" role="img" aria-label="Gabinete aberto com fonte, placa-mãe, placa de vídeo e SSD">
+        <!-- gabinete -->
+        <rect id="case" class="base" x="30" y="20" width="540" height="660" rx="6"/>
+        <line class="soft" x1="30" y1="540" x2="570" y2="540"/>
+        <text x="40" y="40">Traseira</text>
+        <text x="520" y="40" text-anchor="end">Frente</text>
+        <!-- grelha de ventilação no fundo -->
+        <g class="soft">
+          <line x1="70" y1="690" x2="250" y2="690"/>
+        </g>
+        <!-- placa-mãe -->
+        <rect id="mobo" class="part" x="120" y="60" width="370" height="430" rx="3"/>
+        <text x="132" y="478">Placa-mãe</text>
+        <!-- socket CPU -->
+        <rect class="part" x="215" y="130" width="96" height="96" rx="2"/>
+        <text x="263" y="182" text-anchor="middle">CPU</text>
+        <!-- RAM -->
+        <g class="soft">
+          <rect x="345" y="104" width="7" height="140"/><rect x="360" y="104" width="7" height="140"/>
+          <rect x="375" y="104" width="7" height="140"/><rect x="390" y="104" width="7" height="140"/>
+        </g>
+        <!-- conectores -->
+        <rect id="k-eps" class="conn" x="140" y="70" width="44" height="16" rx="1"/>
+        <text x="190" y="82">8 pinos CPU</text>
+        <rect id="k-24" class="conn" x="460" y="190" width="18" height="110" rx="1"/>
+        <text x="452" y="186" text-anchor="end">24 pinos</text>
+        <!-- placa de vídeo -->
+        <rect id="gpu" class="part" x="130" y="340" width="400" height="56" rx="3"/>
+        <text x="142" y="373">Placa de vídeo</text>
+        <rect id="k-pcie" class="conn" x="440" y="330" width="44" height="12" rx="1"/>
+        <!-- SSD -->
+        <rect id="ssd" class="part" x="380" y="572" width="140" height="76" rx="3"/>
+        <text x="450" y="614" text-anchor="middle">SSD / HD</text>
+        <rect id="k-sata" class="conn" x="370" y="586" width="10" height="26" rx="1"/>
+        <!-- fonte -->
+        <g id="psu">
+          <rect id="psu-box" class="part" x="48" y="560" width="230" height="110" rx="3"/>
+          <circle class="soft" cx="160" cy="615" r="40"/>
+          <g class="fanblade soft"><line x1="160" y1="580" x2="160" y2="650"/><line x1="125" y1="615" x2="195" y2="615"/><line x1="135" y1="590" x2="185" y2="640"/><line x1="185" y1="590" x2="135" y2="640"/></g>
+          <text x="60" y="580">Fonte</text>
+          <circle class="screw" cx="54" cy="570" r="3.5"/><circle class="screw" cx="54" cy="660" r="3.5"/>
+          <circle class="screw" cx="54" cy="600" r="3.5"/><circle class="screw" cx="54" cy="630" r="3.5"/>
+        </g>
+        <!-- seta da ventoinha -->
+        <g id="fan-arrow" class="arrow">
+          <line x1="160" y1="672" x2="160" y2="700"/><polyline points="152,692 160,700 168,692"/>
+        </g>
+        <!-- tomada -->
+        <g id="plug" class="unplug">
+          <line x1="48" y1="615" x2="8" y2="615" stroke="rgba(237,235,230,.5)" stroke-width="2"/>
+          <text x="6" y="606" style="font-size:10px">Força</text>
+        </g>
+        <!-- cabos -->
+        <path id="c-24" class="cable" pathLength="1" d="M250 560 C 400 540, 540 470, 469 300"/>
+        <path id="c-eps" class="cable" pathLength="1" d="M90 560 C 60 420, 60 120, 140 78"/>
+        <path id="c-pcie" class="cable" pathLength="1" d="M200 560 C 260 500, 520 480, 470 342"/>
+        <path id="c-sata" class="cable" pathLength="1" d="M278 640 C 320 640, 340 600, 370 599"/>
+      </svg>
+      <span class="cap label" id="cap">Vista lateral · gabinete aberto</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cabos">
+  <div class="head reveal">
+    <span class="label">(03) — Cada cabo, seu lugar</span>
+    <h2>Parece igual. <em>Não é.</em></h2>
+  </div>
+  <div class="body reveal"><p style="color:var(--gray);max-width:34rem">Todo conector tem um formato único e uma trava. Se precisou de força, está errado. Passe o mouse em cada linha.</p></div>
+
+  <div class="table reveal" role="table">
+    <div class="tr th" role="row"><span>Cabo</span><span>Pinos</span><span>Vai em</span><span>Nunca vai em</span></div>
+    <div class="tr" role="row"><b>ATX / MB</b><span class="pins">24 (20+4)</span><span class="yes" data-k="Vai em">Placa-mãe, lateral direita</span><span class="no" data-k="Nunca">Deixar meio encaixado, sem o clique</span></div>
+    <div class="tr" role="row"><b>CPU / EPS</b><span class="pins">8 (4+4)</span><span class="yes" data-k="Vai em">Placa-mãe, canto superior esquerdo</span><span class="no" data-k="Nunca">Placa de vídeo</span></div>
+    <div class="tr" role="row"><b>PCIe / VGA</b><span class="pins">8 (6+2)</span><span class="yes" data-k="Vai em">Placa de vídeo</span><span class="no" data-k="Nunca">Entrada de CPU da placa-mãe</span></div>
+    <div class="tr" role="row"><b>12V-2x6 / 12VHPWR</b><span class="pins">16 (12+4)</span><span class="yes" data-k="Vai em">Placas de vídeo novas (RTX 40/50)</span><span class="no" data-k="Nunca">Meio encaixado ou dobrado rente ao conector</span></div>
+    <div class="tr" role="row"><b>SATA</b><span class="pins">15, em "L"</span><span class="yes" data-k="Vai em">SSD 2,5", HD, alguns controladores de fan/RGB</span><span class="no" data-k="Nunca">SSD M.2 (não usa cabo)</span></div>
+    <div class="tr" role="row"><b>Molex</b><span class="pins">4</span><span class="yes" data-k="Vai em">Fans antigas, peças velhas</span><span class="no" data-k="Nunca">Adaptador barato pra SATA ou PCIe</span></div>
+    <div class="tr" role="row"><b>Cabo de força</b><span class="pins">3 (tomada)</span><span class="yes" data-k="Vai em">Traseira da fonte → parede ou filtro</span><span class="no" data-k="Nunca">Benjamim, T ou extensão fina</span></div>
+  </div>
+</section>
+
+<section class="sec" id="nunca">
+  <div class="head reveal">
+    <span class="label">(04) — Nunca faça</span>
+    <h2>Os erros que <em>queimam</em> peça.</h2>
+  </div>
+  <ul class="never">
+    <li class="reveal"><h4>Cabo modular de outra fonte</h4><p>O lado que entra na fonte não tem padrão: cada marca (e às vezes cada modelo) usa uma ordem de pinos diferente. Encaixa perfeito e manda 12V onde devia ir 5V. Queima SSD, placa-mãe e placa de vídeo de uma vez. Trocou a fonte? Troque <strong>todos</strong> os cabos.</p></li>
+    <li class="reveal"><h4>PCIe na CPU (ou o contrário)</h4><p>Ambos têm 8 pinos e o plástico é parecido. A trava e o formato dos pinos são diferentes justamente pra impedir. Se você forçou, tire e confira a etiqueta do cabo.</p></li>
+    <li class="reveal"><h4>Chave 110/220V errada</h4><p>Em fontes com chave, 110 numa tomada 220 queima na hora. 220 numa tomada 110 só não liga. Olhe antes de plugar.</p></li>
+    <li class="reveal"><h4>Abrir a fonte</h4><p>Os capacitores seguram carga perigosa mesmo desligada da tomada. Fonte com defeito vai pra garantia ou pro lixo eletrônico, nunca pra chave de fenda.</p></li>
+    <li class="reveal"><h4>Fonte genérica "500W real"</h4><p>Some o consumo da placa de vídeo e do processador e dê ~30% de folga. Escolha marca conhecida com selo 80 Plus. A fonte é a peça que protege todas as outras.</p></li>
+    <li class="reveal"><h4>Cabo encostando na ventoinha</h4><p>A hélice corta o fio ou trava. Prenda tudo com abraçadeira e passe por trás da bandeja da placa-mãe.</p></li>
+  </ul>
+</section>
+
+<footer>
+  <div class="row">
+    <span class="label">Deu ruim? Não liga? Confira o 24 pinos e o 8 pinos da CPU primeiro.</span>
+    <a class="label" href="#topo" style="text-decoration:none">Voltar ao topo ↑</a>
+  </div>
+  <div class="wordmark">Fonte<em>↯</em></div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(() => document.body.classList.add('ready'));
+
+  // reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // palco
+  const stage = document.querySelector('.stage');
+  const steps = [...document.querySelectorAll('.step')];
+  const dots = document.querySelector('.dots');
+  const big = document.querySelector('.bignum');
+  const cap = document.getElementById('cap');
+  const $ = id => document.getElementById(id);
+  const N = steps.length;
+
+  steps.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.textContent = String(i + 1).padStart(2, '0');
+    b.setAttribute('aria-label', 'Ir para o passo ' + (i + 1));
+    b.onclick = () => {
+      const top = stage.offsetTop + (stage.offsetHeight - innerHeight) * (i + .5) / N;
+      scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    dots.appendChild(b);
+  });
+
+  const caps = ['Vista lateral · gabinete aberto', 'Fonte entrando por baixo', '4 parafusos na traseira', 'Placa-mãe · 24 pinos', 'Processador · 8 pinos', 'Placa de vídeo · PCIe', 'Discos · SATA', 'Tudo ligado'];
+  const cables = { 3: 'c-24', 4: 'c-eps', 5: 'c-pcie', 6: 'c-sata' };
+  const conns = { 3: 'k-24', 4: 'k-eps', 5: 'k-pcie', 6: 'k-sata' };
+  let cur = -1;
+
+  function set(i) {
+    if (i === cur) return;
+    cur = i;
+    steps.forEach((s, k) => s.classList.toggle('on', k === i));
+    [...dots.children].forEach((d, k) => { d.classList.toggle('on', k === i); d.setAttribute('aria-selected', k === i); });
+    big.textContent = String(i + 1).padStart(2, '0');
+    cap.textContent = caps[i];
+
+    // fonte desliza pra dentro
+    $('psu').style.transform = i === 0 ? 'translateX(-120px)' : 'none';
+    $('psu').style.opacity = i === 0 ? .35 : 1;
+    $('fan-arrow').classList.toggle('show', i === 1);
+    $('psu-box').classList.toggle('hot', i === 1 || i === 2);
+    document.querySelectorAll('.screw').forEach(s => s.classList.toggle('hot-s', i === 2));
+    $('case').classList.toggle('hot', i === 0);
+
+    // cabos: o do passo atual em acento, os anteriores já ligados
+    Object.entries(cables).forEach(([k, id]) => {
+      const n = +k, el = $(id);
+      el.style.strokeDashoffset = i >= n ? 0 : 1;
+      el.style.opacity = i >= n ? '' : 0;
+      el.classList.toggle('done', i > n);
+      $(conns[k]).classList.toggle('hot', i === n);
+    });
+    $('mobo').classList.toggle('hot', i === 3);
+    $('gpu').classList.toggle('hot', i === 5);
+    $('ssd').classList.toggle('hot', i === 6);
+    $('plug').classList.toggle('show', i === 7);
+    document.querySelector('.viz svg').classList.toggle('spin', i === 7 && !reduce);
+  }
+
+  function onScroll() {
+    const r = stage.getBoundingClientRect();
+    const p = Math.min(Math.max(-r.top / (r.height - innerHeight), 0), .9999);
+    set(Math.floor(p * N));
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  set(0); onScroll();
+})();
+</script>
+</body>
+</html>
