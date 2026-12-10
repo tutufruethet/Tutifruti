@@ -278,13 +278,17 @@ if (location.protocol === 'file:') {
   ui.count.textContent = '—';
   $('#loader-msg').textContent = 'Abra por um servidor local: py -m http.server 8000';
 } else {
-  new GLTFLoader().load('./VR-Arena-revisado.glb', mount, e => {
+  // Ao lado da página (servidor local, hospedagem) ou como asset do artefato no Claude.
+  const fontes = ['./VR-Arena-revisado.glb', '/_blob/987983d388ab5e920a1e471c04fc9024'];
+  const carregar = i => new GLTFLoader().load(fontes[i], mount, e => {
     if (e.total) ui.count.textContent = String(Math.min(99, Math.floor(e.loaded / e.total * 100)));
   }, err => {
+    if (i + 1 < fontes.length) return carregar(i + 1);
     console.error(err);
     $('#loader-msg').textContent = 'O modelo não abriu neste navegador.';
     fallback();
   });
+  carregar(0);
 }
 
 // ── Laço ──────────────────────────────────────────────────────────────────────
