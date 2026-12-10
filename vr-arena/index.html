@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VR Arena Janga · Tour 3D</title>
+<meta name="description" content="Caminhe pela VR Arena Janga em 3D: campo, pátio, varanda, piscina e área kids.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#0b0b0c; --papel:#edebe6; --cinza:#8a8883; --acento:#f2c230;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --m:clamp(1rem,3vw,2.5rem);
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--tinta);color:var(--papel);font:14px/1.4 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--acento);outline-offset:3px}
+.rot{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza)}
+
+#cena{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#cena:active{cursor:grabbing}
+.vinheta{position:fixed;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(11,11,12,.92) 0,rgba(11,11,12,.55) 22%,transparent 46%),
+             linear-gradient(to bottom,rgba(11,11,12,.7) 0,transparent 18%),
+             radial-gradient(ellipse at center,transparent 55%,rgba(11,11,12,.55) 100%)}
+
+/* topo */
+.topo{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:calc(var(--m) + env(safe-area-inset-top)) var(--m) 0;pointer-events:none}
+.topo > *{pointer-events:auto}
+.marca{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:0}
+.marca em{font-family:var(--serif);font-weight:400;font-size:1.25em;color:var(--acento)}
+.marca + .rot{margin-top:2px}
+.acoes{display:flex;gap:.5rem;align-items:flex-start}
+.chip{height:44px;padding:0 1rem;border:1px solid rgba(237,235,230,.22);border-radius:999px;background:rgba(11,11,12,.5);backdrop-filter:blur(6px);white-space:nowrap;transition:border-color .4s var(--ease),background .4s var(--ease)}
+.chip:hover{border-color:var(--papel)}
+.chip[aria-pressed="true"]{background:var(--papel);color:var(--tinta)}
+details.camadas{position:relative}
+details.camadas summary{list-style:none;display:flex;align-items:center}
+details.camadas summary::-webkit-details-marker{display:none}
+.painel{position:absolute;right:0;top:52px;width:min(300px,calc(100vw - 2*var(--m)));padding:1rem;background:rgba(11,11,12,.92);border:1px solid rgba(237,235,230,.14)}
+.painel label{display:flex;gap:.6rem;align-items:center;min-height:36px;cursor:pointer}
+.painel input{accent-color:var(--acento);width:18px;height:18px}
+.painel p{margin:.75rem 0 0;color:var(--cinza);font-size:12px;border-top:1px solid rgba(237,235,230,.12);padding-top:.75rem}
+
+/* título do ponto */
+#titulo{position:fixed;left:var(--m);right:var(--m);bottom:calc(84px + env(safe-area-inset-bottom));pointer-events:none}
+#titulo .linha{overflow:hidden;padding-bottom:.16em}
+#titulo .linha > *{display:block;transform:translateY(110%)}
+#titulo.entra .linha > *{transform:none;transition:transform 1s var(--ease)}
+#titulo.entra .linha:nth-child(2) > *{transition-delay:.07s}
+#titulo.entra .linha:nth-child(3) > *{transition-delay:.14s}
+#ponto-nome{font-size:clamp(2.6rem,9vw,8.5rem);line-height:.9;letter-spacing:-.04em;font-weight:600;margin:0}
+#ponto-sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,2vw,1.5rem);color:var(--papel);opacity:.8}
+
+/* barra inferior */
+.barra{position:fixed;left:0;right:0;bottom:0;padding:0 var(--m) calc(var(--m) + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr);align-items:end}
+#pontos{list-style:none;margin:0;padding:0;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;border-top:1px solid rgba(237,235,230,.16);min-width:0;mask-image:linear-gradient(to right,#000 85%,transparent)}
+#pontos::-webkit-scrollbar{display:none}
+#pontos button{height:52px;padding:0 1.1rem 0 0;white-space:nowrap;color:var(--papel);opacity:.42;transition:opacity .5s var(--ease);position:relative}
+#pontos button:hover{opacity:.8}
+#pontos button[aria-current]{opacity:1}
+#pontos button[aria-current]::before{content:"";position:absolute;left:0;right:1.1rem;top:-1px;height:2px;background:var(--acento)}
+.n{font-size:11px;letter-spacing:.06em;color:var(--cinza);font-variant-numeric:tabular-nums}
+/* dica */
+#dica{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:.7rem 1.1rem;border-radius:999px;background:rgba(11,11,12,.6);backdrop-filter:blur(6px);pointer-events:none;white-space:nowrap;transition:opacity 1s var(--ease)}
+#dica.some{opacity:0}
+html:not([data-ready]) #dica{opacity:0}
+html[data-modo="aerea"] #dica{opacity:0}
+
+/* joystick (só no toque) */
+#joystick{position:fixed;left:var(--m);bottom:calc(84px + env(safe-area-inset-bottom));width:120px;height:120px;border-radius:50%;border:1px solid rgba(237,235,230,.28);background:rgba(11,11,12,.35);backdrop-filter:blur(4px);touch-action:none;display:none;place-items:center}
+#joystick i{width:52px;height:52px;border-radius:50%;background:var(--papel);opacity:.9;transition:transform .25s var(--ease)}
+#joystick:active i{transition:none}
+.so-toque{display:none}
+@media (pointer:coarse){
+  #joystick{display:grid}
+  .so-pc{display:none}.so-toque{display:inline}
+  html[data-modo="aerea"] #joystick{display:none}
+}
+/* loader */
+#loader{position:fixed;inset:0;background:var(--tinta);display:flex;flex-direction:column;justify-content:flex-end;padding:var(--m);transition:transform 1.1s var(--ease);z-index:5}
+#loader.saiu{transform:translateY(-100%)}
+#loader-count{font-size:clamp(4rem,18vw,14rem);line-height:.85;letter-spacing:-.05em;font-weight:600;font-variant-numeric:tabular-nums}
+#loader-count::after{content:"%";font-family:var(--serif);font-style:italic;font-weight:400;font-size:.3em;color:var(--acento);margin-left:.1em}
+
+/* sem WebGL */
+#galeria{display:none}
+html[data-sem-webgl] #cena,html[data-sem-webgl] .barra,html[data-sem-webgl] #titulo,html[data-sem-webgl] #dica,html[data-sem-webgl] .acoes{display:none}
+html[data-sem-webgl] body{overflow:auto}
+html[data-sem-webgl] #galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:1.25rem;padding:7rem var(--m) var(--m)}
+#galeria img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+#galeria figure{margin:0}
+#galeria figcaption{padding-top:.5rem;border-top:1px solid rgba(237,235,230,.16);margin-top:.5rem}
+
+@media (max-width:640px){
+  #titulo{bottom:calc(84px + env(safe-area-inset-bottom));left:calc(var(--m) + 136px)}
+  #ponto-nome{font-size:clamp(1.9rem,9vw,2.6rem)}
+  #dica{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cena" aria-label="VR Arena em 3D. Use W A S D para andar e arraste para olhar em volta."></canvas>
+<div class="vinheta" aria-hidden="true"></div>
+
+<header class="topo">
+  <div>
+    <p class="marca">VR Arena <em>Janga</em></p>
+    <p class="rot" style="margin:0;white-space:nowrap">(3D) — 8 áreas</p>
+  </div>
+  <div class="acoes">
+    <button id="btn-aerea" class="chip" type="button" aria-pressed="false">Vista aérea ↗</button>
+    <details class="camadas">
+      <summary class="chip">Camadas</summary>
+      <div class="painel" id="camadas">
+        <label><input id="cam-chao" type="checkbox" checked> Chão de apoio</label>
+        <label><input id="cam-estereo" type="checkbox" checked> Geometria medida</label>
+        <label><input id="cam-planos" type="checkbox" checked> Superfícies estimadas</label>
+        <label><input id="cam-pontos" type="checkbox"> Pontos do COLMAP</label>
+        <p>Reconstrução feita com 21 fotos. Áreas escuras não foram fotografadas.</p>
+      </div>
+    </details>
+  </div>
+</header>
+
+<div id="titulo" aria-live="polite">
+  <div class="linha"><span class="rot" id="ponto-idx">(03)</span></div>
+  <div class="linha"><h1 id="ponto-nome">VR Arena</h1></div>
+  <div class="linha"><span id="ponto-sub"></span></div>
+</div>
+
+<nav class="barra" aria-label="Viagem rápida entre áreas">
+  <ol id="pontos"></ol>
+</nav>
+
+<p id="dica" class="rot" style="color:var(--papel);margin:0"><span class="so-pc">W A S D para andar · arraste para olhar · Shift corre</span><span class="so-toque">Joystick para andar · arraste para olhar</span></p>
+<div id="joystick" aria-hidden="true"><i></i></div>
+
+<div id="galeria"></div>
+
+<div id="loader" role="status">
+  <span id="loader-count">0</span>
+  <p class="rot" id="loader-msg" style="margin:.75rem 0 0">Montando a arena</p>
+</div>
+
+<script src="viewer.js"></script>
+</body>
+</html>

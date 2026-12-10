@@ -1,0 +1,13 @@
+{
+  "name": "vr-arena-janga",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/app.js --bundle --minify --legal-comments=inline --format=iife --outfile=viewer.js"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
