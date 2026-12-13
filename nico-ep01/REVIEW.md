@@ -5,7 +5,7 @@
 - Explosão reescrita com mais palavrão (versão aprovada pelo usuário), em 13 frases curtas para cada uma sair gritada. Visual: rosto avermelhando, veia pulsando, vapor nas orelhas, pisões, soco na mão, fôlego perdido, câmera fechando a cada grito. Ficou com 40 s (antes 27 s).
 - Lia agora entra pela porta da cozinha e atravessa a sala com a câmera seguindo; poses de ajoelhar (joelhos no chão, sola dos pés atrás) e de sentar no chão (joelhos pra cima) refeitas.
 - Créditos Higgsfield gastos no total: 19,60 (teto do usuário: 30).
-- Duração v2: 2:37.
+- Duração v2: 2:37. Áudio do render: −11,2 LUFS (gritos); entregue com −2,8 dB no áudio todo → ~−14 LUFS, pico abaixo de −1 dBTP. Medido, não ouvido.
 
 
 ## Decisões criativas
