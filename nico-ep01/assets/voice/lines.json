@@ -1,0 +1,296 @@
+[
+ {
+  "id": "L01",
+  "speaker": "NICO",
+  "kind": "off",
+  "text": "Meu cunhado quebrou meu PS5. Minha esposa veio correndo, desesperada…",
+  "dur": 5.92
+ },
+ {
+  "id": "L02",
+  "speaker": "LIA",
+  "kind": "",
+  "text": "Amor, tu se machucou?",
+  "dur": 2.08
+ },
+ {
+  "id": "L03",
+  "speaker": "NICO",
+  "kind": "",
+  "text": "Tô bem!",
+  "dur": 0.88
+ },
+ {
+  "id": "L04",
+  "speaker": "LIA",
+  "kind": "",
+  "text": "Tô falando com meu irmão, Nico.",
+  "dur": 2.16
+ },
+ {
+  "id": "L05",
+  "speaker": "BETO",
+  "kind": "",
+  "text": "Escorregou, cunhado. Foi mal.",
+  "dur": 1.92
+ },
+ {
+  "id": "L06",
+  "speaker": "NICO",
+  "kind": "",
+  "text": "De boa, Beto. Amanhã a gente vê o conserto.",
+  "dur": 2.96
+ },
+ {
+  "id": "L07",
+  "speaker": "LIA",
+  "kind": "",
+  "text": "Ah, Nico, tu vai cobrar? Meu irmão tá desempregado!",
+  "dur": 3.44
+ },
+ {
+  "id": "L08",
+  "speaker": "DONA CIDA",
+  "kind": "",
+  "text": "Nico, pega a vassoura! O Beto tá descalço!",
+  "dur": 3.2
+ },
+ {
+  "id": "L09",
+  "speaker": "NICO",
+  "kind": "off",
+  "text": "Eu também tava.",
+  "dur": 1.2
+ },
+ {
+  "id": "L10",
+  "speaker": "NICO",
+  "kind": "",
+  "text": "Valeu, Beto!",
+  "dur": 1.2
+ },
+ {
+  "id": "L11",
+  "speaker": "NICO",
+  "kind": "off",
+  "text": "Na minha cidade, todo mundo me humilha porque eu sou calmo. O Beto jogou o vídeo no grupo do bairro. Em dez minutos eu virei figurinha.",
+  "dur": 9.28
+ },
+ {
+  "id": "L12",
+  "speaker": "SEU ZÉ",
+  "kind": "",
+  "text": "Ih, Nico! Quebrei. Vai me agradecer também?",
+  "dur": 3.84
+ },
+ {
+  "id": "L13",
+  "speaker": "MOTOBOYS",
+  "kind": "",
+  "text": "Valeu, Beto!",
+  "dur": 1.59
+ },
+ {
+  "id": "L14",
+  "speaker": "NICO",
+  "kind": "off",
+  "text": "No fim do plantão, abri meu armário. Tinha uma vassoura lá dentro.",
+  "dur": 4.32
+ },
+ {
+  "id": "L15",
+  "speaker": "NICO",
+  "kind": "shout",
+  "text": "Quem foi o FILHO DA…",
+  "dur": 1.68
+ },
+ {
+  "id": "L16",
+  "speaker": "ANDRÉ",
+  "kind": "",
+  "text": "Nico, tu viu o começo do vídeo?",
+  "dur": 2.0
+ },
+ {
+  "id": "L17",
+  "speaker": "NICO",
+  "kind": "shout",
+  "text": "André, eu já vi essa porra mil vezes!",
+  "dur": 2.88
+ },
+ {
+  "id": "L18",
+  "speaker": "ANDRÉ",
+  "kind": "",
+  "text": "Tu viu a versão cortada. Senta aqui.",
+  "dur": 3.12
+ },
+ {
+  "id": "L19",
+  "speaker": "BETO",
+  "kind": "",
+  "text": "Aposto quinhentos conto que eu quebro o Play desse otário e ele ainda me agradece.",
+  "dur": 4.32
+ },
+ {
+  "id": "L20",
+  "speaker": "NICO",
+  "kind": "off",
+  "text": "Aí eu ouvi a voz de quem tava filmando.",
+  "dur": 2.4
+ },
+ {
+  "id": "L21",
+  "speaker": "LIA",
+  "kind": "",
+  "text": "Segura a pazinha pra ele, Beto. Ele sempre agradece. Vai, ele tá vindo!",
+  "dur": 5.2
+ },
+ {
+  "id": "L22",
+  "speaker": "BETO",
+  "kind": "",
+  "text": "Chegou, patrão! Hoje é por minha conta. Ganhei quinhentão numa aposta aí.",
+  "dur": 4.72
+ },
+ {
+  "id": "L23",
+  "speaker": "DONA CIDA",
+  "kind": "",
+  "text": "E aí, Nico? Não vai agradecer ao teu cunhado?",
+  "dur": 2.8
+ },
+ {
+  "id": "L24fx",
+  "speaker": "LIA",
+  "kind": "echo",
+  "text": "Ele sempre agradece",
+  "dur": 6.525
+ },
+ {
+  "id": "X01",
+  "speaker": "NICO",
+  "kind": "shout",
+  "text": "AGRADECER?!",
+  "dur": 1.046
+ },
+ {
+  "id": "X02",
+  "speaker": "NICO",
+  "kind": "shout",
+  "text": "AGRADECER O QUÊ, PORRA?!",
+  "dur": 1.511
+ },
+ {
+  "id": "X03",
+  "speaker": "NICO",
+  "kind": "shout",
+  "text": "TÁ DE SACANAGEM COMIGO, CARALHO?!",
+  "dur": 1.888
+ },
+ {
+  "id": "X04",
+  "speaker": "NICO",
+  "kind": "shout",
+  "text": "VALEU, BETO, É O CARALHO!",
+  "dur": 1.886
+ },
+ {
+  "id": "X05",
+  "speaker": "NICO",
+  "kind": "shout",
+  "text": "VALEU É O CACETE, SEU MERDA!",
+  "dur": 1.963
+ },
+ {
+  "id": "X06",
+  "speaker": "NICO",
+  "kind": "shout",
+  "text": "EU FIZ QUATORZE PLANTÕES EXTRAS PRA COMPRAR ESSA PORRA, CARALHO!",
+  "dur": 3.992
+ },
+ {
+  "id": "X07",
+  "speaker": "NICO",
+  "kind": "shout",
+  "text": "QUATORZE, PORRA!",
+  "dur": 1.504
+ },
+ {
+  "id": "X08",
+  "speaker": "NICO",
+  "kind": "shout",
+  "text": "E TU, SEU FILHO DA PUTA, GANHA QUINHENTOS CONTO PRA ME FAZER DE OTÁRIO NA CIDADE INTEIRA?!",
+  "dur": 5.499
+ },
+ {
+  "id": "X09",
+  "speaker": "NICO",
+  "kind": "shout",
+  "text": "E EU AINDA TENHO QUE TE AGRADECER POR UMA FATIA DE CALABRESA?!",
+  "dur": 3.248
+ },
+ {
+  "id": "X10",
+  "speaker": "NICO",
+  "kind": "shout",
+  "text": "ENFIA ESSA CALABRESA NO CU, DESGRAÇADO!",
+  "dur": 2.411
+ },
+ {
+  "id": "L28",
+  "speaker": "DONA CIDA",
+  "kind": "",
+  "text": "Mas o menino…",
+  "dur": 1.04
+ },
+ {
+  "id": "X11",
+  "speaker": "NICO",
+  "kind": "shout",
+  "text": "MENINO O CARALHO, DONA CIDA!",
+  "dur": 1.965
+ },
+ {
+  "id": "X12",
+  "speaker": "NICO",
+  "kind": "shout",
+  "text": "ESSE VAGABUNDO TEM TRINTA E DOIS ANOS! TRINTA E DOIS, PORRA!",
+  "dur": 4.757
+ },
+ {
+  "id": "X13",
+  "speaker": "NICO",
+  "kind": "shout",
+  "text": "COMPRA UMA CHINELA PRA ESSE DESGRAÇADO, PUTA QUE PARIU!",
+  "dur": 3.237
+ },
+ {
+  "id": "L30",
+  "speaker": "LIA",
+  "kind": "",
+  "text": "Repete a parte da chinela, amor. Eu não gravei.",
+  "dur": 2.96
+ },
+ {
+  "id": "L31",
+  "speaker": "NICO",
+  "kind": "",
+  "text": "Tá gravando agora?",
+  "dur": 1.28
+ },
+ {
+  "id": "L32",
+  "speaker": "LIA",
+  "kind": "",
+  "text": "Tô.",
+  "dur": 0.64
+ },
+ {
+  "id": "L33",
+  "speaker": "NICO",
+  "kind": "",
+  "text": "Eu quero o divórcio.",
+  "dur": 1.52
+ }
+]
