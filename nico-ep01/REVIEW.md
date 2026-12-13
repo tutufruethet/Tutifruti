@@ -11,6 +11,8 @@
 - `hyperframes check`: ok, 0 erros. Contraste 21/21. Áudio do projeto sem avisos.
 - Snapshots revisados de todos os 38 shots (meio de cada um). Correções feitas: flash no frame 0, contorno 4x nos cenários 2x, vídeo do PS5 encolhido, cabeças sob a legenda, UI de celular dentro do zoom, pizza na cara da Dona Cida, nariz de palhaço do botão REC.
 - Vozes: transcritas com Whisper (pt) para conferir pronúncia; loudness normalizada (diálogo −16 LUFS, gritos até −11,5 LUFS, pico −1,5 dBTP).
+- Render final (`hyperframes render --quality looks`): 1080x1920, 30 fps, 2:25.8, 58,7 MB. Quadros decodificados conferidos em 12 pontos.
+- Áudio do MP4 medido: −12,9 LUFS integrado, pico real −1,0 dBTP, 0 clipping. Fica ~1 dB acima do alvo de rede social (−14): dá pra baixar 1–2 dB se soar alto.
 - **O som foi medido, não ouvido.** Ninguém escutou a mixagem final.
 
 ## Mais fraco / o que eu mudaria com mais tempo
