@@ -1,0 +1,26 @@
+# REVIEW — NICO EP01 "Valeu, Beto!"
+
+## Decisões criativas
+- Roteiro do usuário seguido à risca (EP. 01, páginas 1–4). Sem storylines alternativas: o roteiro já é a história.
+- Estilo da referência (cartoon 2D chapado, legenda CAPS com palavra em caixa vermelha), mas com **personagens próprios** desenhados do zero (Nico, Lia, Beto, Dona Cida, Seu Zé, André, clientes).
+- Blender só no **cenário**: sala (dia/noite), padaria, rua e vestiário em 3D renderizados como desenho, a queda do PS5 e a porta do armário abrindo em 3D. Personagens em 2D até o usuário pedir upgrade.
+- Narração em off (Nico) em legenda amarela, diálogo em branco, gritos maiores.
+- Título da série ("NICO") entra uma vez, na fala "Na minha cidade…", e fecha na cartela final.
+
+## O que foi medido e o que foi só olhado
+- `hyperframes check`: ok, 0 erros. Contraste 21/21. Áudio do projeto sem avisos.
+- Snapshots revisados de todos os 38 shots (meio de cada um). Correções feitas: flash no frame 0, contorno 4x nos cenários 2x, vídeo do PS5 encolhido, cabeças sob a legenda, UI de celular dentro do zoom, pizza na cara da Dona Cida, nariz de palhaço do botão REC.
+- Vozes: transcritas com Whisper (pt) para conferir pronúncia; loudness normalizada (diálogo −16 LUFS, gritos até −11,5 LUFS, pico −1,5 dBTP).
+- **O som foi medido, não ouvido.** Ninguém escutou a mixagem final.
+
+## Mais fraco / o que eu mudaria com mais tempo
+- Pose ajoelhada da Lia e Beto sentado no chão leem como "mais baixos", não como ajoelhado/sentado.
+- Os motoboys passam rápido e pequenos na rua; o shot C4 é o menos legível.
+- Sem trilha musical (não há catálogo de música conectado); só voz + efeitos.
+- Duração ~2:26 (o roteiro estimava 2:00): as 35 falas sozinhas somam 113 s.
+
+## Avisos mantidos de propósito
+- `outside_safe_zone` nos cabeçalhos das telas de celular: é UI diegética, não texto de leitura.
+- `text_below_floor` no texto miúdo da TV da padaria e no "online": decorativos.
+- `duplicate_media_discovery_risk`: o mesmo fundo é reusado em vários shots.
+- `overlapping_gsap_tweens` curtos entre piscada e troca de humor: inofensivos.
