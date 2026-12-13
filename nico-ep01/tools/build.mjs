@@ -10,10 +10,10 @@ const mediaDur = (p) => (durCache[p] ??= parseFloat(execSync(`ffprobe -v error -
 
 const CAPS = {
   L01: "MEU CUNHADO|QUEBROU MEU *PS5*.|MINHA ESPOSA|VEIO CORRENDO,|*DESESPERADA*…",
-  L02: "AMOR, TU SE|*MACHUCOU*?", L03: "TÔ *BEM*.", L04: "TÔ FALANDO COM|MEU *IRMÃO*, NICO.",
+  L02: "AMOR, TU SE|*MACHUCOU*?", L03: "TÔ *BEM*!", L04: "TÔ FALANDO COM|MEU *IRMÃO*, NICO.",
   L05: "*ESCORREGOU*,|CUNHADO. FOI MAL.", L06: "DE BOA, BETO.|AMANHÃ A GENTE|VÊ O *CONSERTO*.",
   L07: "AH, NICO,|TU VAI *COBRAR*?|MEU IRMÃO TÁ|*DESEMPREGADO*!", L08: "NICO, PEGA|A *VASSOURA*!|O BETO TÁ|*DESCALÇO*!",
-  L09: "EU *TAMBÉM*|TAVA.", L10: "*VALEU*, BETO.",
+  L09: "EU *TAMBÉM*|TAVA.", L10: "*VALEU*, BETO!",
   L11: "NA MINHA CIDADE,|TODO MUNDO|ME *HUMILHA*|PORQUE EU|SOU *CALMO*.|O BETO JOGOU|O VÍDEO NO|*GRUPO* DO BAIRRO.|EM DEZ MINUTOS|EU VIREI *FIGURINHA*.",
   L12: "IH, NICO!|*QUEBREI*.|VAI ME *AGRADECER*|TAMBÉM?", L13: "*VALEU, BETO*!",
   L14: "NO FIM DO PLANTÃO,|ABRI MEU *ARMÁRIO*.|TINHA UMA *VASSOURA*|LÁ DENTRO.", L15: "QUEM FOI|O *FILHO DA*…",
@@ -26,6 +26,13 @@ const CAPS = {
   L27c: "E EU TENHO QUE|TE *AGRADECER*|POR UMA FATIA|DE *CALABRESA*?!", L28: "MAS O *MENINO*…",
   L29: "O MENINO TEM|*TRINTA E DOIS*|ANOS, DONA CIDA!|COMPRA UMA *CHINELA*|PRA ESSE|*DESGRAÇADO*!",
   L30: "REPETE A PARTE|DA *CHINELA*, AMOR.|EU NÃO *GRAVEI*.", L31: "TÁ *GRAVANDO*|AGORA?", L32: "*TÔ*.", L33: "EU QUERO|O *DIVÓRCIO*.",
+  X01: "*AGRADECER*?!", X02: "AGRADECER O QUÊ,|*PORRA*?!", X03: "TÁ DE SACANAGEM|COMIGO, *CARALHO*?!",
+  X04: "VALEU, BETO,|É O *CARALHO*!", X05: "VALEU É O *CACETE*,|SEU *MERDA*!",
+  X06: "EU FIZ *QUATORZE*|PLANTÕES EXTRAS|PRA COMPRAR|ESSA *PORRA*, CARALHO!", X07: "*QUATORZE*, PORRA!",
+  X08: "E TU, SEU|*FILHO DA PUTA*,|GANHA *QUINHENTOS*|CONTO PRA ME FAZER|DE *OTÁRIO*|NA CIDADE INTEIRA?!",
+  X09: "E EU AINDA TENHO|QUE TE *AGRADECER*|POR UMA FATIA|DE *CALABRESA*?!", X10: "ENFIA ESSA|*CALABRESA* NO CU,|*DESGRAÇADO*!",
+  X11: "MENINO O *CARALHO*,|DONA CIDA!", X12: "ESSE *VAGABUNDO*|TEM TRINTA|E DOIS ANOS!|*TRINTA E DOIS*,|PORRA!",
+  X13: "COMPRA UMA *CHINELA*|PRA ESSE DESGRAÇADO,|*PUTA QUE PARIU*!",
 };
 
 class Film {
@@ -68,24 +75,26 @@ f.shot("a1", { dur: 2.25, tail: 0 }, (s) => {
 });
 f.shot("a2", { dur: 5.65 }, (s) => {
   s.layer(BG("sala_day_wide_broken"));
-  const lia = s.actor("lia", { key: "lia", x: 980, y: 1500, z: 8 });
+  const lia = s.actor("lia", { key: "lia", x: 560, y: 1500, z: 8 });
   const liak = s.actor("liak", { key: "lia", x: 560, y: 1500, pose: "kneel", z: 8 });
-  liak.set(0, { opacity: 0 });
-  lia.at(0, { mood: "worried", look: [-6, 2], aL: [30, -40], aR: [-20, -50] });
-  // run in: bob + arms pumping
-  lia.move(0.05, { x: -420 }, 1.5, "power1.out");
-  for (let i = 0; i < 6; i++) {
-    lia.move(0.05 + i * 0.25, { y: -18 }, 0.12, "sine.out").move(0.17 + i * 0.25, { y: 0 }, 0.12, "sine.in");
-    lia.at(0.05 + i * 0.25, { aL: i % 2 ? [40, -60] : [-25, -30], aR: i % 2 ? [-25, -30] : [40, -60], d: 0.2, ease: "sine.inOut" });
+  liak.set(0, { opacity: 0, rotation: 0, transformOrigin: "50% 100%" });
+  // starts small in the kitchen doorway (feet at 940,1110) and runs at the camera
+  lia.set(0, { x: 380, y: -390, scale: 0.485, transformOrigin: "50% 100%" });
+  lia.at(0, { mood: "worried", look: [-8, 4], aL: [30, -40], aR: [-20, -50] });
+  lia.move(0.05, { x: 0, y: 0, scale: 1 }, 1.65, "power1.in");
+  for (let i = 0; i < 7; i++) {
+    lia.at(0.05 + i * 0.235, { aL: i % 2 ? [45, -70] : [-30, -35], aR: i % 2 ? [-30, -35] : [45, -70], d: 0.2, ease: "sine.inOut" });
   }
-  lia.set(1.62, { opacity: 0 }); liak.set(1.62, { opacity: 1 });
-  liak.at(1.62, { mood: "worried", look: [8, 6], aL: [-20, -110], aR: [-30, -100] });
-  liak.set(1.6, { scaleY: 0.92, transformOrigin: "50% 100%" }).move(1.62, { scaleY: 1 }, 0.25, "back.out(2)");
-  s.cam(0, 1.6, 470, 1250).cam(2.0, 1.75, 520, 1180, 3.4, "power1.inOut");
+  lia.set(1.72, { opacity: 0 }); liak.set(1.72, { opacity: 1 });
+  liak.at(1.72, { mood: "worried", look: [9, 6], aL: [-20, -110], aR: [-30, -100] });
+  liak.set(1.7, { scaleY: 0.9 }).move(1.72, { scaleY: 1, rotation: 6 }, 0.3, "back.out(2)");
+  s.sfx(1.72, "whoosh", 0.18);
+  s.cam(0, 1.45, 820, 1000).cam(0.1, 1.75, 520, 1180, 1.9, "power2.inOut");
 });
 f.shot("a3", {}, (s) => {
   s.layer(BG("sala_day_wide_broken"));
   const liak = s.actor("liak", { key: "lia", x: 560, y: 1500, pose: "kneel", z: 8 });
+  liak.set(0, { rotation: 6, transformOrigin: "50% 100%" });
   liak.at(0, { mood: "worried", look: [9, 6], aL: [-20, -110], aR: [-30, -100] }).say(0.12, "L02");
   s.cam(0, 2.3, 560, 1040).cam(0.1, 2.45, 565, 1030, 2.2, "power1.out");
 });
@@ -101,6 +110,7 @@ f.shot("a5", { tail: 0.5 }, (s) => {
   const nico = s.actor("nico", { key: "nico", x: 260, y: 1560, z: 7 });
   const liak = s.actor("liak", { key: "lia", x: 560, y: 1500, pose: "kneel", z: 8 });
   const beto = s.actor("beto", { key: "beto", x: 960, y: 1480, pose: "floor", z: 6 });
+  liak.set(0, { rotation: 6, transformOrigin: "50% 100%" });
   nico.at(0, { mood: "smile", look: [8, 4], aR: [25, -60] });
   liak.at(0, { mood: "annoyed", look: [-10, 0], aL: [-20, -110], aR: [-30, -100] }).say(0.1, "L04");
   beto.at(0, { mood: "sad", look: [-8, -4], aL: [20, -30], aR: [-10, -120] });
@@ -114,7 +124,7 @@ const SALA = (s) => {
   s.layer(BG("sala_day_wide_broken"));
   return {
     nico: s.actor("nico", { key: "nico", x: 260, y: 1560, z: 7 }),
-    liak: s.actor("liak", { key: "lia", x: 560, y: 1500, pose: "kneel", z: 8 }),
+    liak: s.actor("liak", { key: "lia", x: 560, y: 1500, pose: "kneel", z: 8 }).set(0, { rotation: 6, transformOrigin: "50% 100%" }),
     beto: s.actor("beto", { key: "beto", x: 960, y: 1480, pose: "floor", z: 6 }),
   };
 };
@@ -456,47 +466,84 @@ f.shot("f3", { tail: 0.15 }, (s) => {
 
 // ============================================================ G — A EXPLOSÃO
 f.scene("explosao");
-f.shot("g1", { tail: 0.2 }, (s) => {
+const ANGER = (s, a) => ({
+  flush: (t, op) => s.tl(`tl.to("#${a.id}-flush",{opacity:${op},duration:0.35},T+${t.toFixed(3)});`),
+  vein: (t, dur) => { const n = Math.max(1, Math.floor(dur / 0.36)); s.tl(`tl.set("#${a.id}-vein",{opacity:1},T+${t.toFixed(3)});tl.fromTo("#${a.id}-veinS",{scale:0.75},{scale:1.3,svgOrigin:"262 70",duration:0.18,ease:"power2.out",yoyo:true,repeat:${2 * n - 1},immediateRender:false},T+${t.toFixed(3)});`); },
+  steam: (t, dur) => { const n = Math.max(1, Math.floor(dur / 0.62)); for (const k of ["L", "R"]) s.tl(`tl.set("#${a.id}-steam${k}",{opacity:1},T+${t.toFixed(3)});tl.fromTo("#${a.id}-steam${k} circle",{y:0,opacity:1},{y:-50,opacity:0,duration:0.5,ease:"power1.out",stagger:0.06,repeat:${n - 1},immediateRender:false},T+${t.toFixed(3)});`); },
+  stomp: (t) => { a.move(t, { y: -34 }, 0.08, "power2.out").move(t + 0.08, { y: 0 }, 0.07, "power2.in"); s.sfx(t + 0.15, "thud", 0.7); s.shake(t + 0.15, 0.22, 16); },
+  fist: (t) => { a.at(t, { aR: [-35, -150], d: 0.1 }).at(t + 0.12, { aR: [-30, -70], d: 0.07, ease: "power3.in" }); s.sfx(t + 0.19, "thud", 0.5); },
+  pant: (t, d) => { s.tl(`tl.set("#${a.id}-mo > g",{opacity:0},T+${t.toFixed(3)});tl.set("#${a.id}-m-open",{opacity:1},T+${t.toFixed(3)});tl.fromTo("#${a.id}-box",{scaleY:1},{scaleY:1.035,transformOrigin:"50% 100%",duration:${(d / 6).toFixed(3)},ease:"sine.inOut",yoyo:true,repeat:5,immediateRender:false},T+${t.toFixed(3)});`); },
+});
+f.shot("g1", { tail: 0.25 }, (s) => {
   const { lia, cida, beto, nico } = NIGHT(s, {});
   s.layer(`<div id="g1-red" class="red"></div>`);
+  const A = ANGER(s, nico);
   for (const a of [lia, cida]) a.at(0, { mood: "shocked", look: [0, 2], aL: [-10, -30], aR: [-10, -30] });
-  beto.at(0, { mood: "happy", look: [-10, 2], aL: [80, -10] });
+  beto.at(0, { mood: "happy", look: [-10, 2], aL: [12, -45] });
   nico.at(0, { mood: "furious", look: [0, 2], aL: [20, -30], aR: [20, -30] });
-  const lines = [["L25", 1.3], ["L26", 1.55], ["L27a", 1.8], ["L27b", 2.1], ["L27c", 2.45]];
-  let t = 0.1;
-  lines.forEach(([L, sc], i) => {
+  // [line, camera scale, pause after, extra]
+  const plan = [["X01", 1.25, 0.45], ["X02", 1.38, 0.2], ["X03", 1.52, 0.25, "vein"], ["X04", 1.7, 0.1, "beto"],
+    ["X05", 1.85, 0.25, "fist"], ["X06", 2.0, 0.15, "stomp+steam"], ["X07", 2.15, 0.85, "pant"],
+    ["X08", 2.3, 0.2], ["X09", 2.5, 0.15], ["X10", 2.75, 0.2, "fist+stomp"]];
+  let t = 0.1, k = 0;
+  for (const [L, sc, gap, extra = ""] of plan) {
+    const d = LINES[L].dur;
     nico.say(t, L);
-    nico.at(t, { mood: "furious", aL: i % 2 ? [60, -80] : [45, -30], aR: i % 2 ? [40, -30] : [65, -90], d: 0.15 });
-    s.cam(t, sc, 270, 760 - i * 12);
-    if (i === 1) { // Beto drops the slice
-      const tb = t + LINES[L].dur + 0.05;
+    nico.at(t, { mood: "furious", aL: k % 2 ? [60, -80] : [45, -30], aR: k % 2 ? [40, -30] : [65, -90], d: 0.12 });
+    s.cam(t, sc, 270, 760 - k * 8);
+    if (k >= 1) s.shake(t, d, Math.min(20, 4 + k * 1.6));
+    A.flush(t, Math.min(0.38, 0.06 + k * 0.035));
+    if (extra.includes("vein")) A.vein(t, 40);
+    if (extra.includes("steam")) A.steam(t, 30);
+    if (extra.includes("stomp")) A.stomp(t + (extra.startsWith("fist") ? d - 0.3 : 0));
+    if (extra.includes("fist")) A.fist(t + d * 0.45);
+    t += d;
+    if (extra === "beto") { // Beto drops the slice
+      const tb = t + 0.05;
       beto.at(tb, { mood: "shocked", aL: [10, -10], d: 0.1 });
       s.tl(`tl.set("#g1-beto-pL",{opacity:0},T+${tb.toFixed(3)});`);
+      s.sfx(tb, "pop", 0.25);
       s.cam(tb, 1.9, 900, 860);
-      t = tb + 0.65;
-      return;
+      t = tb + 0.7;
+      k++;
+      continue;
     }
-    if (i >= 2) s.shake(t, LINES[L].dur, 6 + i * 4);
-    t += LINES[L].dur + (i === 2 ? 0.55 : i === 3 ? 0.6 : 0.25);
-  });
-  s.tl(`tl.fromTo("#g1-red",{opacity:0},{opacity:0.62,duration:0.2},T);`);
+    if (extra === "pant") A.pant(t + 0.05, gap - 0.1);
+    t += gap;
+    k++;
+  }
+  s.tl(`tl.fromTo("#g1-red",{opacity:0},{opacity:0.45,duration:0.2},T);tl.to("#g1-red",{opacity:0.72,duration:${(t - 0.5).toFixed(2)},ease:"none"},T+0.3);`);
   s.flash(0.0, "#ff2a1a");
   s.minDur = t;
 });
 f.shot("g2", { tail: 0.25 }, (s) => {
   const { lia, cida, beto, nico } = NIGHT(s, { pizza: false, phone: true });
-  s.layer(`<div class="red" style="opacity:0.62"></div>`);
+  s.layer(`<div class="red" style="opacity:0.72"></div>`);
   cida.at(0, { mood: "worried", look: [-6, 2], aL: [-25, -120] }).say(0.1, "L28");
   cida.set(0, { scale: 1 }).move(0.1, { scale: 0.93, transformOrigin: "50% 100%" }, 0.6);
   lia.at(0, { mood: "shocked", look: [8, 2] });
   s.cam(0, 2.2, 500, 860);
 });
-f.shot("g3", { tail: 0.35 }, (s) => {
+f.shot("g3", { tail: 0.4 }, (s) => {
   const { lia, cida, beto, nico } = NIGHT(s, { pizza: false, phone: true });
-  s.layer(`<div class="red" style="opacity:0.7"></div>`);
-  nico.at(0, { mood: "furious", look: [0, 2], aL: [60, -80], aR: [65, -90] }).say(0.08, "L29");
-  s.shake(0.08, LINES.L29.dur, 22);
-  s.cam(0, 3.0, 270, 700).cam(0.5, 3.25, 270, 700, 5.0, "power1.in");
+  s.layer(`<div class="red" style="opacity:0.78"></div>`);
+  const A = ANGER(s, nico);
+  nico.at(0, { mood: "furious", look: [0, 2], aL: [60, -80], aR: [65, -90] });
+  s.tl(`tl.set("#g3-nico-flush",{opacity:0.4},T);`);
+  A.vein(0, 14); A.steam(0, 14);
+  const plan = [["X11", 3.0, 0.2, "stomp"], ["X12", 3.15, 0.2, ""], ["X13", 3.3, 0, "fist"]];
+  let t = 0.08, k = 0;
+  for (const [L, sc, gap, extra] of plan) {
+    const d = LINES[L].dur;
+    nico.say(t, L);
+    nico.at(t, { mood: "furious", aL: k % 2 ? [60, -80] : [45, -30], aR: k % 2 ? [40, -30] : [65, -90], d: 0.12 });
+    s.cam(t, sc, 270, 700);
+    s.shake(t, d, 18 + k * 4);
+    if (extra === "stomp") A.stomp(t);
+    if (extra === "fist") A.fist(t + d * 0.55);
+    t += d + gap; k++;
+  }
+  s.minDur = t;
 });
 
 // ============================================================ H — A CÂMERA

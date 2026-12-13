@@ -1,5 +1,13 @@
 # REVIEW — NICO EP01 "Valeu, Beto!"
 
+## v2 (pedido do usuário: voz do Nico, explosão, começo na sala)
+- Voz do Nico trocada para Leo (ElevenLabs), escolhida de ouvido pelo usuário entre 6 testes. Gritos tratados: tom +4%, 2% mais rápidos, presença em 2,6 kHz, saturação suave, volume subindo de −14 a −10 LUFS.
+- Explosão reescrita com mais palavrão (versão aprovada pelo usuário), em 13 frases curtas para cada uma sair gritada. Visual: rosto avermelhando, veia pulsando, vapor nas orelhas, pisões, soco na mão, fôlego perdido, câmera fechando a cada grito. Ficou com 40 s (antes 27 s).
+- Lia agora entra pela porta da cozinha e atravessa a sala com a câmera seguindo; poses de ajoelhar (joelhos no chão, sola dos pés atrás) e de sentar no chão (joelhos pra cima) refeitas.
+- Créditos Higgsfield gastos no total: 19,60 (teto do usuário: 30).
+- Duração v2: 2:37.
+
+
 ## Decisões criativas
 - Roteiro do usuário seguido à risca (EP. 01, páginas 1–4). Sem storylines alternativas: o roteiro já é a história.
 - Estilo da referência (cartoon 2D chapado, legenda CAPS com palavra em caixa vermelha), mas com **personagens próprios** desenhados do zero (Nico, Lia, Beto, Dona Cida, Seu Zé, André, clientes).

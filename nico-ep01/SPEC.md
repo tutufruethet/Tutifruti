@@ -32,7 +32,9 @@ SHOTS:   (tempos finais saem do gerador build/build.mjs, que encaixa as falas co
   E O VÍDEO INTEIRO       E1 vídeo no celular: Beto com o PS5 | E2 push-in na TV preta | E3 reflexo: é a Lia
                           E4 maxilar trava, apaga a mensagem letra por letra
   F DE VOLTA PRA CASA     F1 noite, pizza, Beto estende a fatia | F2 Dona Cida cobra | F3 4 cortes acelerando + eco distorcido
-  G A EXPLOSÃO            G1–G5 tela vermelha, câmera +18% a cada grito, Dona Cida miúda no meio
+  G A EXPLOSÃO            v2: 13 gritos curtos com mais palavrão (pedido do usuário), câmera chegando mais perto a cada um,
+                          rosto avermelhando, veia pulsando, vapor nas orelhas, pisão, soco na mão, fôlego perdido no meio;
+                          Dona Cida miúda entre o 10º e o 11º grito
   H A CÂMERA              H1 Lia ergue o celular, vermelho some na hora | H2–H3 "tá gravando?" "tô." | H4 POV do celular, olhar na lente
   END                     cartela NICO / EP. 01 — VALEU, BETO! (2 s)
 BANNED:  fundo preto/azul-marinho vazio; glow, partículas, lens flare; gradiente roxo/azul; cards de vidro;
@@ -51,7 +53,7 @@ QA:      frame 0 (PS5 no ar + legenda), A5 (revelação do Beto), B6 (pá), C1 (
 ## Elenco de vozes
 | Personagem | Voz (preset Higgsfield) |
 |---|---|
-| Nico | Marcus |
+| Nico | Leo (ElevenLabs), gritos com tom +4%, saturação e volume subindo de −14 a −10 LUFS |
 | Lia | Elena |
 | Beto | Benji |
 | Dona Cida | Marisol |

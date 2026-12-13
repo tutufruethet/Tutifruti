@@ -26,7 +26,7 @@ export function shade(hex, k = 0.8) {
 }
 
 // pose -> vertical offset of the upper body and the legs drawing
-const POSE_OFF = { stand: 0, sit: 175, floor: 300, kneel: 235 };
+const POSE_OFF = { stand: 0, sit: 175, floor: 330, kneel: 255 };
 
 function limb(x1, y1, x2, y2, w, col) {
   return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${INK}" stroke-width="${w + OW * 2}" stroke-linecap="round"/>` +
@@ -67,15 +67,25 @@ function legs(s, pose) {
     o += foot(148, 965, s) + foot(252, 965, s, true);
     return o;
   }
-  if (pose === "floor") { // sitting on the floor, legs towards camera, soles showing
-    const lc = long ? bc : sk;
-    let o = limb(165, 985, 95, 1000, 58, lc) + limb(235, 985, 305, 1000, 58, lc);
-    for (const fx of [70, 330]) o += `<ellipse cx="${fx}" cy="992" rx="30" ry="36" fill="${sk}" stroke="${INK}" stroke-width="${OW}"/><path d="M${fx - 14},${970} q14,-8 28,0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;
+  if (pose === "floor") { // sitting on the floor, knees up in front of the body, feet flat
+    const lc = long ? bc : sk, shc = long ? bc : (s.bottomC || s.shirt);
+    let o = "";
+    for (const [hx, kx, fx] of [[165, 70, 58], [235, 330, 342]]) {
+      o += limb(kx, 770, fx, 968, 40, lc);                       // shin
+      o += limb(hx, 945, kx, 770, 54, lc);                       // thigh
+      o += `<ellipse cx="${kx}" cy="770" rx="30" ry="28" fill="${lc}" stroke="${INK}" stroke-width="${OW}"/>`;
+      o += `<ellipse cx="${fx}" cy="980" rx="30" ry="15" fill="${sk}" stroke="${INK}" stroke-width="${OW}"/>`;
+    }
     return o;
   }
-  if (pose === "kneel") {
+  if (pose === "kneel") { // knees on the floor, soles peeking out behind
+    const shc = long ? bc : (s.bottomC || s.shirt);
     let o = "";
-    for (const x of [160, 240]) o += `<ellipse cx="${x}" cy="976" rx="34" ry="24" fill="${sk}" stroke="${INK}" stroke-width="${OW}"/>`;
+    for (const [fx] of [[96], [304]]) o += `<ellipse cx="${fx}" cy="992" rx="24" ry="13" fill="${sk}" stroke="${INK}" stroke-width="${OW}"/>`;
+    for (const [hx, kx] of [[166, 146], [234, 254]]) {
+      o += limb(hx, 950, kx, 978, 52, long ? bc : sk);
+      o += `<ellipse cx="${kx}" cy="984" rx="36" ry="21" fill="${long ? bc : sk}" stroke="${INK}" stroke-width="${OW}"/>`;
+    }
     return o;
   }
   return "";
@@ -228,15 +238,25 @@ export function charSVG(id, key, opts = {}) {
   const jaw = s.build > 1.15 ? `M110,150 C108,60 150,46 200,46 C250,46 292,60 290,150 C296,238 250,262 200,262 C150,262 104,238 110,150 Z`
     : `M112,150 C110,64 152,46 200,46 C248,46 290,64 288,150 C290,226 252,256 200,258 C148,256 110,226 112,150 Z`;
   head += `<path d="${jaw}" fill="${s.skin}" stroke="${INK}" stroke-width="${OW}"/>`;
+  head += `<path id="${id}-flush" d="${jaw}" fill="#ff2a1a" opacity="0"/>`;
   head += face(s, id);
   head += hair(s, "front");
+  const vein = "M-24,-7 Q-11,-9 -7,-24 M7,-24 Q11,-9 24,-7 M24,7 Q11,9 7,24 M-7,24 Q-11,9 -24,7";
+  head += `<g id="${id}-vein" opacity="0"><g id="${id}-veinS"><g transform="translate(262,70)"><path d="${vein}" fill="none" stroke="${INK}" stroke-width="17" stroke-linecap="round"/><path d="${vein}" fill="none" stroke="#ff3b30" stroke-width="9" stroke-linecap="round"/></g></g></g>`;
+  for (const [k, ex, dir] of [["L", 96, -1], ["R", 304, 1]]) {
+    head += `<g id="${id}-steam${k}" opacity="0">`;
+    for (const [dx, dy, r] of [[dir * 8, -6, 16], [dir * 30, -34, 21], [dir * 20, -72, 26]]) head += `<circle cx="${ex + dx}" cy="${150 + dy}" r="${r}" fill="#ffffff" stroke="${INK}" stroke-width="6"/>`;
+    head += `</g>`;
+  }
   const svg = `<clipPath id="${id}-floorclip"><rect x="-400" y="-400" width="1200" height="${pose === "stand" || pose === "sit" ? 1500 : 1408}"/></clipPath><g id="${id}-rig" clip-path="url(#${id}-floorclip)">` +
-    `<g id="${id}-legs">${legs(s, pose)}</g>` +
+    (pose === "floor" || pose === "kneel" ? "" : `<g id="${id}-legs">${legs(s, pose)}</g>`) +
     `<g transform="translate(0,${off})"><g id="${id}-up">` +
-    aL.svg.replace(`id="${id}-aL"`, `id="${id}-aL"`) +
+    aL.svg +
     torso(s, id) + aR.svg +
     `<g id="${id}-hd">${head}</g>` +
-    `</g></g></g>`;
+    `</g></g>` +
+    (pose === "floor" || pose === "kneel" ? `<g id="${id}-legs">${legs(s, pose)}</g>` : "") +
+    `</g>`;
   const meta = { off, shoulderL: aL.shoulder, elbowL: aL.elbow, shoulderR: aR.shoulder, elbowR: aR.elbow, neck: [200, 280] };
   return { svg, meta };
 }
