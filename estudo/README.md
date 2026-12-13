@@ -36,3 +36,4 @@ Mapa das notas. Comece pelas **regras** quando for desenhar algo; volte às **re
 - [Demo Tutifruti](demo-tutifruti.md): landing page que aplica todas as regras.
 - [Ilha 3D](mundo-3d.md): portfólio em dois níveis com mundo 3D dirigível (a prova real).
 - [Football Legacy](football-legacy.md): app de jogo denso (tabelas, chat, painel) com as mesmas regras.
+- [Animação cartoon com Blender](animacao-cartoon-blender.md): NICO EP01, cenário 3D toon + personagens SVG na HyperFrames.

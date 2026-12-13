@@ -1,0 +1,8 @@
+#root{position:absolute;inset:0;pointer-events:none}
+.capw{position:absolute;left:0;top:300px;width:1080px;height:300px;display:flex;align-items:flex-start;justify-content:center}
+.cap{font-family:"Montserrat";font-weight:900;font-style:italic;font-size:78px;line-height:1.04;text-transform:uppercase;color:#fff;text-align:center;max-width:900px;
+  letter-spacing:-0.01em;-webkit-text-stroke:14px #1b1414;paint-order:stroke fill;text-shadow:0 7px 0 #1b1414}
+.cap .hl{display:inline-block;background:#e3342f;padding:0 16px;margin:0 2px;transform:rotate(-2deg);border:6px solid #1b1414;box-shadow:0 7px 0 #1b1414;line-height:1.02}
+.cap.off{color:#ffd23f}
+.cap.shout{font-size:92px}
+.cap.echo{color:#ffcfc9;font-size:72px}
