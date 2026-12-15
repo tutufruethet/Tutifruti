@@ -17,6 +17,18 @@ type Props = {
   reduzido: boolean
 }
 
+/** Vidro: soma só a cor dos reflexos e mantém o alfa, então o site atrás aparece pelo vidro. */
+const VIDRO = {
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.CustomBlending,
+  blendEquation: THREE.AddEquation,
+  blendSrc: THREE.OneFactor,
+  blendDst: THREE.OneFactor,
+  blendSrcAlpha: THREE.ZeroFactor,
+  blendDstAlpha: THREE.OneFactor,
+} as const
+
 /** Caixa arredondada (no lugar do RoundedBox do drei, para não puxar loaders pesados). */
 function RoundedBox({ args, radius, smoothness = 4, position, children }: { args: [number, number, number]; radius: number; smoothness?: number; position?: [number, number, number]; children: React.ReactNode }) {
   const geo = useMemo(() => new RoundedBoxGeometry(args[0], args[1], args[2], smoothness, radius), [args[0], args[1], args[2], radius, smoothness])
@@ -51,21 +63,23 @@ function useRotulo(frag: Fragrancia) {
       if (!vivo) return
       const c = tex.image as HTMLCanvasElement
       const g = c.getContext('2d')!
-      const { mist, ink, acc } = frag.cores
-      g.fillStyle = mist; g.fillRect(0, 0, c.width, c.height)
-      g.strokeStyle = ink; g.globalAlpha = 0.25; g.lineWidth = 2
-      g.strokeRect(18, 18, c.width - 36, c.height - 36); g.globalAlpha = 1
+      const { ink, acc } = frag.cores
+      const W = c.width, H = c.height
+      g.fillStyle = '#f3f1ec'; g.fillRect(0, 0, W, H)
+      // textura de papel: ruído bem leve
+      for (let k = 0; k < 2600; k++) { g.fillStyle = `rgba(0,0,0,${Math.random() * 0.035})`; g.fillRect(Math.random() * W, Math.random() * H, 1.5, 1.5) }
       g.fillStyle = ink; g.textAlign = 'center'
-      g.font = '600 26px "Instrument Sans Variable", sans-serif'
-      g.fillText('N É V O A', c.width / 2, 78)
-      g.font = 'italic 150px "Instrument Serif", serif'
-      g.fillText(frag.nome.toLowerCase(), c.width / 2, 236)
-      g.fillStyle = acc; g.fillRect(c.width / 2 - 34, 268, 68, 4)
-      g.fillStyle = ink
       g.font = '500 24px "Instrument Sans Variable", sans-serif'
-      g.fillText(`Nº ${frag.n} · ${frag.lugar}`, c.width / 2, 322)
-      g.globalAlpha = 0.6; g.font = '500 20px "Instrument Sans Variable", sans-serif'
-      g.fillText('EAU DE PARFUM', c.width / 2, 362); g.globalAlpha = 1
+      g.fillText('N É V O A', W / 2, 74)
+      g.font = 'italic 150px "Instrument Serif", serif'
+      g.fillText(frag.nome.toLowerCase(), W / 2, 232)
+      g.fillStyle = ink; g.globalAlpha = 0.55; g.fillRect(W * 0.22, 272, W * 0.56, 2); g.globalAlpha = 1
+      g.fillStyle = acc; g.fillRect(W / 2 - 4, 269, 8, 8)
+      g.fillStyle = ink
+      g.font = '500 22px "Instrument Sans Variable", sans-serif'
+      g.fillText('E A U   D E   P A R F U M', W / 2, 326)
+      g.globalAlpha = 0.55; g.font = '400 18px "Instrument Sans Variable", sans-serif'
+      g.fillText(`Nº ${frag.n} · ${frag.lugar}`, W / 2, 364); g.globalAlpha = 1
       tex.needsUpdate = true
     }
     desenhar()
@@ -86,6 +100,9 @@ function Frasco({ frag, progresso, borrifando, origem, reduzido }: Omit<Props, '
   const mouse = useRef({ x: 0, y: 0 })
   const rotulo = useRotulo(frag)
   const { viewport, camera, size } = useThree()
+  // líquido: acento clareado, como nas fotos de referência; o anel e a luz usam o acento puro
+  const corLiquido = useMemo(() => '#' + new THREE.Color(frag.cores.acc).lerp(new THREE.Color(frag.cores.mist), 0.16).getHexString(), [frag])
+  const alvoLiq = useMemo(() => new THREE.Color(corLiquido), [corLiquido])
   const alvoCor = useMemo(() => new THREE.Color(frag.cores.acc), [frag])
   const v = useMemo(() => new THREE.Vector3(), [])
 
@@ -126,8 +143,8 @@ function Frasco({ frag, progresso, borrifando, origem, reduzido }: Omit<Props, '
       const alvo = borrifando.current ? -0.07 : 0
       tampa.current.position.y += (alvo - tampa.current.position.y) * Math.min(1, k * 2.5)
     }
-    liquido.current?.color.lerp(alvoCor, k)
-    liquido.current?.emissive.lerp(alvoCor, k)
+    liquido.current?.color.lerp(alvoLiq, k)
+    liquido.current?.emissive.lerp(alvoLiq, k)
     anel.current?.color.lerp(alvoCor, k)
     luz.current?.color.lerp(alvoCor, k)
     // projeta o bico na tela para o borrifo nascer dele
@@ -142,42 +159,52 @@ function Frasco({ frag, progresso, borrifando, origem, reduzido }: Omit<Props, '
 
   return (
     <group ref={grupo} scale={escala} position={[0, mobile ? 1.12 : -0.42, 0]}>
-      <pointLight ref={luz} position={[0, 0, 2.2]} intensity={6} distance={6} color={frag.cores.acc} />
-      {/* vidro */}
-      <RoundedBox args={[1.62, 2.1, 0.92]} radius={0.2} smoothness={6}>
-        <meshPhysicalMaterial color={frag.cores.mist} roughness={0.04} metalness={0} transparent opacity={0.3}
-          clearcoat={1} clearcoatRoughness={0.04} envMapIntensity={2.4} depthWrite={false} side={THREE.DoubleSide} />
+      <pointLight ref={luz} position={[0, 0.2, 2.4]} intensity={3.5} distance={6} color={frag.cores.acc} />
+      {/* vidro cristal: só soma reflexos (aditivo), então funciona sobre qualquer fundo do site */}
+      <RoundedBox args={[1.7, 1.9, 0.9]} radius={0.07} smoothness={4}>
+        <meshPhysicalMaterial color="#000000" roughness={0.02} metalness={0} clearcoat={1} clearcoatRoughness={0.02}
+          envMapIntensity={3.2} {...VIDRO} />
+      </RoundedBox>
+      {/* parede interna: dá a espessura do vidro grosso */}
+      <RoundedBox args={[1.54, 1.72, 0.74]} radius={0.05} smoothness={3} position={[0, 0.04, 0]}>
+        <meshPhysicalMaterial color="#000000" roughness={0.04} clearcoat={1} envMapIntensity={1.4}
+          {...VIDRO} />
       </RoundedBox>
       {/* fundo grosso de vidro */}
-      <RoundedBox args={[1.5, 0.22, 0.8]} radius={0.08} position={[0, -0.92, 0]}>
-        <meshPhysicalMaterial color="#ffffff" roughness={0.1} transparent opacity={0.35} envMapIntensity={2} clearcoat={1} />
+      <RoundedBox args={[1.56, 0.26, 0.76]} radius={0.04} smoothness={3} position={[0, -0.8, 0]}>
+        <meshPhysicalMaterial color={frag.cores.mist} roughness={0.05} clearcoat={1} transparent opacity={0.16} envMapIntensity={1.5} depthWrite={false} />
       </RoundedBox>
-      {/* líquido */}
-      <RoundedBox args={[1.38, 1.5, 0.7]} radius={0.14} smoothness={5} position={[0, -0.22, 0]}>
-        <meshPhysicalMaterial ref={liquido} color={frag.cores.acc} emissive={frag.cores.acc} emissiveIntensity={0.22}
-          roughness={0.18} transparent opacity={0.95} clearcoat={0.6} envMapIntensity={1.2} />
+      {/* líquido translúcido */}
+      <RoundedBox args={[1.5, 1.38, 0.7]} radius={0.04} smoothness={3} position={[0, -0.0, 0]}>
+        <meshPhysicalMaterial ref={liquido} color={corLiquido} emissive={corLiquido} emissiveIntensity={0.16}
+          roughness={0.06} clearcoat={1} clearcoatRoughness={0.04} transparent opacity={0.95} envMapIntensity={0.8} depthWrite={false} />
       </RoundedBox>
-      {/* rótulo */}
-      <mesh position={[0, -0.12, 0.462]}>
-        <planeGeometry args={[1.02, 0.67]} />
-        <meshStandardMaterial map={rotulo} roughness={0.85} transparent />
+      {/* tubinho do borrifador */}
+      <mesh position={[0, 0.17, 0]}>
+        <cylinderGeometry args={[0.014, 0.014, 1.56, 10]} />
+        <meshStandardMaterial color="#cfd8dc" roughness={0.5} transparent opacity={0.45} depthWrite={false} />
       </mesh>
-      {/* gargalo e colarinho */}
-      <mesh position={[0, 1.14, 0]}>
-        <cylinderGeometry args={[0.2, 0.22, 0.2, 40]} />
-        <meshPhysicalMaterial color="#ffffff" transparent opacity={0.3} roughness={0.05} clearcoat={1} envMapIntensity={2} />
+      {/* rótulo de papel, deslocado para a direita como na foto */}
+      <mesh position={[0.2, 0.04, 0.4535]}>
+        <planeGeometry args={[0.94, 0.62]} />
+        <meshStandardMaterial map={rotulo} roughness={0.9} />
       </mesh>
-      <mesh position={[0, 1.27, 0]}>
-        <cylinderGeometry args={[0.3, 0.3, 0.1, 48]} />
-        <meshStandardMaterial ref={anel} color={frag.cores.acc} metalness={1} roughness={0.28} />
+      {/* gargalo de vidro e anel metálico na cor do acento */}
+      <mesh position={[0, 1.02, 0]}>
+        <cylinderGeometry args={[0.2, 0.22, 0.16, 40]} />
+        <meshPhysicalMaterial color="#000000" roughness={0.03} clearcoat={1} envMapIntensity={2.6} {...VIDRO} />
+      </mesh>
+      <mesh position={[0, 1.17, 0]}>
+        <cylinderGeometry args={[0.3, 0.3, 0.16, 56]} />
+        <meshStandardMaterial ref={anel} color={frag.cores.acc} metalness={1} roughness={0.2} />
       </mesh>
       {/* tampa (afunda quando borrifa) */}
       <group ref={tampa}>
-        <mesh position={[0, 1.62, 0]}>
-          <cylinderGeometry args={[0.36, 0.36, 0.62, 56]} />
-          <meshStandardMaterial color="#111111" metalness={0.65} roughness={0.32} envMapIntensity={1.4} />
+        <mesh position={[0, 1.5, 0]}>
+          <cylinderGeometry args={[0.34, 0.34, 0.5, 64]} />
+          <meshPhysicalMaterial color="#0b0b0b" metalness={0.2} roughness={0.18} clearcoat={1} clearcoatRoughness={0.08} envMapIntensity={1.6} />
         </mesh>
-        <object3D ref={bico} position={[0, 1.96, 0]} />
+        <object3D ref={bico} position={[0, 1.76, 0]} />
       </group>
     </group>
   )
@@ -195,7 +222,7 @@ export function Frasco3D({ ativo, ...props }: Props) {
       aria-hidden
     >
       <ambientLight intensity={0.35} />
-      <directionalLight position={[3, 4, 5]} intensity={1.4} />
+      <directionalLight position={[-4, 5, 3]} intensity={1.6} />
       <Ambiente />
       <Frasco {...props} />
     </Canvas>

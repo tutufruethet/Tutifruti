@@ -13,6 +13,7 @@ Landing de uma perfumaria de autor (marca de demonstração) com 46 componentes 
 - **Palco preso na rolagem:** 4 telas de altura, cada tela troca o lugar; o frasco gira com o progresso (NãoCodei 08).
 - **Palavra gigante atrás do produto:** TextPressure com Instrument Sans variável (largura e peso), frasco 3D na frente; o vidro deixa a palavra aparecer (Aurélie, Dribbble).
 - **Interação assinatura:** segurar o clique borrifa névoa saindo do bico do frasco (posição do bico projetada do 3D para a tela).
+- **Frasco de vidro cristal (versão 2, a partir de foto de referência do usuário):** caixa de quinas retas, parede interna para dar espessura, fundo grosso, tubinho do borrifador, anel na cor do acento e rótulo de papel deslocado à direita. O vidro é aditivo (ver [Erros que eu cometia](regras/erros-que-eu-cometia.md)), então o vídeo e a palavra gigante aparecem através dele.
 - **Níveis de qualidade:** no celular, sem névoa fluida nem grão, e 3D com DPR menor ([Performance](regras/performance.md)).
 
 ## Medido

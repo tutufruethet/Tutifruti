@@ -37,6 +37,9 @@ export function Palco() {
   const f = FRAGRANCIAS[idx]
   const reduzido = useReducedMotion()
   const hover = useHover()
+  // no celular a palavra não estica na vertical (o acento do Â se descolava)
+  const [largo, setLargo] = useState(() => typeof window !== 'undefined' && window.innerWidth >= 768)
+  useEffect(() => { const f = () => setLargo(window.innerWidth >= 768); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f) }, [])
   const [ativo, setAtivo] = useState(true)
   const borrifando = useRef(false)
   const origem = useRef<Origem>({ x: 0, y: 0, ok: false })
@@ -123,7 +126,7 @@ export function Palco() {
         {/* palavra gigante atrás do frasco (Aurélie + Kicklab) */}
         <div className="absolute inset-x-[4vw] top-[21svh] z-[15] h-[30svh] text-mist md:inset-x-[10vw] md:top-[25svh] md:h-[46svh]" style={{ opacity: 0.92 }}>
           <TextPressure key={f.id} text={f.nome.toUpperCase()} fontFamily="'Instrument Sans Variable'" fontUrl="" width weight italic={false} alpha={false}
-            flex scale textColor="var(--n-mist)" minFontSize={64} radius={0.55} idle={reduzido ? 'none' : 'wave'} idleSpeed={0.5} />
+            flex scale={largo} textColor="var(--n-mist)" minFontSize={64} radius={0.55} idle={reduzido ? 'none' : 'wave'} idleSpeed={0.5} />
         </div>
 
         <SemWebGL><Suspense fallback={null}>

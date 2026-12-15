@@ -24,5 +24,6 @@ tags: [regra, design, antipadrao]
 | Desfoque gradual fixo embaixo da tela (borra preço e rodapé) | Desfoque no topo, embaixo do menu |
 | Máscara de linha com `overflow: hidden` em título com acento (corta o É) | Sem máscara nesse título, ou `padding-top` na linha |
 | Canvas WebGL sem barreira de erro (sem WebGL, o app inteiro cai) | Error boundary em volta do canvas; a página continua sem o 3D |
+| Vidro com `transmission` do three.js num canvas transparente sobre o site (vira bloco leitoso: a transmissão não enxerga o DOM atrás) | Vidro aditivo: `CustomBlending` que soma só a cor dos reflexos e mantém o alfa. Foto desse vidro se tira no navegador com o fundo junto, não em PNG transparente |
 
 Related: [Football Legacy](../football-legacy.md) · [Cor e paleta](cor-e-paleta.md) · [Tipografia](tipografia.md) · [Checklist de entrega](../checklist-de-entrega.md)
