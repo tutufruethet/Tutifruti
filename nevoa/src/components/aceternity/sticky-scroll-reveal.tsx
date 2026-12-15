@@ -1,112 +1,83 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
-import { useMotionValueEvent, useScroll } from "motion/react";
-import { motion } from "motion/react";
+// Aceternity StickyScroll, adaptado para a NÉVOA:
+// - rolagem da página (target) em vez de caixa com overflow próprio;
+// - sem cores fixas (herda o tema);
+// - painel fixo também no celular, abaixo dos textos.
+import React, { useRef } from "react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { cn } from "@/lib/utils";
 
 export const StickyScroll = ({
   content,
   contentClassName,
+  titleClassName,
 }: {
   content: {
     title: string;
     description: string;
-    content?: React.ReactNode | any;
+    eyebrow?: string;
+    content?: React.ReactNode;
   }[];
   contentClassName?: string;
+  titleClassName?: string;
 }) => {
   const [activeCard, setActiveCard] = React.useState(0);
-  const ref = useRef<any>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
-    // uncomment line 22 and comment line 23 if you DONT want the overflow container and want to have it change on the entire page scroll
-    // target: ref
-    container: ref,
-    offset: ["start start", "end start"],
+    target: ref,
+    offset: ["start center", "end center"],
   });
   const cardLength = content.length;
-
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    const cardsBreakpoints = content.map((_, index) => index / cardLength);
-    const closestBreakpointIndex = cardsBreakpoints.reduce(
-      (acc, breakpoint, index) => {
-        const distance = Math.abs(latest - breakpoint);
-        if (distance < Math.abs(latest - cardsBreakpoints[acc])) {
-          return index;
-        }
-        return acc;
-      },
-      0,
-    );
-    setActiveCard(closestBreakpointIndex);
+    const i = Math.min(cardLength - 1, Math.max(0, Math.floor(latest * cardLength)));
+    if (i !== activeCard) setActiveCard(i);
   });
 
-  const backgroundColors = [
-    "#0f172a", // slate-900
-    "#000000", // black
-    "#171717", // neutral-900
-  ];
-  const linearGradients = [
-    "linear-gradient(to bottom right, #06b6d4, #10b981)", // cyan-500 to emerald-500
-    "linear-gradient(to bottom right, #ec4899, #6366f1)", // pink-500 to indigo-500
-    "linear-gradient(to bottom right, #f97316, #eab308)", // orange-500 to yellow-500
-  ];
-
-  const [backgroundGradient, setBackgroundGradient] = useState(
-    linearGradients[0],
-  );
-
-  useEffect(() => {
-    setBackgroundGradient(linearGradients[activeCard % linearGradients.length]);
-  }, [activeCard]);
-
   return (
-    <motion.div
-      animate={{
-        backgroundColor: backgroundColors[activeCard % backgroundColors.length],
-      }}
-      className="relative flex h-[30rem] justify-center space-x-10 overflow-y-auto rounded-md p-10"
-      ref={ref}
-    >
-      <div className="div relative flex items-start px-4">
-        <div className="max-w-2xl">
-          {content.map((item, index) => (
-            <div key={item.title + index} className="my-20">
-              <motion.h2
-                initial={{
-                  opacity: 0,
-                }}
-                animate={{
-                  opacity: activeCard === index ? 1 : 0.3,
-                }}
-                className="text-2xl font-bold text-slate-100"
-              >
-                {item.title}
-              </motion.h2>
-              <motion.p
-                initial={{
-                  opacity: 0,
-                }}
-                animate={{
-                  opacity: activeCard === index ? 1 : 0.3,
-                }}
-                className="text-kg mt-10 max-w-sm text-slate-300"
-              >
-                {item.description}
+    <div ref={ref} className="relative grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-5">
+      <div className="lg:col-span-6">
+        {content.map((item, index) => (
+          <div key={item.title + index} className="flex min-h-[70svh] flex-col justify-center py-10">
+            {item.eyebrow && (
+              <motion.p animate={{ opacity: activeCard === index ? 1 : 0.35 }} className="rotulo mb-4">
+                {item.eyebrow}
               </motion.p>
-            </div>
-          ))}
-          <div className="h-40" />
+            )}
+            <motion.h3
+              animate={{ opacity: activeCard === index ? 1 : 0.25 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className={cn("titulo", titleClassName)}
+            >
+              {item.title}
+            </motion.h3>
+            <motion.p
+              animate={{ opacity: activeCard === index ? 0.8 : 0.2 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-6 max-w-sm text-base leading-relaxed"
+            >
+              {item.description}
+            </motion.p>
+            {/* no celular o conteúdo aparece junto do texto */}
+            <div className="mt-8 lg:hidden">{item.content ?? null}</div>
+          </div>
+        ))}
+      </div>
+      <div className="hidden lg:col-span-5 lg:col-start-8 lg:block">
+        <div className={cn("sticky top-[15svh] h-[70svh] overflow-hidden", contentClassName)}>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeCard}
+              initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: -16, filter: "blur(6px)" }}
+              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+              className="h-full"
+            >
+              {content[activeCard].content ?? null}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
-      <div
-        style={{ background: backgroundGradient }}
-        className={cn(
-          "sticky top-10 hidden h-60 w-80 overflow-hidden rounded-md bg-white lg:block",
-          contentClassName,
-        )}
-      >
-        {content[activeCard].content ?? null}
-      </div>
-    </motion.div>
+    </div>
   );
 };

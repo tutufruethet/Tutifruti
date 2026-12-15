@@ -22,18 +22,18 @@ export function TextMorph({
 }: TextMorphProps) {
   const uniqueId = useId();
 
-  const characters = useMemo(() => {
+  // NÉVOA: letras agrupadas por palavra, para a linha só quebrar entre palavras
+  const words = useMemo(() => {
     const charCounts: Record<string, number> = {};
-
-    return children.split('').map((char) => {
-      const lowerChar = char.toLowerCase();
-      charCounts[lowerChar] = (charCounts[lowerChar] || 0) + 1;
-
-      return {
-        id: `${uniqueId}-${lowerChar}${charCounts[lowerChar]}`,
-        label: char === ' ' ? '\u00A0' : char,
-      };
-    });
+    const parts = children.split(' ');
+    return parts.map((word, wi) => ({
+      key: `${uniqueId}-w${wi}`,
+      chars: (word + (wi < parts.length - 1 ? '\u00A0' : '')).split('').map((char) => {
+        const lowerChar = char.toLowerCase();
+        charCounts[lowerChar] = (charCounts[lowerChar] || 0) + 1;
+        return { id: `${uniqueId}-${lowerChar}${charCounts[lowerChar]}`, label: char };
+      }),
+    }));
   }, [children, uniqueId]);
 
   const defaultVariants: Variants = {
@@ -50,22 +50,27 @@ export function TextMorph({
   };
 
   return (
-    <Component className={cn(className)} aria-label={children} style={style}>
+    <Component className={cn(className)} style={style}>
+      <span className='sr-only'>{children}</span>
       <AnimatePresence mode='popLayout' initial={false}>
-        {characters.map((character) => (
-          <motion.span
-            key={character.id}
-            layoutId={character.id}
-            className='inline-block'
-            aria-hidden='true'
-            initial='initial'
-            animate='animate'
-            exit='exit'
-            variants={variants || defaultVariants}
-            transition={transition || defaultTransition}
-          >
-            {character.label}
-          </motion.span>
+        {words.map((word) => (
+          <span key={word.key} className='inline-block whitespace-nowrap'>
+            {word.chars.map((character) => (
+              <motion.span
+                key={character.id}
+                layoutId={character.id}
+                className='inline-block'
+                aria-hidden='true'
+                initial='initial'
+                animate='animate'
+                exit='exit'
+                variants={variants || defaultVariants}
+                transition={transition || defaultTransition}
+              >
+                {character.label}
+              </motion.span>
+            ))}
+          </span>
         ))}
       </AnimatePresence>
     </Component>

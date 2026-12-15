@@ -1,12 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>nevoa</title>
+    <title>NÉVOA · Perfumes que guardam lugares</title>
+    <meta name="description" content="Quatro perfumes de autor, cada um nascido de um lugar: mar de inverno, figueira ao meio-dia, capela fechada e pele às seis da tarde." />
+    <meta name="theme-color" content="#0e171d" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="NÉVOA · Perfumes que guardam lugares" />
+    <meta property="og:description" content="Escolha o lugar que você quer levar com você." />
+    <meta property="og:image" content="/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/media/sal-mar.webp" as="image" />
   </head>
   <body>
+    <!-- loader estático: pinta antes do JavaScript; o React troca por um igual -->
+    <div id="pre" style="position:fixed;inset:0;z-index:99;background:#0e171d;color:#d5dfe3;display:flex;flex-direction:column;justify-content:space-between;padding:2rem clamp(1rem,3vw,2.5rem);font-family:system-ui,sans-serif">
+      <div style="display:flex;justify-content:space-between;font-size:14px"><b style="letter-spacing:.35em;font-weight:600">NÉVOA</b><span style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#86a0ab">perfumaria de autor</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end"><i style="font-family:Georgia,serif;font-size:20px;opacity:.7">preparando a névoa</i><span style="font-size:clamp(2.6rem,12vw,11rem);line-height:.9;letter-spacing:-.04em">0%</span></div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

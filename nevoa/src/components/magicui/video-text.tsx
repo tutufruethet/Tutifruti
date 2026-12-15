@@ -85,54 +85,46 @@ export function VideoText({
   fontFamily = "sans-serif",
   as: Component = "div",
 }: VideoTextProps) {
-  const [svgMask, setSvgMask] = useState("")
+  // NÉVOA: clip-path com <clipPath> inline no lugar da máscara em data-URI.
+  // Assim o texto usa as fontes carregadas na página (imagem SVG não enxerga web fonts).
   const content = React.Children.toArray(children).join("")
+  const id = React.useId().replace(/:/g, "")
+  const box = React.useRef<HTMLDivElement>(null)
+  const [tam, setTam] = useState({ w: 0, h: 0 })
 
   useEffect(() => {
-    const updateSvgMask = () => {
-      const responsiveFontSize =
-        typeof fontSize === "number" ? `${fontSize}vw` : fontSize
-      const newSvgMask = `<svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%'><text x='50%' y='50%' font-size='${responsiveFontSize}' font-weight='${fontWeight}' text-anchor='${textAnchor}' dominant-baseline='${dominantBaseline}' font-family='${fontFamily}'>${content}</text></svg>`
-      setSvgMask(newSvgMask)
-    }
+    const el = box.current
+    if (!el) return
+    const ro = new ResizeObserver(([e]) => setTam({ w: e.contentRect.width, h: e.contentRect.height }))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
 
-    updateSvgMask()
-    window.addEventListener("resize", updateSvgMask)
-    return () => window.removeEventListener("resize", updateSvgMask)
-  }, [content, fontSize, fontWeight, textAnchor, dominantBaseline, fontFamily])
-
-  const dataUrlMask = `url("data:image/svg+xml,${encodeURIComponent(svgMask)}")`
+  const px =
+    typeof fontSize === "number" ? (fontSize / 100) * (typeof window !== "undefined" ? window.innerWidth : 1440) : fontSize
 
   return (
     <Component className={cn(`relative size-full`, className)}>
-      {/* Create a container that masks the video to only show within text */}
-      <div
-        className="absolute inset-0 flex items-center justify-center"
-        style={{
-          maskImage: dataUrlMask,
-          WebkitMaskImage: dataUrlMask,
-          maskSize: "contain",
-          WebkitMaskSize: "contain",
-          maskRepeat: "no-repeat",
-          WebkitMaskRepeat: "no-repeat",
-          maskPosition: "center",
-          WebkitMaskPosition: "center",
-        }}
-      >
-        <video
-          className="h-full w-full object-cover"
-          autoPlay={autoPlay}
-          muted={muted}
-          loop={loop}
-          preload={preload}
-          playsInline
-        >
+      <svg width="0" height="0" aria-hidden className="absolute">
+        <clipPath id={`vt-${id}`} clipPathUnits="userSpaceOnUse">
+          <text
+            x={tam.w / 2}
+            y={tam.h / 2}
+            fontSize={px}
+            fontWeight={fontWeight}
+            textAnchor={textAnchor as React.SVGAttributes<SVGTextElement>["textAnchor"]}
+            dominantBaseline={dominantBaseline as React.SVGAttributes<SVGTextElement>["dominantBaseline"]}
+            fontFamily={fontFamily}
+          >
+            {content}
+          </text>
+        </clipPath>
+      </svg>
+      <div ref={box} className="absolute inset-0" style={{ clipPath: `url(#vt-${id})` }}>
+        <video className="h-full w-full object-cover" autoPlay={autoPlay} muted={muted} loop={loop} preload={preload} playsInline aria-hidden>
           <source src={src} />
-          Your browser does not support the video tag.
         </video>
       </div>
-
-      {/* Add a backup text element for SEO/accessibility */}
       <span className="sr-only">{content}</span>
     </Component>
   )

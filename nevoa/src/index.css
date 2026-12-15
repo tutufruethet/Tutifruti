@@ -1,14 +1,85 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+/* Tailwind lê só o que o site usa (o arsenal inteiro fica fora do CSS) */
+@source "./App.tsx";
+@source "./nevoa";
+@source "./components/aceternity/3d-card.tsx";
+@source "./components/aceternity/layout-text-flip.tsx";
+@source "./components/aceternity/sparkles.tsx";
+@source "./components/aceternity/sticky-scroll-reveal.tsx";
+@source "./components/aceternity/text-hover-effect.tsx";
+@source "./components/animate-ui/components/backgrounds/bubble.tsx";
+@source "./components/animate-ui/components/buttons/liquid.tsx";
+@source "./components/animate-ui/primitives/animate/slot.tsx";
+@source "./components/animate-ui/primitives/buttons/liquid.tsx";
+@source "./components/animate-ui/primitives/texts/rolling.tsx";
+@source "./components/kibo-ui/announcement/index.tsx";
+@source "./components/kibo-ui/choicebox/index.tsx";
+@source "./components/kibo-ui/deck/index.tsx";
+@source "./components/kibo-ui/pill/index.tsx";
+@source "./components/magicui/blur-fade.tsx";
+@source "./components/magicui/highlighter.tsx";
+@source "./components/magicui/interactive-hover-button.tsx";
+@source "./components/magicui/light-rays.tsx";
+@source "./components/magicui/marquee.tsx";
+@source "./components/magicui/number-ticker.tsx";
+@source "./components/magicui/scroll-progress.tsx";
+@source "./components/magicui/video-text.tsx";
+@source "./components/motion-primitives/cursor.tsx";
+@source "./components/motion-primitives/in-view.tsx";
+@source "./components/motion-primitives/infinite-slider.tsx";
+@source "./components/motion-primitives/magnetic.tsx";
+@source "./components/motion-primitives/sliding-number.tsx";
+@source "./components/motion-primitives/text-effect.tsx";
+@source "./components/motion-primitives/text-morph.tsx";
+@source "./components/motion-primitives/text-roll.tsx";
+@source "./components/motion-primitives/text-scramble.tsx";
+@source "./components/origin/input-group.tsx";
+@source "./components/origin/input.tsx";
+@source "./components/origin/label.tsx";
+@source "./components/origin/meter.tsx";
+@source "./components/origin/number-field.tsx";
+@source "./components/origin/textarea.tsx";
+@source "./components/reactbits/CircularText/CircularText.tsx";
+@source "./components/reactbits/GradualBlur/GradualBlur.tsx";
+@source "./components/reactbits/LiquidEther/LiquidEther.tsx";
+@source "./components/reactbits/Magnet/Magnet.tsx";
+@source "./components/reactbits/Noise/Noise.tsx";
+@source "./components/reactbits/ScrollReveal/ScrollReveal.tsx";
+@source "./components/reactbits/ScrollVelocity/ScrollVelocity.tsx";
+@source "./components/reactbits/ShinyText/ShinyText.tsx";
+@source "./components/reactbits/SplitText/SplitText.tsx";
+@source "./components/reactbits/TextPressure/TextPressure.tsx";
+@source "./components/ui/accordion.tsx";
+@source "./components/ui/avatar.tsx";
+@source "./components/ui/badge.tsx";
+@source "./components/ui/button.tsx";
+@source "./components/ui/field.tsx";
+@source "./components/ui/label.tsx";
+@source "./components/ui/radio-group.tsx";
+@source "./components/ui/separator.tsx";
+@source "./components/ui/sheet.tsx";
+@source "./components/ui/sonner.tsx";
+@source "./components/ui/tooltip.tsx";
+@source "./hooks/use-is-in-view.tsx";
+@source "./lib/utils.ts";
 @import "./styles/arsenal.css";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+@import "@fontsource-variable/instrument-sans/wdth.css";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
     --font-heading: var(--font-sans);
-    --font-sans: 'Geist Variable', sans-serif;
+    --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --color-ink: var(--n-ink);
+    --color-mist: var(--n-mist);
+    --color-grey: var(--n-grey);
+    --color-acc: var(--n-acc);
+    --ease-expo: cubic-bezier(.16, 1, .3, 1);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -128,4 +199,85 @@
   html {
     @apply font-sans;
     }
+}
+/* ───────── NÉVOA: tema por fragrância ─────────
+   3 neutros + 1 acento por fragrância. As cores são registradas
+   com @property para a página inteira transicionar junto (Kicklab). */
+@property --n-ink { syntax: '<color>'; inherits: true; initial-value: #0e171d; }
+@property --n-mist { syntax: '<color>'; inherits: true; initial-value: #d5dfe3; }
+@property --n-grey { syntax: '<color>'; inherits: true; initial-value: #7f939c; }
+@property --n-acc { syntax: '<color>'; inherits: true; initial-value: #8fd3e0; }
+
+:root {
+  transition: --n-ink 1.1s cubic-bezier(.16, 1, .3, 1), --n-mist 1.1s cubic-bezier(.16, 1, .3, 1),
+    --n-grey 1.1s cubic-bezier(.16, 1, .3, 1), --n-acc 1.1s cubic-bezier(.16, 1, .3, 1);
+  --background: var(--n-ink);
+  --foreground: var(--n-mist);
+  --card: color-mix(in srgb, var(--n-mist) 5%, var(--n-ink));
+  --card-foreground: var(--n-mist);
+  --popover: color-mix(in srgb, var(--n-mist) 6%, var(--n-ink));
+  --popover-foreground: var(--n-mist);
+  --primary: var(--n-acc);
+  --primary-foreground: var(--n-ink);
+  --secondary: color-mix(in srgb, var(--n-mist) 10%, var(--n-ink));
+  --secondary-foreground: var(--n-mist);
+  --muted: color-mix(in srgb, var(--n-mist) 8%, var(--n-ink));
+  --muted-foreground: var(--n-grey);
+  --accent: color-mix(in srgb, var(--n-mist) 10%, var(--n-ink));
+  --accent-foreground: var(--n-mist);
+  --border: color-mix(in srgb, var(--n-mist) 16%, transparent);
+  --input: color-mix(in srgb, var(--n-mist) 22%, transparent);
+  --ring: var(--n-acc);
+  --radius: 0.25rem;
+  color-scheme: dark;
+}
+
+/* seção clara (compra): inverte os neutros */
+.tema-claro {
+  --background: var(--n-mist);
+  --foreground: var(--n-ink);
+  --card: color-mix(in srgb, var(--n-ink) 4%, var(--n-mist));
+  --card-foreground: var(--n-ink);
+  --popover: var(--n-mist);
+  --popover-foreground: var(--n-ink);
+  --primary: var(--n-ink);
+  --primary-foreground: var(--n-mist);
+  --secondary: color-mix(in srgb, var(--n-ink) 8%, var(--n-mist));
+  --secondary-foreground: var(--n-ink);
+  --muted: color-mix(in srgb, var(--n-ink) 6%, var(--n-mist));
+  --muted-foreground: color-mix(in srgb, var(--n-ink) 62%, var(--n-mist));
+  --accent: color-mix(in srgb, var(--n-ink) 8%, var(--n-mist));
+  --accent-foreground: var(--n-ink);
+  --border: color-mix(in srgb, var(--n-ink) 18%, transparent);
+  --input: color-mix(in srgb, var(--n-ink) 26%, transparent);
+  --ring: var(--n-ink);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+html { scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { overflow-x: clip; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--n-acc); color: var(--n-ink); }
+
+@layer components {
+  .wrap { padding-inline: clamp(1rem, 3vw, 2.5rem); }
+  .grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.25rem; }
+  .grid12 > * { min-width: 0; }
+  .secao { padding-block: clamp(6rem, 14vw, 12rem); }
+  .rotulo { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); }
+  .display { font-size: clamp(2.6rem, 12vw, 11rem); line-height: .9; letter-spacing: -.04em; }
+  .titulo { font-size: clamp(2.4rem, 6.4vw, 6rem); line-height: .95; letter-spacing: -.035em; }
+  .voz { font-family: var(--font-serif); font-style: italic; letter-spacing: -.01em; }
+  .linha-fina { border-top: 1px solid var(--border); }
+  .sublinhado { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .9s var(--ease-expo); }
+  .sublinhado:hover, .sublinhado:focus-visible { background-size: 100% 1px; }
+  .reveal-line { overflow: hidden; padding-bottom: .16em; }
+}
+
+:focus-visible { outline: 2px solid var(--n-acc); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

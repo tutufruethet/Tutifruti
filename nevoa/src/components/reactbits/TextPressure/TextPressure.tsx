@@ -1,6 +1,7 @@
 'use client';
 
 // Component ported from https://codepen.io/JuanFuentes/full/rgXKGQ
+import type React from 'react';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 
 type IdleMode = 'none' | 'wave' | 'pulse';
@@ -248,7 +249,8 @@ const TextPressure: React.FC<TextPressureProps> = ({
 
     const resize = () => {
       const { width: containerW, height: containerH } = container.getBoundingClientRect();
-      const nextFontSize = Math.max(chars.length ? containerW / (chars.length / 2) : minFontSize, minFontSize);
+      // NÉVOA: fator ajustado para palavras curtas (3–5 letras) em fonte de largura variável
+      const nextFontSize = Math.max(chars.length ? containerW / Math.max(chars.length * 0.62, 1.6) : minFontSize, minFontSize);
       setFontSize(nextFontSize);
       setScaleY(scale && containerH > 0 ? containerH / nextFontSize : 1);
     };
@@ -393,7 +395,7 @@ const TextPressure: React.FC<TextPressureProps> = ({
   return (
     <div ref={containerRef} className="relative w-full h-full bg-transparent">
       <style>{`
-        @import url('${fontUrl}');
+        ${fontUrl ? `@import url('${fontUrl}');` : ''}
 
         .text-pressure-title.is-stroke span {
           position: relative;
@@ -410,9 +412,9 @@ const TextPressure: React.FC<TextPressureProps> = ({
           -webkit-text-stroke-color: var(--text-pressure-stroke-color);
         }
       `}</style>
-      <h1
-        ref={titleRef}
-        aria-label={text}
+      <div
+        ref={titleRef as unknown as React.Ref<HTMLDivElement>}
+        aria-hidden="true"
         className={`text-pressure-title m-0 w-full uppercase text-center whitespace-nowrap select-none ${flex ? 'flex justify-between' : ''} ${stroke ? 'is-stroke' : ''} ${className}`}
         style={titleStyle}
       >
@@ -429,7 +431,7 @@ const TextPressure: React.FC<TextPressureProps> = ({
             {char}
           </span>
         ))}
-      </h1>
+      </div>
     </div>
   );
 };

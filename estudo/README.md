@@ -37,3 +37,4 @@ Mapa das notas. Comece pelas **regras** quando for desenhar algo; volte às **re
 - [Ilha 3D](mundo-3d.md): portfólio em dois níveis com mundo 3D dirigível (a prova real).
 - [Football Legacy](football-legacy.md): app de jogo denso (tabelas, chat, painel) com as mesmas regras.
 - [Arsenal NÉVOA](../nevoa/ARSENAL.md): 111 componentes de 8 bibliotecas (Magic UI, Aceternity, React Bits…) separados por pasta, para a perfumaria NÉVOA.
+- [NÉVOA](nevoa.md): landing de perfumaria com frasco 3D, troca de tema por fragrância e borrifo como interação assinatura.

@@ -183,3 +183,13 @@ Extras puxados como dependência: avatar, badge, field, label, progress, spinner
 - **FreeFrontend**: snippets soltos de HTML/CSS; entram na fase do site se algum efeito específico fizer falta.
 
 Related: [Regras de design](../estudo/README.md) · [Checklist de entrega](../estudo/checklist-de-entrega.md)
+
+## Ajustes feitos para o site NÉVOA
+
+Rodar o instalador de novo desfaz estes ajustes.
+
+- `aceternity/sticky-scroll-reveal.tsx`: reescrito para a rolagem da página (o original prende a rolagem numa caixa) e sem cores fixas.
+- `aceternity/text-hover-effect.tsx` e `layout-text-flip.tsx`: cores e fonte do tema no lugar do gradiente arco-íris e da pílula branca.
+- `magicui/video-text.tsx`: `clip-path` com `<clipPath>` inline no lugar da máscara em data-URI (que ignorava as web fonts).
+- `motion-primitives/text-morph.tsx`: letras agrupadas por palavra (não quebra palavra no meio) e texto acessível em `sr-only`.
+- `reactbits/TextPressure`: fonte local (sem `@import` do Google), tamanho ajustado para palavras curtas e `div` no lugar de `h1`.
