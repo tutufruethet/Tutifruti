@@ -1,0 +1,36 @@
+// Imita a CLI do Claude Code: versão, ajuda, login e execução com stream-json. Só para testes.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+const a = process.argv.slice(2), v = (k) => a[a.indexOf(k) + 1], modo = process.env.FALSO_MODO ?? '', diz = (o) => process.stdout.write(`${JSON.stringify(o)}\n`);
+if (a[0] === '--version') { console.log('2.1.356 (Claude Code)'); process.exit(0); }
+if (a[0] === '--help') { console.log('--agent <a> --json-schema <s> --no-session-persistence --permission-prompts <t> --strict-mcp-config --disable-slash-commands --settings <f> --max-budget-usd <n> --tools <t> --system-prompt <p> '); process.exit(0); }
+if (a[0] === 'auth') { console.log(JSON.stringify({ loggedIn: modo !== 'sem-login' })); process.exit(0); }
+let t = ''; for await (const c of process.stdin) t += c;
+const sess = v('--session-id'), agente = a.includes('--agent') ? v('--agent') : null, m = t.match(/<(DADOS-\w+)>\n([\s\S]*)\n<\/\1>/), d = m ? JSON.parse(m[2]) : {}, hoje = new Date().toISOString().slice(0, 10);
+if (process.env.FALSO_LOG) writeFileSync(process.env.FALSO_LOG, JSON.stringify({ args: a, stdin: t, filha: process.env.ESTUDIO_SESSAO_FILHA ?? null }));
+diz({ type: 'system', subtype: 'init', session_id: sess, model: 'modelo-de-teste', tools: ['StructuredOutput'], agents: [agente] });
+if (modo === 'lento') await new Promise((r) => setTimeout(r, 60_000));
+if (modo === 'limite') { diz({ type: 'result', subtype: 'success', is_error: true, result: 'You have hit your usage limit', session_id: sess }); process.exit(1); }
+if (modo === 'cai') { process.stderr.write('falhou'); process.exit(3); }
+const conta = process.env.FALSO_CONTA, n = conta && existsSync(conta) ? Number(readFileSync(conta, 'utf8')) : 0; if (conta) writeFileSync(conta, String(n + 1));
+if (/l0[2568]/.test(agente ?? '')) diz({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'WebSearch', input: { query: 'pizzarias recife' } }] } });
+const id = agente?.slice(8, 11).toUpperCase(), oi = d.remetente ? `Oi! Aqui é ${d.remetente.nome}, da ${d.remetente.marca}.` : 'Oi!', F = d.fichas ?? [], fx = (x) => ({ antes: x, depois: `${x} novo`, motivo: 'Mais claro.' });
+const E = {
+  L01: { perfil_ideal: 'Pizzaria de bairro', territorio: 'Recife', sinais: ['Cardápio nos destaques'], exclusoes: [], buscas: ['pizzaria recife'], exemplo_aceito: 'Com perfil ativo', exemplo_recusado: 'Rede nacional', fatos: [], suposicoes: ['Pedem pelo WhatsApp'] },
+  L02: { candidatos: ['Um', 'Dois', 'Três', 'Quatro', 'Cinco'].map((x) => ({ empresa: `Pizza Teste ${x}`, cidade: 'Recife', uf: 'PE', bairro: '', canal: `@teste.${x.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '')}`, url: `https://exemplo.invalid/${x}`, dominio: '', origem: 'Busca de teste', data: hoje, observacao: '' })), motivo_da_quantidade: '' },
+  L08: { colunas: ['Oferta', 'Pedido'], linhas: [{ nome: 'Concorrente', celulas: ['Rodízio', 'WhatsApp'], fonte: 'https://exemplo.invalid/c' }], oportunidades: [{ texto: 'Cardápio em link', fonte: 'https://exemplo.invalid/c' }] },
+  L05: { fichas: F.map((f, i) => ({ lead_id: f.lead_id, confirmado: true, atividade: 'confirmada', site: i === 1 ? 'encontrado' : 'nao_localizado', site_url: i === 1 ? 'https://dois.invalid' : '', evidencias: [{ fato: 'Perfil ativo', fonte: `https://exemplo.invalid/p${i}`, data: hoje }], incertezas: [] })) },
+  L04: { fichas: F.map((f) => ({ lead_id: f.lead_id, sinal: 'Cardápio nos destaques', evidencia: 'Visto no perfil', fonte: 'https://exemplo.invalid/p', confirmado: true, hipotese: 'Pedido montado ajuda' })) },
+  L06: { fichas: F.map((f) => ({ lead_id: f.lead_id, funcao: 'Atendimento', canal: `WhatsApp de ${f.empresa}`, verificado: true, fonte: 'https://exemplo.invalid/p' })) },
+  A01: { recomendada: { nome: 'Oportunidade', objetivo: 'Mostrar', texto_base: 'Oi' }, alternativas: [{ nome: 'Processo', objetivo: 'Entender', texto_base: 'Oi' }, { nome: 'Permissão', objetivo: 'Pedir', texto_base: 'Oi' }], motivo: 'Sinal confirmado', hipotese: true },
+  A02: { texto: d.ajuste ? `${oi} Posso mostrar uma ideia?` : `${oi} Vocês já usam algum link pra receber os pedidos do cardápio?`, pergunta: 'Vocês já usam algum link?', justificativa: 'Curta.' },
+  A03: { texto: `${oi} Vi o cardápio nos destaques. Vocês já usam algum link pra receber os pedidos?`, detalhe: 'Cardápio nos destaques', fonte_do_detalhe: 'https://exemplo.invalid/p' },
+  A05: { texto: d.texto ?? 'Criamos sites a partir das suas ideias.', ajustes: [] }, A04: { dias: 4, novidade: 'Um exemplo', texto: 'Oi de novo, tudo certo por aí?', condicao_parada: 'Qualquer resposta suspende.' },
+  A07: { intencao: /não quero|sair/i.test(d.resposta ?? '') ? 'recusa' : /caro|preço/i.test(d.resposta ?? '') ? 'objecao' : 'demonstracao', trecho: String(d.resposta ?? '').slice(0, 60) || '-', resposta_sugerida: '', proximo: /não quero|sair/i.test(d.resposta ?? '') ? 'encerrar' : /caro|preço/i.test(d.resposta ?? '') ? 'A06' : 'A08', atualizacao_crm: 'Respondeu.' },
+  A06: { objecao: 'Preço', resposta: 'Entendo. O valor depende do que vocês precisam. O que é mais importante hoje?', duvida_para_diretor: '' }, A08: { necessidade: 'Ver', cenas: [{ mostrar: 'Cardápio', falar: 'Escolha', existe: false }], pedido_para_site: 'Página', resposta: 'Vou preparar uma demonstração. Quais sabores mais saem?' },
+  S03: { acao_principal: 'Pedir', secoes: ['a', 'b', 'c'].map((x) => ({ id: x, titulo: x, duvida: `O que é ${x}?`, conteudo: 'Resumo' })) }, S04: { secoes: ['a', 'b', 'c'].map((x) => ({ id: x, titulo: x, texto: 'Texto', botao: '' })), perguntas: [], pendencias: [] }, S05: { secoes: ['a', 'b', 'c'].map((x) => ({ id: x, titulo: x, texto: 'Texto humano', botao: '' })), trocas: [fx('Texto')], confirmar: [] },
+  S06: { cores: ['#112233', '#445566', '#FFFFFF'].map((hex, i) => ({ nome: `c${i}`, hex, uso: 'Fundo' })), tipografia: { titulos: 'Sans', textos: 'Sans' }, elemento_marcante: 'Forno', componentes: ['Botão', 'Lista'], estados: ['Foco'] },
+  S07: { arquivos: [{ caminho: 'index.html', conteudo: '<!doctype html><html lang="pt-BR"><head><meta name="viewport" content="width=device-width"><title>Site de teste</title><link rel="stylesheet" href="estilo.css"></head><body><h1>Teste</h1></body></html>' }, { caminho: 'estilo.css', conteudo: 'body{margin:0}' }], pendencias: [] }, S08: { css: '@media (prefers-reduced-motion: reduce){*{animation:none}}', js: '', interacoes: [{ o_que: 'Nada', quando: 'Nunca', reduzido: 'Nada' }] }, S09: { itens: [{ criterio: 'Cor', ok: true, ajuste: '', responsavel: '' }, { criterio: 'Texto', ok: true, ajuste: '', responsavel: '' }], aceite: true },
+};
+let entrega = d.pergunta && agente ? { resposta: 'Fiz o que está no registro.' } : agente ? E[id] : { resposta: 'Está tudo no registro.', acao: 'focar', agente: 'A02', instrucao: '' };
+if (modo === 'invalido' || (modo === 'invalido-1x' && n === 0)) entrega = { errado: true };
+diz({ type: 'result', subtype: 'success', is_error: false, session_id: sess, total_cost_usd: 0.01, duration_ms: 12, usage: { input_tokens: 100, output_tokens: 20 }, structured_output: { situacao: 'concluido', relato: { fiz: `${id ?? 'Diretor'} terminou o trabalho de teste.`, falta: '', depende_de: '' }, fontes: [], entrega } });

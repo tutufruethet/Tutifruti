@@ -1,0 +1,502 @@
+{
+ "ofertas": [
+  {
+   "id": "pedido",
+   "nome": "Site com cardápio e pedido pelo WhatsApp"
+  },
+  {
+   "id": "agenda",
+   "nome": "Página de agendamento"
+  },
+  {
+   "id": "orcamento",
+   "nome": "Página de pedido de orçamento"
+  },
+  {
+   "id": "vitrine",
+   "nome": "Vitrine de trabalhos ou produtos"
+  },
+  {
+   "id": "presenca",
+   "nome": "Site institucional simples"
+  }
+ ],
+ "canais": [
+  {
+   "id": "whatsapp",
+   "nome": "WhatsApp",
+   "max": 420,
+   "linhas": 4
+  },
+  {
+   "id": "direct",
+   "nome": "Direct do Instagram",
+   "max": 320,
+   "linhas": 3
+  },
+  {
+   "id": "email",
+   "nome": "E-mail",
+   "max": 900,
+   "linhas": 9
+  }
+ ],
+ "tons": [
+  "Direto e simpático",
+  "Leve, com bom humor",
+  "Mais formal"
+ ],
+ "nichos": [
+  {
+   "id": "pizzarias",
+   "nome": "Pizzarias",
+   "termos": [
+    "pizza",
+    "pizzaria"
+   ],
+   "publico": "Quem pede pizza à noite no bairro",
+   "oferta_padrao": "pedido",
+   "sinal": "Cardápio nos destaques do Instagram e pedido pelo WhatsApp.",
+   "abertura": "Vi o cardápio nos destaques.",
+   "ideias": {
+    "pedido": {
+     "longa": "deixar o cliente escolher os sabores numa página e mandar o pedido montado pro WhatsApp",
+     "curta": "juntar o cardápio e o pedido num só link"
+    },
+    "agenda": {
+     "longa": "receber reserva de mesa por uma página, sem ir e voltar no WhatsApp",
+     "curta": "organizar as reservas num só link"
+    },
+    "orcamento": {
+     "longa": "ter uma página onde a pessoa pede orçamento de pizza pra festa já com data e quantidade",
+     "curta": "receber pedidos de festa já com data e quantidade"
+    },
+    "vitrine": {
+     "longa": "ter as pizzas com foto e preço num link que vocês mesmos atualizam",
+     "curta": "deixar o cardápio sempre atual num link"
+    },
+    "presenca": {
+     "longa": "ter uma página com cardápio, endereço e horário pra quem procura pizzaria na região",
+     "curta": "aparecer com cardápio e horário certos pra quem procura na região"
+    }
+   },
+   "pergunta_processo": "Vi que vocês recebem pedidos pelo WhatsApp. Como o cliente escolhe os sabores quando pede uma pizza meio a meio?",
+   "sem_sinal": "Trabalho com sites e queria saber se vocês já usam algum link pra receber os pedidos do cardápio.",
+   "cuidado": "",
+   "origem": "briefing"
+  },
+  {
+   "id": "saloes",
+   "nome": "Salões de beleza",
+   "termos": [
+    "salao",
+    "salão",
+    "beleza",
+    "cabeleireiro",
+    "cabelereiro",
+    "manicure",
+    "estetica"
+   ],
+   "publico": "Clientes que marcam pelo celular",
+   "oferta_padrao": "agenda",
+   "sinal": "O salão publica horários livres e pede agendamento pelo direct.",
+   "abertura": "Vi que vocês divulgam os horários pelo Instagram.",
+   "ideias": {
+    "pedido": {
+     "longa": "ter os serviços com preço numa página e um botão que já abre a conversa com o serviço escolhido",
+     "curta": "juntar os serviços e o contato num só link"
+    },
+    "agenda": {
+     "longa": "ter os serviços e um botão pra pedir horário na mesma página",
+     "curta": "deixar os serviços e o pedido de horário num só link"
+    },
+    "orcamento": {
+     "longa": "ter uma página onde a cliente manda a referência e recebe o orçamento da coloração",
+     "curta": "receber pedido de orçamento já com a foto de referência"
+    },
+    "vitrine": {
+     "longa": "ter os trabalhos separados por serviço numa página, com botão pra pedir horário",
+     "curta": "separar os trabalhos por serviço num link"
+    },
+    "presenca": {
+     "longa": "ter uma página com serviços, endereço e horário pra quem procura salão no bairro",
+     "curta": "aparecer com serviços e horário pra quem procura no bairro"
+    }
+   },
+   "pergunta_processo": "Quando uma cliente quer marcar, ela pergunta os horários livres no direct ou vocês publicam a lista?",
+   "sem_sinal": "Como as clientes consultam os serviços e marcam um horário hoje?",
+   "cuidado": "",
+   "origem": "briefing"
+  },
+  {
+   "id": "reformas",
+   "nome": "Empresas de reforma",
+   "termos": [
+    "reforma",
+    "obra",
+    "construcao",
+    "construção",
+    "empreiteira",
+    "arquitetura"
+   ],
+   "publico": "Quem vai reformar casa ou loja",
+   "oferta_padrao": "orcamento",
+   "sinal": "Há obras por ambiente no perfil e o orçamento é solicitado pelo WhatsApp.",
+   "abertura": "Vi a reforma de [ambiente] que vocês publicaram.",
+   "ideias": {
+    "pedido": {
+     "longa": "ter uma página com os serviços onde o cliente já manda o que precisa pelo WhatsApp",
+     "curta": "juntar os serviços e o contato num só link"
+    },
+    "agenda": {
+     "longa": "deixar o cliente marcar a visita técnica por uma página",
+     "curta": "organizar as visitas técnicas num só link"
+    },
+    "orcamento": {
+     "longa": "organizar as obras por ambiente num site onde o cliente também possa pedir orçamento",
+     "curta": "organizar as obras e o pedido de orçamento num só lugar"
+    },
+    "vitrine": {
+     "longa": "organizar as obras por ambiente num site fácil de mandar pra quem pede referência",
+     "curta": "mandar um link em vez de separar fotos na hora"
+    },
+    "presenca": {
+     "longa": "ter um site com as obras, a região atendida e o contato",
+     "curta": "mostrar obras e região atendida num só lugar"
+    }
+   },
+   "pergunta_processo": "Vi as obras no perfil. Quando alguém pede orçamento, vocês já recebem as medidas ou precisam perguntar tudo?",
+   "sem_sinal": "Quando alguém pede pra ver obras parecidas com a que quer fazer, vocês mandam um link ou separam as fotos na hora?",
+   "cuidado": "Troque [ambiente] pela obra que você viu de verdade.",
+   "origem": "briefing"
+  },
+  {
+   "id": "hamburguerias",
+   "nome": "Hamburguerias",
+   "termos": [
+    "hamburguer",
+    "hamburgueria",
+    "burger",
+    "lanche",
+    "lanchonete"
+   ],
+   "publico": "Quem pede lanche à noite",
+   "oferta_padrao": "pedido",
+   "sinal": "Vende por aplicativo de entrega e tem perfil ativo.",
+   "abertura": "Vi que vocês vendem pelo aplicativo de entrega.",
+   "ideias": {
+    "pedido": {
+     "longa": "ter uma página de cardápio em que o cliente pede direto no WhatsApp de vocês",
+     "curta": "ter um canal próprio de pedido além do aplicativo"
+    },
+    "agenda": {
+     "longa": "receber reserva de mesa por uma página",
+     "curta": "organizar as reservas num só link"
+    },
+    "orcamento": {
+     "longa": "ter uma página pra pedido de evento, já com data e quantidade",
+     "curta": "receber pedidos de evento já organizados"
+    },
+    "vitrine": {
+     "longa": "ter o cardápio por QR code, que vocês mesmos atualizam",
+     "curta": "trocar preço e item do cardápio em um minuto"
+    },
+    "presenca": {
+     "longa": "ter uma página com cardápio, endereço e horário",
+     "curta": "aparecer com cardápio e horário certos pra quem procura"
+    }
+   },
+   "pergunta_processo": "O pedido de vocês hoje entra mais pelo aplicativo ou pelo WhatsApp?",
+   "sem_sinal": "Vocês já têm algum link próprio pra mostrar o cardápio?",
+   "cuidado": "Não prometa aumento de vendas.",
+   "origem": "jogo anterior"
+  },
+  {
+   "id": "barbearias",
+   "nome": "Barbearias",
+   "termos": [
+    "barbearia",
+    "barbeiro",
+    "barber"
+   ],
+   "publico": "Homens que cortam a cada 2 ou 3 semanas",
+   "oferta_padrao": "agenda",
+   "sinal": "Marca horário por mensagem e publica os cortes.",
+   "abertura": "Vi os cortes no perfil de vocês.",
+   "ideias": {
+    "pedido": {
+     "longa": "ter serviços com preço numa página e botão que abre a conversa",
+     "curta": "juntar serviços e contato num só link"
+    },
+    "agenda": {
+     "longa": "deixar o cliente escolher o horário sozinho numa página",
+     "curta": "tirar a marcação de horário da conversa"
+    },
+    "orcamento": {
+     "longa": "ter uma página pra pacote de noivo ou evento",
+     "curta": "receber pedido de pacote já com a data"
+    },
+    "vitrine": {
+     "longa": "juntar os cortes numa página com preço e botão de agendar",
+     "curta": "mostrar os cortes com preço num link"
+    },
+    "presenca": {
+     "longa": "ter uma página com serviços, endereço e horário pra quem procura no bairro",
+     "curta": "aparecer pra quem procura barbearia no bairro"
+    }
+   },
+   "pergunta_processo": "Hoje o pessoal marca horário com vocês por mensagem ou por algum aplicativo?",
+   "sem_sinal": "Como os clientes marcam horário com vocês hoje?",
+   "cuidado": "Confira se já usam aplicativo de agenda.",
+   "origem": "jogo anterior"
+  },
+  {
+   "id": "clinicas",
+   "nome": "Clínicas e dentistas",
+   "termos": [
+    "clinica",
+    "clínica",
+    "dentista",
+    "odonto",
+    "fisioterapia",
+    "psicologia",
+    "consultorio"
+   ],
+   "publico": "Pacientes da região",
+   "oferta_padrao": "agenda",
+   "sinal": "A lista de convênios e o agendamento não aparecem com clareza.",
+   "abertura": "Procurei os convênios que vocês atendem e não achei no perfil.",
+   "ideias": {
+    "pedido": {
+     "longa": "ter as especialidades numa página com botão pra falar com a recepção",
+     "curta": "juntar especialidades e contato num só link"
+    },
+    "agenda": {
+     "longa": "ter uma página com especialidades, convênios e pedido de horário",
+     "curta": "deixar convênios e pedido de horário no mesmo lugar"
+    },
+    "orcamento": {
+     "longa": "ter uma página onde o paciente pede avaliação",
+     "curta": "receber pedido de avaliação já organizado"
+    },
+    "vitrine": {
+     "longa": "apresentar equipe e especialidades numa página",
+     "curta": "apresentar a equipe num só link"
+    },
+    "presenca": {
+     "longa": "ter um site que deixa claros convênios, equipe e endereço",
+     "curta": "deixar convênios e endereço claros"
+    }
+   },
+   "pergunta_processo": "O paciente que quer saber do convênio liga ou manda mensagem?",
+   "sem_sinal": "Como um paciente novo descobre os convênios e marca a primeira consulta?",
+   "cuidado": "Publicidade de saúde segue regras do conselho. Nunca trate de dado de saúde na mensagem.",
+   "origem": "jogo anterior"
+  },
+  {
+   "id": "academias",
+   "nome": "Academias e estúdios",
+   "termos": [
+    "academia",
+    "crossfit",
+    "pilates",
+    "yoga",
+    "funcional",
+    "treino"
+   ],
+   "publico": "Moradores e trabalhadores da região",
+   "oferta_padrao": "agenda",
+   "sinal": "Muita gente pergunta preço e horário nos comentários.",
+   "abertura": "Vi bastante gente perguntando preço e horário nos comentários.",
+   "ideias": {
+    "pedido": {
+     "longa": "ter planos e horários numa página com botão pra falar com vocês",
+     "curta": "juntar planos, horários e contato num só link"
+    },
+    "agenda": {
+     "longa": "deixar a pessoa marcar a aula experimental por uma página",
+     "curta": "marcar aula experimental sem conversa"
+    },
+    "orcamento": {
+     "longa": "ter uma página pra plano empresarial",
+     "curta": "receber pedido de plano empresarial organizado"
+    },
+    "vitrine": {
+     "longa": "mostrar o espaço e as modalidades numa página",
+     "curta": "mostrar o espaço antes da visita"
+    },
+    "presenca": {
+     "longa": "ter um site com planos, horários e endereço",
+     "curta": "responder preço e horário num link só"
+    }
+   },
+   "pergunta_processo": "Pra marcar uma aula experimental, a pessoa precisa ir até a recepção?",
+   "sem_sinal": "Como alguém marca uma aula experimental com vocês hoje?",
+   "cuidado": "Não prometa resultado físico.",
+   "origem": "jogo anterior"
+  },
+  {
+   "id": "advocacia",
+   "nome": "Escritórios de advocacia",
+   "termos": [
+    "advocacia",
+    "advogado",
+    "juridico",
+    "jurídico"
+   ],
+   "publico": "Pessoas e empresas com uma dúvida específica",
+   "oferta_padrao": "presenca",
+   "sinal": "O site reúne todas as áreas em um texto só.",
+   "abertura": "O site de vocês reúne todas as áreas em um só texto.",
+   "ideias": {
+    "pedido": {
+     "longa": "ter uma página por área com botão de contato",
+     "curta": "separar o contato por área"
+    },
+    "agenda": {
+     "longa": "ter uma página por área com pedido de horário",
+     "curta": "organizar o pedido de horário por área"
+    },
+    "orcamento": {
+     "longa": "ter um formulário curto que explica o caso antes do contato",
+     "curta": "receber o contato já com o assunto"
+    },
+    "vitrine": {
+     "longa": "ter uma página com as dúvidas que os clientes mais trazem",
+     "curta": "responder as dúvidas frequentes num só lugar"
+    },
+    "presenca": {
+     "longa": "ter uma página por área de atuação",
+     "curta": "deixar cada área clara"
+    }
+   },
+   "pergunta_processo": "Vocês recebem muito contato de áreas que o escritório não atende?",
+   "sem_sinal": "Quem procura o escritório consegue saber pelo site se o caso é da área de vocês?",
+   "cuidado": "A OAB restringe captação e publicidade. Confira as regras antes.",
+   "origem": "jogo anterior"
+  },
+  {
+   "id": "imobiliarias",
+   "nome": "Imobiliárias",
+   "termos": [
+    "imobiliaria",
+    "imobiliária",
+    "corretor",
+    "imovel",
+    "imóveis"
+   ],
+   "publico": "Quem procura imóvel na região",
+   "oferta_padrao": "vitrine",
+   "sinal": "Há imóveis de destaque no perfil sem página própria.",
+   "abertura": "Vi o imóvel que vocês destacaram no perfil.",
+   "ideias": {
+    "pedido": {
+     "longa": "ter uma página por imóvel com botão pra falar com o corretor",
+     "curta": "juntar as informações do imóvel e o contato"
+    },
+    "agenda": {
+     "longa": "deixar o interessado pedir a visita por uma página que já faz as perguntas básicas",
+     "curta": "filtrar antes da visita"
+    },
+    "orcamento": {
+     "longa": "ter uma página pra quem quer avaliar o imóvel",
+     "curta": "receber pedido de avaliação organizado"
+    },
+    "vitrine": {
+     "longa": "ter uma página só dele, com fotos, planta e pedido de visita",
+     "curta": "dar uma página própria pro imóvel de destaque"
+    },
+    "presenca": {
+     "longa": "ter uma vitrine que vocês mesmos atualizam",
+     "curta": "manter a vitrine sem imóvel vendido"
+    }
+   },
+   "pergunta_processo": "Quando alguém pergunta de um imóvel, o corretor manda as fotos uma a uma?",
+   "sem_sinal": "Os imóveis de vocês ficam em algum link próprio ou só nos portais?",
+   "cuidado": "Cite um imóvel que existe mesmo. Peça só os dados necessários.",
+   "origem": "jogo anterior"
+  },
+  {
+   "id": "oficinas",
+   "nome": "Oficinas",
+   "termos": [
+    "oficina",
+    "mecanica",
+    "mecânica",
+    "auto center",
+    "funilaria"
+   ],
+   "publico": "Donos de carro da região",
+   "oferta_padrao": "orcamento",
+   "sinal": "Recebe pedidos soltos de orçamento por mensagem.",
+   "abertura": "Vi que o orçamento de vocês é pelo WhatsApp.",
+   "ideias": {
+    "pedido": {
+     "longa": "ter os serviços numa página com botão que já abre a conversa",
+     "curta": "juntar serviços e contato num só link"
+    },
+    "agenda": {
+     "longa": "deixar o cliente agendar a revisão por uma página",
+     "curta": "organizar a agenda de revisão"
+    },
+    "orcamento": {
+     "longa": "ter uma página em que o cliente manda foto e descreve o defeito, e isso chega organizado",
+     "curta": "receber o pedido já com foto e descrição"
+    },
+    "vitrine": {
+     "longa": "mostrar a equipe e os serviços numa página",
+     "curta": "apresentar quem mexe no carro"
+    },
+    "presenca": {
+     "longa": "ter uma página com serviços, endereço e horário",
+     "curta": "aparecer pra quem procura oficina perto"
+    }
+   },
+   "pergunta_processo": "Quando alguém pede orçamento por mensagem, o que vocês mais precisam perguntar de volta?",
+   "sem_sinal": "Como o cliente explica o problema do carro antes de levar aí?",
+   "cuidado": "Preço só depois do mecânico avaliar.",
+   "origem": "jogo anterior"
+  },
+  {
+   "id": "petshops",
+   "nome": "Pet shops",
+   "termos": [
+    "pet",
+    "petshop",
+    "pet shop",
+    "banho e tosa",
+    "veterin"
+   ],
+   "publico": "Tutores do bairro",
+   "oferta_padrao": "agenda",
+   "sinal": "Publica antes e depois de banho e tosa.",
+   "abertura": "Vi os antes e depois de banho no perfil.",
+   "ideias": {
+    "pedido": {
+     "longa": "ter produtos e serviços numa página com botão pra falar com vocês",
+     "curta": "juntar serviços e contato num só link"
+    },
+    "agenda": {
+     "longa": "deixar o tutor pedir horário de banho e tosa por uma página",
+     "curta": "tirar a marcação de banho do telefone"
+    },
+    "orcamento": {
+     "longa": "ter uma página que explica os pacotes mensais e recebe o interessado",
+     "curta": "explicar os pacotes num só link"
+    },
+    "vitrine": {
+     "longa": "juntar os antes e depois numa página com preço e pedido de horário",
+     "curta": "mostrar os trabalhos com preço"
+    },
+    "presenca": {
+     "longa": "ter uma página com serviços, endereço e horário",
+     "curta": "aparecer pra quem procura no bairro"
+    }
+   },
+   "pergunta_processo": "Sábado o pessoal marca banho mais por telefone ou por mensagem?",
+   "sem_sinal": "Como o tutor marca banho e tosa com vocês hoje?",
+   "cuidado": "Peça autorização do tutor para usar as fotos.",
+   "origem": "jogo anterior"
+  }
+ ]
+}

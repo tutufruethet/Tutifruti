@@ -1,0 +1,34 @@
+{
+  "name": "estudio-das-sombras",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Escritório de IA com 30 especialistas, em um jogo 2D local ligado ao Claude Code",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "abrir": "node estudio.mjs abrir",
+    "compilar": "vite build && node ferramentas/compilar-servidor.mjs",
+    "agentes": "node ferramentas/gerar-agentes.mjs",
+    "validar": "node ferramentas/validar.mjs",
+    "tipos": "tsc --noEmit",
+    "teste": "vitest run",
+    "teste:tela": "node testes/tela/rodar.mjs",
+    "empacotar": "node ferramentas/empacotar.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.63.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

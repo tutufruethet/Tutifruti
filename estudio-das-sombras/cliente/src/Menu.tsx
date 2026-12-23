@@ -1,0 +1,19 @@
+import { useEffect, useRef, useState } from 'react';
+import { haQuanto } from '../../compartilhado/texto';
+import { calmo, irPara, tenta, useEstado } from './estado';
+import { manda } from './api';
+import { Acao, Botao, Icone } from './comum';
+
+export function Menu() {
+  const i = useEstado((e) => e.inicio), [lista, setLista] = useState(false), cena = useRef<HTMLDivElement>(null), ult = i?.projetos[0], conexao = i?.conexao;
+  useEffect(() => { if (calmo() || !matchMedia('(hover: hover)').matches) return; let x = 0, y = 0, a = 0, b = 0, q = 0; const p = () => { x += (a - x) * 0.06; y += (b - y) * 0.06; cena.current?.style.setProperty('translate', `${x}px ${y}px`); q = Math.abs(a - x) + Math.abs(b - y) > 0.1 ? requestAnimationFrame(p) : 0; }; const m = (e: PointerEvent) => { a = (0.5 - e.clientX / innerWidth) * 26; b = (0.5 - e.clientY / innerHeight) * 16; if (!q) q = requestAnimationFrame(p); }; addEventListener('pointermove', m); return () => { removeEventListener('pointermove', m); cancelAnimationFrame(q); }; }, [i?.ajustes.movimento]);
+  const abrir = (id: string) => irPara(`escritorio/real/${id}/mapa`), demo = async () => { if (i?.demo) irPara(`escritorio/demo/${i.demo.id}/mapa`); else { const r = await tenta(() => manda<{ id: string }>('demonstracao/iniciar')); if (r) irPara(`escritorio/demo/${r.id}/mapa`); } };
+  return <main className="menu"><div className="cena" ref={cena} aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcSet="/arte/capa-celular.webp" /><img src="/arte/capa.webp" alt="" draggable={false} /></picture></div><div className="veu" aria-hidden="true" />
+    <div className="titulo"><h1>{(i?.ajustes.nome ?? 'Estúdio das Sombras').split(' ').reduce<string[]>((l, p, k) => (k < 1 ? [p] : [l[0], `${l[1] ?? ''} ${p}`.trim()]), []).map((l, k) => <span key={k}>{l}</span>)}</h1></div>
+    <div className="lado">
+      {i && <section className="retomada">{ult ? <><p className="quando">{ult.nome}, aberto {haQuanto(ult.aberto_em ?? ult.atualizado_em)}</p><p className="resumo">{ult.resumo}</p><p className="passo"><Icone n="vai" t={18} />{ult.proximo_passo}</p>{i.interrompidas > 0 && <p className="quando">{i.interrompidas === 1 ? 'Uma tarefa foi interrompida' : `${i.interrompidas} tarefas foram interrompidas`} no fechamento. Nada recomeça sozinho.</p>}</> : <><p className="resumo">Trinta especialistas esperam a sua primeira ordem.</p><p className="quando">Comece um projeto ou veja a equipe trabalhar na demonstração.</p></>}</section>}
+      <nav aria-label="Menu principal">{ult ? <><Botao jeito="forte" icone="toca" onClick={() => abrir(ult.id)}>Continuar projeto</Botao><Botao icone="mais" onClick={() => irPara('novo')}>Novo projeto</Botao></> : <><Botao jeito="forte" icone="mais" onClick={() => irPara('novo')}>Novo projeto</Botao><Botao icone="toca" disabled title="Nenhum projeto salvo ainda">Continuar projeto</Botao></>}<Botao icone="gente" onClick={() => irPara('equipe')}>Conferir equipe</Botao><Acao icone="olho" ao={demo}>{i?.demo ? 'Continuar demonstração' : 'Demonstração'}</Acao><Botao icone="engrenagem" onClick={() => irPara('ajustes')}>Ajustes</Botao></nav>
+      {!!i && i.projetos.length > 1 && <div className="outros"><button type="button" className="texto" aria-expanded={lista} onClick={() => setLista(!lista)}>{lista ? 'Fechar a lista' : `Ver os ${i.projetos.length} projetos`}</button>{lista && <ul>{i.projetos.map((p) => <li key={p.id}><button type="button" onClick={() => abrir(p.id)}><strong>{p.nome}</strong><small>{p.proximo_passo}</small></button></li>)}</ul>}</div>}
+      {conexao && <p className={`ligacao ${conexao.situacao}`}><i />{conexao.situacao === 'conectado' ? `Claude Code ${conexao.versao ?? ''} conectado` : conexao.situacao === 'verificando' ? 'Procurando o Claude Code' : 'Claude Code desconectado. A demonstração funciona mesmo assim.'}</p>}
+    </div></main>;
+}

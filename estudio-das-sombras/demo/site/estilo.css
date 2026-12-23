@@ -1,0 +1,61 @@
+/* Marca do cliente: caixa de pizza impressa em duas cores e o cobogó, invenção do Recife. */
+:root{--tijolo:#c5341a;--tijolo-escuro:#8e2110;--massa:#ffe3a3;--papel:#fff8e8;--folha:#1d5a3b;--forno:#2b1310;--titulo:"Arial Black","Segoe UI Black","Helvetica Neue",Impact,system-ui,sans-serif;--sai:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--papel);color:var(--forno);font:17px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2{font-family:var(--titulo);font-weight:900;letter-spacing:-.045em;line-height:.92;margin:0;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:700;margin-bottom:.45rem;padding:0}
+:focus-visible{outline:3px solid var(--folha);outline-offset:3px;border-radius:6px}
+.pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;background:#fff;padding:10px 14px;z-index:9}
+.topo{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:1.25rem;padding:.75rem clamp(1rem,4vw,3rem);background:var(--tijolo);color:var(--papel)}
+.topo a{color:inherit;text-decoration:none}
+.marca{display:flex;align-items:center;gap:.6rem;font:900 1.15rem/1 var(--titulo);letter-spacing:-.03em;margin-right:auto}
+.marca svg{width:34px;height:34px;fill:var(--papel)}.marca .fogo{fill:var(--tijolo)}
+nav{display:flex;gap:1.1rem;font-weight:600}nav a{padding:.6rem 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.sacola{background:var(--papel);color:var(--forno)!important;font-weight:700;padding:.6rem .95rem;border-radius:99px}.sacola b{display:inline-grid;place-items:center;min-width:1.5rem;height:1.5rem;margin-left:.3rem;background:var(--folha);color:#fff;border-radius:99px;font-variant-numeric:tabular-nums}
+.montar{background:var(--tijolo);color:var(--papel);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"fala mesa" "escolhas mesa";gap:1.4rem clamp(1.5rem,5vw,5rem);padding:clamp(1.5rem,4vw,3.5rem) clamp(1rem,4vw,3rem) clamp(2.5rem,6vw,5rem);align-items:start}
+.fala{grid-area:fala}.fala h1{font-size:clamp(2.7rem,7.2vw,6.4rem)}.fala p{font-size:1.15rem;max-width:34ch;margin:1rem 0 0}
+.mesa{grid-area:mesa;margin:0;position:sticky;top:92px;text-align:center}
+.mesa svg{width:min(100%,560px);display:block;margin:auto;filter:drop-shadow(0 26px 24px rgba(43,19,16,.45))}
+.mesa figcaption{font:900 1.15rem/1.2 var(--titulo);letter-spacing:-.02em;margin-top:.4rem}
+.escolhas{grid-area:escolhas;display:grid;gap:1.15rem;max-width:620px}
+#tamanhos,.lados{display:flex;flex-wrap:wrap;gap:.5rem}
+.tamanhos label,.lados button,.sabores button{min-height:46px;border:2px solid var(--papel);background:transparent;color:var(--papel);border-radius:12px;padding:.5rem .95rem;font-weight:700;text-align:left;transition:background-color .18s,color .18s,transform .16s var(--sai)}
+.tamanhos input{position:absolute;opacity:0}.tamanhos label{display:inline-block;cursor:pointer}.tamanhos small{display:block;font-weight:500;opacity:.9}
+.tamanhos label:has(:checked),.lados [aria-pressed=true],.sabores [aria-pressed=true]{background:var(--papel);color:var(--tijolo-escuro)}
+.tamanhos label:has(:focus-visible){outline:3px solid var(--massa);outline-offset:3px}
+.montar :focus-visible{outline-color:var(--massa)}
+.lados{margin-bottom:.6rem}.sabores{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:.5rem}
+.sabores button{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;line-height:1.3}.sabores span:last-child{font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+button:active,.tamanhos label:active{transform:scale(.97)}
+.fecha{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;border-top:2px solid rgba(255,248,232,.35);padding-top:1rem}
+.fecha p{margin:0}.fecha span{display:block}output{font:900 2rem/1 var(--titulo);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.forte{min-height:54px;border:0;border-radius:14px;background:var(--massa);color:var(--forno);font-weight:800;padding:.7rem 1.5rem;transition:transform .16s var(--sai)}
+.nota{margin:0;font-size:.95rem}
+.cobogo{height:72px;background:var(--folha);--p:radial-gradient(circle at 50% 50%,transparent 0 9px,var(--papel) 9.500px 14px,transparent 14.500px);background-image:var(--p),radial-gradient(circle at 0 0,transparent 0 9px,var(--papel) 9.500px 14px,transparent 14.500px),radial-gradient(circle at 100% 100%,transparent 0 9px,var(--papel) 9.500px 14px,transparent 14.500px),radial-gradient(circle at 100% 0,transparent 0 9px,var(--papel) 9.500px 14px,transparent 14.500px),radial-gradient(circle at 0 100%,transparent 0 9px,var(--papel) 9.500px 14px,transparent 14.500px);background-size:36px 36px}
+.cardapio,.pedido,.duvidas{padding:clamp(3rem,8vw,6.5rem) clamp(1rem,4vw,3rem)}
+h2{font-size:clamp(2.1rem,5vw,4.2rem);margin-bottom:1.6rem}
+.cardapio ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));column-gap:clamp(1.5rem,5vw,5rem)}
+.cardapio li{display:grid;grid-template-columns:76px 1fr auto;gap:1rem;align-items:center;padding:1rem 0;border-top:2px solid var(--forno)}
+.cardapio svg{width:76px;height:76px}.cardapio h3{margin:0;font-size:1.2rem}.cardapio p{margin:.1rem 0 0;font-size:.98rem}
+.cardapio button{min-width:46px;min-height:46px;border-radius:99px;border:2px solid var(--forno);background:transparent;font-weight:800;padding:0 .9rem}.cardapio button:hover{background:var(--forno);color:var(--papel)}
+.pedido{background:var(--massa);display:grid;grid-template-columns:1fr 1fr;gap:2rem clamp(1.5rem,5vw,5rem);align-items:start}
+.pedido ul{list-style:none;margin:0;padding:0}.pedido li{display:grid;grid-template-columns:1fr auto auto;gap:.9rem;align-items:center;padding:.8rem 0;border-top:2px solid var(--forno)}
+.pedido li button{min-width:44px;min-height:44px;border:0;background:transparent;text-decoration:underline;text-underline-offset:4px}.pedido b{font-variant-numeric:tabular-nums}
+.soma{display:flex;justify-content:space-between;align-items:baseline;border-top:4px solid var(--forno);padding-top:.8rem;font-weight:700}
+#dados{display:grid;gap:.55rem}#dados label{font-weight:700}#dados input:not([type=radio]),#dados textarea{width:100%;min-height:48px;padding:.6rem .8rem;border:2px solid var(--forno);border-radius:12px;background:#fff}
+.entrega{display:grid;gap:.3rem;margin:.4rem 0}.entrega label{font-weight:500!important;display:flex;gap:.6rem;align-items:center;min-height:44px}.entrega input{width:22px;height:22px;accent-color:var(--folha)}
+#dados .forte{background:var(--folha);color:#fff;margin-top:.4rem}
+.conversa{grid-column:1/-1;background:#fff;border-radius:18px;padding:1.2rem;border:2px solid var(--forno)}.conversa pre{margin:.6rem 0 0;white-space:pre-wrap;font:inherit;background:#dcf5cf;border-radius:14px 14px 4px 14px;padding:1rem;max-width:52ch}
+.aviso{margin:0;font-weight:800;color:var(--tijolo-escuro)}
+details{border-top:2px solid var(--forno);padding:1rem 0;max-width:760px}summary{font-weight:800;font-size:1.12rem;cursor:pointer;min-height:32px}details p{margin:.5rem 0 0;max-width:60ch}
+footer{background:var(--forno);color:var(--papel);padding:2rem clamp(1rem,4vw,3rem)}footer p{margin:0}
+@media(max-width:860px){
+ .montar{grid-template-columns:minmax(0,1fr);grid-template-areas:"fala" "mesa" "escolhas";padding-top:1.4rem}
+ .mesa{position:static}.mesa svg{width:min(82vw,340px)}nav{display:none}.pedido{grid-template-columns:minmax(0,1fr)}
+ .sabores{grid-template-columns:1fr 1fr}.fecha .forte{width:100%}
+ .cardapio li{grid-template-columns:64px 1fr auto}.cardapio svg{width:64px;height:64px}
+}
