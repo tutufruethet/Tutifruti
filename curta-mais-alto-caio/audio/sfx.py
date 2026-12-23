@@ -92,4 +92,7 @@ seg('amb',229.85,234,lp(nz(4.2),420)*(.6+.4*np.sin(2*np.pi*.21*T(4.2))),.050,.2,
 bz=np.sign(np.sin(2*np.pi*158*T(.22)))*np.hanning(int(.22*SR))**.3; add('fx',300.22,lp(bz,700),.10); add('fx',300.52,lp(bz,700),.10)
 fair(300.0,304.2,.045); add('fx',301.72,whoosh(.3,500,1800,.5),.07)
 seg('arg',309.0,311.4,far[int(2.0*SR):],.20,.12,.25); seg('amb',309.0,315,crickets(6.0),.022,.4,.4); add('fx',311.95,whoosh(.55,400,2200,.5),.13,-.1)
+w=whoosh(4.4,120,520,.45); add('fx',500.1,w,.10); seg('amb',500.0,511.0,lp(nz(11.0),300)*(.7+.3*np.sin(2*np.pi*.13*T(11.0))),.055,1.2,.1)
+add('fx',505.25,lp(nz(.5),1400)*np.hanning(int(.5*SR)),.035)   # respira antes de falar
+add('fx',511.0,thud(.9,58),.75); add('fx',511.0,thud(.35,150),.30); add('fx',511.004,click(900,.09),.16)
 np.savez('audio/sfx.npz',**{k:v.astype(np.float32) for k,v in B.items()}); print({k:round(float(20*np.log10(np.abs(v).max()+1e-9)),1) for k,v in B.items()})

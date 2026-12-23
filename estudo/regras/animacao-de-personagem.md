@@ -14,7 +14,9 @@ Aprendido na segunda versão do curta "Mais Alto, Caio!", a partir das correçõ
 4. **Beijo precisa de antes:** olhar, hesitar perto, fechar os olhos, encostar, segurar. Cabeças com inclinação oposta, mão no rosto, luz atrás, uma cor por pessoa.
 5. **História romântica pede acúmulo:** vários momentos pequenos e específicos (o pastel quente, o ponto perdido) valem mais que uma declaração.
 6. **Ausência se mostra repetindo o lugar:** mesmo enquadramento, sem a pessoa e sem a cor dela.
-7. **Voz jovem não é voz infantil:** descer tom e formantes juntos; cortar silêncios dentro da frase acima de 0,16 s.
+7. **Voz enviada pelo usuário é intocável:** nada de mexer em tom, grave ou velocidade. Se soar infantil, trocar a tomada que fugiu do tom da amostra. Só cortar silêncios dentro da frase acima de 0,16 s.
 8. **Corte rápido sem flash branco:** no máximo 3 clarões por segundo.
+9. **Clímax em 3D sem trair o 2D:** o mundo vira blocos com luz, reflexo e lente; o personagem continua desenhado, como recorte iluminado.
+10. **Perda visível:** quem parte se desfaz em partículas na própria cor, no segundo em que a música cai.
 
 Related: [Movimento](movimento.md) · [Erros que eu cometia](erros-que-eu-cometia.md) · [Cubulândia](../referencias/cubulandia.md)

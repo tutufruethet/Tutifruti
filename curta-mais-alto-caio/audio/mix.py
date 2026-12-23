@@ -31,7 +31,7 @@ c,_=sf.read('audio/pool_full.wav',always_2d=True,start=int(150.35*SR),stop=int(1
 def tiny(x): m=x.mean(1,keepdims=True); y=F(F(m,520,'high',4),3300,'low',4); y=np.tanh(y*3)/3; return np.repeat(y,2,1)
 a=kfR((186.48,0),(186.85,1)); clip=cl*(1-a)*.92+tiny(cl)*a*1.0
 e=So*((T>RT(114))&(T<RT(117.99)))[:,None]; tin=tiny(e*2.2)*kf((114,1.15),(115.98,1.15),(116.02,1.6),(116.98,1.6),(117.02,2.2),(117.9,2.2),(118,0))
-last=np.zeros((N,2)); k=T>=RT(117.985); last[k]=So[k]; e2=So*((T>RT(117.98)))[:,None]; full=e2*2.3
+last=np.zeros((N,2)); k=T>=RT(117.985); last[k]=So[k]; e2=So*((T>RT(117.98))&(T<999))[:,None]; full=e2*2.3
 # --- vozes
 vc=vC+vL; on=np.zeros(N); 
 for v in json.load(open('audio/voice.json')): 
@@ -46,7 +46,7 @@ fx,amb,arg,cr,toc=[st(X[k]) for k in ('fx','amb','arg','crowd','toc')]
 hush=1-kfR((148.9,0),(149.05,1),(150.49,1),(150.5,0))*.97  # vácuo antes do acorde
 bed=(m1+m2)*duck+arg*(1-.25*d)*.85+cr*.8*duck+amb+fx*.9
 mixd=bed*hush+toc*.8+voice+sh2+tail+clip+tin+full
-mixd=mixd+rev(toc,.5,.10); mixd*=kf((0,0),(.02,1),(119.25,1),(119.97,0),(120,0))
+mixd=mixd+rev(toc,.5,.10); mixd*=kfR((0,0),(.02,1),(TOTAL-.5,1),(TOTAL-.02,0),(TOTAL,0))
 # master
 met=pyln.Meter(SR); L0=met.integrated_loudness(mixd); mixd=mixd*10**((-14.6-L0)/20)
 def limit(x,ce=.84,la=.004,rl=.09):
@@ -56,6 +56,6 @@ def limit(x,ce=.84,la=.004,rl=.09):
 y=limit(mixd); y=np.clip(y,-.89,.89); print('LUFS',round(met.integrated_loudness(y),2),'pico dBFS',round(20*np.log10(np.abs(y).max()),2),'amostras',len(y))
 sf.write('out/mix.wav',y,SR,subtype='PCM_24')
 S=lambda a,b: round(20*np.log10(np.sqrt((y[int(RT(a)*SR):int((RT(a)+b-a)*SR)]**2).mean())+1e-9),1)
-for n,a,b in (('S1',0,6),('banda+voz',7,12),('taps',23,24.4),('grito',24.5,25.5),('acorde',25.6,26.8),('jogo',29,34),('desastre',38.2,39.5),('silêncio amor',50,55),('solnota',55.6,57),('briga',62,66),('acorde Lia',76.6,78),('pós-amei',84.9,85.6),('show',96.5,101),('toc',101.8,103.3),('vácuo',105.34,105.41),('saídas',210.5,213),('feira',213.5,217),('ônibus',221.5,225),('chuva',225.8,228.5),('laje',230,234),('beijo piano',243.3,246),('lado Lia',300.5,314),('pool mãos',400,406.4),('pool alto',406.5,424),('sem ela',425.8,429.5),('silêncio',432.2,434.3),('mini',113.1,113.5),('do mi',114.1,115.9),('sol',118,119)): print(n,S(a,b),end=' | ')
+for n,a,b in (('S1',0,6),('banda+voz',7,12),('taps',23,24.4),('grito',24.5,25.5),('acorde',25.6,26.8),('jogo',29,34),('desastre',38.2,39.5),('silêncio amor',50,55),('solnota',55.6,57),('briga',62,66),('acorde Lia',76.6,78),('pós-amei',84.9,85.6),('show',96.5,101),('toc',101.8,103.3),('vácuo',105.34,105.41),('saídas',210.5,213),('feira',213.5,217),('ônibus',221.5,225),('chuva',225.8,228.5),('laje',230,234),('beijo piano',243.3,246),('lado Lia',300.5,314),('pool mãos',400,406.4),('pool alto',406.5,424),('sem ela',425.8,429.5),('silêncio',432.2,434.3),('mini',113.1,113.5),('do mi',114.1,115.9),('sol',118,119),('mar',500.5,504.5),('fala',505.9,507.3),('tampa',511.0,511.4)): print(n,S(a,b),end=' | ')
 print(); r=[round(20*np.log10(np.sqrt((y[i*SR:(i+1)*SR]**2).mean())+1e-9),1) for i in range(int(TOTAL))]; json.dump(r,open('out/rms.json','w'))
 o=cl[int(150.6*SR):int(186.3*SR)].mean(1); m=y[int(150.6*SR):int(186.3*SR)].mean(1); print('correlação com in the pool',round(float(np.corrcoef(o,m)[0,1]),4))

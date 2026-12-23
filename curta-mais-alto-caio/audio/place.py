@@ -28,9 +28,10 @@ for q in L:
     if q.get('cut'): y=y[int(q['cut'][0]*SR):int(q['cut'][1]*SR)]
     y,ct=tighten(y,q.get('gap',.16))
     if q.get('rate',1)!=1: y=librosa.effects.time_stretch(y,rate=q['rate'])
-    y=sosfilt(butter(2,85,'high',fs=SR,output='sos'),y); n=int(.012*SR); y[:n]*=np.linspace(0,1,n); y[-int(.06*SR):]*=np.linspace(1,0,int(.06*SR))
+    y=sosfilt(butter(2,85,'high',fs=SR,output='sos'),y) if q['who']=='C' else y.copy(); n=int(.012*SR); y[:n]*=np.linspace(0,1,n); y[-int(.06*SR):]*=np.linspace(1,0,int(.06*SR))
     # compressor suave
-    env=np.abs(y); k=np.exp(-1/(.012*SR)); from scipy.signal import lfilter; e=lfilter([1-k],[1,-k],env)+1e-6; th=np.percentile(e,75); g=np.where(e>th,(e/th)**(-.42),1); y=y*lfilter([1-k],[1,-k],g)
+    env=np.abs(y); k=np.exp(-1/(.012*SR)); from scipy.signal import lfilter; e=lfilter([1-k],[1,-k],env)+1e-6; th=np.percentile(e,75); g=np.where(e>th,(e/th)**(-.42),1) if q['who']=='C' else np.ones_like(e); # voz da Lia: sem nenhum tratamento
+    y=y*lfilter([1-k],[1,-k],g)
     yy=np.pad(y,(0,max(0,int(.45*SR)-len(y)))); ld=meter.integrated_loudness(yy) if len(yy)>.41*SR else -23; ld=ld if np.isfinite(ld) else -23; y=y*10**((q.get('lufs',-19)-ld)/20)
     d=len(y)/SR; t0=q['t'] if 't' in q else q['end']-d
     sf.write('audio/_tmp.wav',y/np.abs(y).max()*.8,SR); w,em,_=emis('audio/_tmp.wav'); txt=norm(q.get('say',q['cap'].replace('*',''))); ids=[]; idx=[]

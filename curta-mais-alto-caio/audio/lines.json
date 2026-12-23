@@ -54,7 +54,7 @@
 {
 "id": "l05",
 "who": "L",
-"take": "audio/v3/grito.wav",
+"take": "audio/vc/s6_3.wav",
 "cap": "*MAIS* *ALTO,* *CAIO!*",
 "t": 24.45,
 "cam": true,
@@ -150,7 +150,7 @@
 {
 "id": "d6",
 "who": "L",
-"take": "audio/v3/d6_B13.wav",
+"take": "audio/v4/d6_f31.wav",
 "cap": "Só mais um *POUCO!*",
 "t": 228.74,
 "cam": true,
@@ -159,7 +159,7 @@
 {
 "id": "d7",
 "who": "L",
-"take": "audio/v3/d7_B11.wav",
+"take": "audio/v4/d7_f32.wav",
 "cap": "Só mais um *POUCO.*",
 "t": 230.35,
 "cam": true,
@@ -176,7 +176,7 @@
 {
 "id": "l11",
 "who": "L",
-"take": "audio/v3/l11_B11.wav",
+"take": "audio/v4/l11_f33.wav",
 "cap": "Porque quando *TU* toca, eu não ouço *MAIS* *NADA.*",
 "t": 46.35,
 "cam": true
@@ -194,7 +194,7 @@
 {
 "id": "l13",
 "who": "L",
-"take": "audio/v3/l13_B11.wav",
+"take": "audio/v4/l13_f31.wav",
 "cap": "Eu também te *AMO,* Caio.",
 "t": 52.72,
 "cam": true,
@@ -203,84 +203,84 @@
 {
 "id": "l14a",
 "who": "L",
-"take": "audio/v3/l14a_A12.wav",
+"take": "audio/v4/l14a_f32.wav",
 "cap": "De tudo que eu disse pro Caio naquela noite,",
 "t": 61.0
 },
 {
 "id": "l14b",
 "who": "L",
-"take": "audio/v3/l14b_A12.wav",
+"take": "audio/v4/l14b_f33.wav",
 "cap": "só a *ÚLTIMA* frase era *MENTIRA.*",
 "t": 63.3
 },
 {
 "id": "l15a",
 "who": "L",
-"take": "audio/v3/l15a_B11.wav",
+"take": "audio/v4/l15a_f31.wav",
 "cap": "Na *PRIMEIRA* sexta, eu desci porque meus pais tavam *BRIGANDO.*",
 "t": 66.25
 },
 {
 "id": "l15b",
 "who": "L",
-"take": "audio/v3/l15b_B11.wav",
+"take": "audio/v4/l15b_f31.wav",
 "cap": "Dava pra ouvir até lá *EMBAIXO.*",
 "t": 69.95
 },
 {
 "id": "h1a",
 "who": "L",
-"take": "audio/v3/h1a_B13.wav",
+"take": "audio/v4/h1a_f33.wav",
 "cap": "Na feira, eu não queria *PASTEL.*",
 "t": 300.25
 },
 {
 "id": "h1b",
 "who": "L",
-"take": "audio/v3/h1b_A12.wav",
+"take": "audio/v4/h1b_f33.wav",
 "cap": "Eu queria *DEMORAR.*",
 "t": 302.5
 },
 {
 "id": "h2a",
 "who": "L",
-"take": "audio/v3/h2a_B11.wav",
+"take": "audio/v4/h2a_f31.wav",
 "cap": "No ônibus, eu *NÃO* tava dormindo.",
 "t": 304.4
 },
 {
 "id": "h2b",
 "who": "L",
-"take": "audio/v3/h2b_B11.wav",
+"take": "audio/v4/h2b_f32.wav",
 "cap": "Eu vi o nosso ponto passar *TRÊS* vezes.",
 "t": 306.82
 },
 {
 "id": "h3",
 "who": "L",
-"take": "audio/v3/h3_B11.wav",
+"take": "audio/v4/h3_f31.wav",
 "cap": "Eu só não queria chegar em *CASA.*",
 "t": 309.42
 },
 {
 "id": "h4a",
 "who": "L",
-"take": "audio/v3/h4a_B11.wav",
+"take": "audio/v4/h4a_f31.wav",
 "cap": "E ele *NUNCA* perguntou nada.",
 "t": 311.6
 },
 {
 "id": "h4b",
 "who": "L",
-"take": "audio/v3/h4b_B11.wav",
+"take": "audio/v4/h4b_f33.wav",
 "cap": "Ele só *FICAVA.*",
 "t": 313.62
 },
 {
 "id": "l16",
 "who": "L",
-"take": "audio/v3/l16_A12.wav",
+"take": "audio/v4/l16_f31.wav",
 "cap": "Aí ele tocou aquele acorde bem *FORTE…*",
 "t": 74.1,
 "lufs": -16.5
@@ -288,14 +288,14 @@
 {
 "id": "l17",
 "who": "L",
-"take": "audio/v3/l17_B11.wav",
+"take": "audio/v4/l17_f32.wav",
 "cap": "e ficou tudo *QUIETO.*",
 "t": 78.55
 },
 {
 "id": "l18",
 "who": "L",
-"take": "audio/v3/fw_sad_0_0.wav",
+"take": "audio/v4/l18_f31.wav",
 "cap": "*CAIO,* eu menti.",
 "t": 81.35,
 "cam": true,
@@ -305,7 +305,7 @@
 {
 "id": "l19",
 "who": "L",
-"take": "audio/v3/fw_sad_3_1.wav",
+"take": "audio/v4/l19_f31.wav",
 "cap": "Eu *NUNCA* te amei.",
 "t": 83.4,
 "cam": true,
@@ -315,18 +315,17 @@
 {
 "id": "l20",
 "who": "L",
-"take": "audio/v3/fw_sad_3_2.wav",
+"take": "audio/v4/l20_f31.wav",
 "cap": "Eu fiquei com *MEDO* de tu não me querer mais lá na *SEXTA.*",
 "t": 85.66,
 "cam": true,
 "lufs": -21,
-"bus": "msg",
-"rate": 1.14
+"bus": "msg"
 },
 {
 "id": "l21",
 "who": "L",
-"take": "audio/v3/l21_B13.wav",
+"take": "audio/v4/l21_f31.wav",
 "cap": "Quando meus pais se *SEPARARAM,* eu fui morar com a minha mãe em *OUTRA* cidade.",
 "t": 90.95
 },
@@ -340,11 +339,20 @@
 {
 "id": "l23",
 "who": "L",
-"take": "audio/v3/grito.wav",
+"take": "audio/vc/s6_3.wav",
 "cap": "*MAIS* *ALTO,* *CAIO!*",
 "cam": true,
 "bus": "shout",
 "lufs": -14.0,
 "end": 105.333
+},
+{
+"id": "zz",
+"who": "C",
+"take": "audio/v4/z3_m32.wav",
+"cap": "Ela só queria me *USAR…*",
+"t": 505.85,
+"cam": true,
+"lufs": -19
 }
 ]

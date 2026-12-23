@@ -6,3 +6,5 @@ out/
 *.npz
 *.mp4
 audio/user/
+gl/a/
+gl/out/
