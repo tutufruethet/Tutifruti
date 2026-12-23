@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Bom dia, flautista</title>
+    <script src="js/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Lilita"; src: url("assets/fonts/lilita.woff2") format("woff2"); }
+      @font-face { font-family: "Figtree"; font-weight: 300 900; src: url("assets/fonts/figtree.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      .ato { position: absolute; inset: 0; width: 1080px; height: 1920px; z-index: 1; }
+      .legenda { position: absolute; left: 108px; right: 108px; top: 1336px; z-index: 5; text-align: center; }
+      .legenda span { display: inline-block; font: 400 112px/1.05 "Lilita", sans-serif; color: #fff8ea; -webkit-text-stroke: 20px #071316; paint-order: stroke fill; }
+      .legenda b { font-weight: 400; color: #f6b352; }
+      .legenda b.frio { color: #9fd0d0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="bom-dia-flautista" data-start="0" data-duration="122" data-width="1080" data-height="1920" data-fps="30">
+      <canvas id="ato-1-palco" class="clip ato" width="1080" height="1920" data-start="0" data-duration="13.9" data-track-index="0"></canvas>
+      <canvas id="ato-2-lembrancas" class="clip ato" width="1080" height="1920" data-start="13.9" data-duration="21.01" data-track-index="0"></canvas>
+      <canvas id="ato-3-musica" class="clip ato" width="1080" height="1920" data-start="34.91" data-duration="44.19" data-track-index="0"></canvas>
+      <canvas id="ato-4-escada" class="clip ato" width="1080" height="1920" data-start="79.1" data-duration="21.62" data-track-index="0"></canvas>
+      <canvas id="ato-5-o-que-foi-real" class="clip ato" width="1080" height="1920" data-start="100.72" data-duration="21.28" data-track-index="0"></canvas>
+
+      <div id="leg-1" class="clip legenda" data-start="10.32" data-duration="0.56" data-track-index="1"><span id="leg-1-t">Ela sempre</span></div>
+      <div id="leg-2" class="clip legenda" data-start="10.88" data-duration="1.22" data-track-index="1"><span id="leg-2-t">entrava por <b>ali.</b></span></div>
+      <div id="leg-3" class="clip legenda" data-start="14.86" data-duration="1.08" data-track-index="1"><span id="leg-3-t">Bom dia,</span></div>
+      <div id="leg-4" class="clip legenda" data-start="15.94" data-duration="1.06" data-track-index="1"><span id="leg-4-t"><b>flautista.</b></span></div>
+      <div id="leg-5" class="clip legenda" data-start="92.98" data-duration="1" data-track-index="1"><span id="leg-5-t">Eu era uma</span></div>
+      <div id="leg-6" class="clip legenda" data-start="93.98" data-duration="1.3" data-track-index="1"><span id="leg-6-t"><b class="frio">aposta.</b></span></div>
+
+      <audio id="musica" src="assets/audio/musica.mp3" data-start="0" data-duration="122" data-track-index="2" data-volume="1"></audio>
+      <audio id="voz-caio-1" src="assets/audio/voz-caio-1.mp3" data-start="10.32" data-duration="3.1" data-track-index="3" data-volume="1"></audio>
+      <audio id="voz-lia" src="assets/audio/voz-lia.mp3" data-start="14.86" data-duration="3.4" data-track-index="3" data-volume="1"></audio>
+      <audio id="voz-caio-2" src="assets/audio/voz-caio-2.mp3" data-start="92.98" data-duration="3.1" data-track-index="3" data-volume="1"></audio>
+      <audio id="efeitos" src="assets/audio/efeitos.mp3" data-start="0" data-duration="122" data-track-index="4" data-volume="1"></audio>
+    </div>
+
+    <script src="js/musica.js"></script>
+    <script src="js/base.js"></script>
+    <script src="js/elenco.js"></script>
+    <script src="js/cenarios.js"></script>
+    <script src="js/planos.js"></script>
+    <script src="js/ato1.js"></script>
+    <script src="js/ato2.js"></script>
+    <script src="js/ato3.js"></script>
+    <script src="js/ato4.js"></script>
+    <script src="js/ato5.js"></script>
+    <script>
+      const atos = [...document.querySelectorAll("canvas.ato")].map((c) => ({ g: c.getContext("2d"), a: +c.dataset.start, b: +c.dataset.start + +c.dataset.duration }));
+      /* relógio do filme: mexer no tempo desenha o quadro */
+      const relogio = {
+        v: 0,
+        get t() { return this.v; },
+        set t(x) { this.v = x; const n = atos.find((q) => x >= q.a - 1e-4 && x < q.b - 1e-4) || atos[atos.length - 1]; desenha(n.g, Math.round(x * 30) / 30 + 1e-4); },
+      };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(relogio, { t: 0 }, { t: 122, duration: 122, ease: "none" }, 0);
+      [[1, 10.32], [2, 10.88], [3, 14.86], [4, 15.94], [5, 92.98], [6, 93.98]].forEach(([i, s]) => tl.fromTo(`#leg-${i}-t`, { opacity: 0, y: 26, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "expo.out" }, s));
+      window.__timelines = window.__timelines || {};
+      window.__timelines["bom-dia-flautista"] = tl;
+      tl.seek(0);
+      Promise.all([document.fonts.load('600 40px "Figtree"'), document.fonts.load('40px "Lilita"')]).then(() => { relogio.t = relogio.v; });
+    </script>
+  </body>
+</html>
