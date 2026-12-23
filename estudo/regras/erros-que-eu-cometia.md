@@ -19,5 +19,7 @@ tags: [regra, design, antipadrao]
 | Verde/vermelho para vitória/derrota | Forma: bloco cheio, bloco cinza, só contorno |
 | Cenário com a mesma cor do personagem (roxo com roxo) | Cenário cinza de linha fina, cor só no protagonista |
 | Personagem com cabeça oval, linha de um peso só, mãos em "pente" | Cabeça em bloco com mandíbula, contorno grosso por fora e fino por dentro, mão com volume único |
+| Dedos inventados no olho, mão maior que o teclado | Pose tirada de vídeo real, uma ponta por tecla, mão menor |
+| Beijo que acontece de repente, num plano só | Aproximação, hesitação, toque e pausa, com a câmera chegando junto |
 
-Related: [Cubulândia](../referencias/cubulandia.md) · [Football Legacy](../football-legacy.md) · [Cor e paleta](cor-e-paleta.md) · [Tipografia](tipografia.md) · [Checklist de entrega](../checklist-de-entrega.md)
+Related: [Animação de personagem](animacao-de-personagem.md) · [Cubulândia](../referencias/cubulandia.md) · [Football Legacy](../football-legacy.md) · [Cor e paleta](cor-e-paleta.md) · [Tipografia](tipografia.md) · [Checklist de entrega](../checklist-de-entrega.md)

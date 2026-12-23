@@ -16,6 +16,7 @@ Mapa das notas. Comece pelas **regras** quando for desenhar algo; volte às **re
 - [Cor e paleta](regras/cor-e-paleta.md): 3 neutros + 1 acento.
 - [Grid e espaço](regras/grid-e-espaco.md): 12 colunas, assimetria, metadados nos cantos.
 - [Movimento](regras/movimento.md): easing, durações, reveal por linha, lerp.
+- [Animação de personagem](regras/animacao-de-personagem.md): movimento real, mãos, beijo, lembranças.
 - [Fundo vivo e 3D](regras/fundo-vivo-e-3d.md): quando usar 3D e os truques baratos.
 - [Performance](regras/performance.md): DPR, pausar fora da tela, reduced-motion.
 - [Mundos e navegação](regras/mundos-e-navegacao.md): sites imersivos, cenas, dois caminhos de navegação.

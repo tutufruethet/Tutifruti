@@ -35,8 +35,9 @@ function benchScene(ctx, t, cm, o = {}) {
   if (o.dark) { const P = (X, Y) => R3.P3(c, X, Y, 0); R3.dim(ctx, o.dark.amb, (o.dark.lights || []).map(l => { const p = P(l.X, l.Y); return { x: p[0], y: p[1], r: l.r * R3.F / p[2], c: l.c, a: l.a, sy: l.sy }; })); }
   const hC = strike(t) * (o.hAmp ?? 1), pr = i => clamp(hC * (.6 + .4 * hash(i + Math.floor(beat(t) * 2))));
   const drawL = () => o.l && aura(ctx, z => { const p = R3.P3(c, lx, 228 - (o.ly || 0), 0); at(z, p[0], p[1], CS * R3.F / p[2], 0, y => B.backSeated(y, 'L', { br: Math.sin(t * 2.1 + 1), fit: o.lFit, ...o.l })); }, o.aL === null ? null : AU('L', o.aLamp ?? (.25 + eL), { wob: o.lWob, ...(o.aL || {}) }), t);
+  const sw_ = (() => { const M = B.MO.piano, n = M.lean.length, x = ((t * 30) % (2 * n - 2) + 2 * n - 2) % (2 * n - 2), i = Math.floor(x < n ? x : 2 * n - 2 - x), k = clamp(eC * 2.2) * (o.sway ?? 1); return [M.lean[i] * .55 * k, M.tilt[i] * .9 * k]; })(); // balanço gravado de um pianista real
   if (o.Lfirst) drawL();
-  if (o.c !== null) aura(ctx, z => { const p = R3.P3(c, cx, 228, 0); at(z, p[0], p[1], CS * R3.F / p[2], 0, y => B.backSeated(y, 'C', { br: Math.sin(t * 2.3), fit: o.cFit, hl: { x: -100, y: -160 + hC * 9, pr: [pr(1), pr(2), pr(3), pr(4)] }, hrd: { x: 98, y: -160 + hC * 9, pr: [pr(5), pr(6), pr(7), pr(8)] }, ...(o.c || {}) })); }, o.aC === null ? null : AU('C', o.aCamp ?? (.15 + eC), o.aC || {}), t);
+  if (o.c !== null) aura(ctx, z => { const p = R3.P3(c, cx, 228, 0); at(z, p[0], p[1], CS * R3.F / p[2], 0, y => B.backSeated(y, 'C', { br: Math.sin(t * 2.3), fit: o.cFit, hl: { x: -100, y: -160 + hC * 9, pr: [pr(1), pr(2), pr(3), pr(4)] }, hrd: { x: 98, y: -160 + hC * 9, pr: [pr(5), pr(6), pr(7), pr(8)] }, ...(o.c || {}), lean: ((o.c || {}).lean || 0) + sw_[0], hr: ((o.c || {}).hr || 0) + sw_[1] })); }, o.aC === null ? null : AU('C', o.aCamp ?? (.15 + eC), o.aC || {}), t);
   if (!o.Lfirst) drawL();
   if (o.front) cam(ctx, cm, o.front);
 }

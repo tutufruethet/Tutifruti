@@ -3,14 +3,30 @@ import sys, json, os; sys.path.insert(0,'audio'); from ev import *
 import torchaudio.functional as AF, pyloudnorm as pyln
 from scipy.signal import butter, sosfilt
 torch.set_num_threads(4); SR=48000
+from edl import R as RT,TOTAL
+def tighten(y,gap):
+    h=480; r=librosa.feature.rms(y=y,frame_length=960,hop_length=h)[0]; q=r<np.percentile(r,92)*.075; o=[];i=0;cut=0;p=0
+    while i<len(q):
+        if q[i]:
+            j=i
+            while j<len(q) and q[j]: j+=1
+            n=(j-i)*h
+            if n>gap*SR and i>0 and j<len(q): a=i*h+int(gap*SR/2); b=j*h-int(gap*SR/2); o.append((p,a)); p=b; cut+=b-a
+            i=j
+        else: i+=1
+    o.append((p,len(y))); f=int(.010*SR); z=y[o[0][0]:o[0][1]].copy()
+    for a,b in o[1:]:
+        s=y[a:b].copy(); u=np.linspace(0,1,f); z[-f:]=z[-f:]*(1-u)+s[:f]*u; z=np.concatenate([z,s[f:]])
+    return z,cut/SR
 # id, quem, tomada, inicio, legenda ('*palavra*' = destaque), na tela(lip sync), alvo LUFS, fim forçado
 L=json.load(open('audio/lines.json'))
 O={'a':(.85,.6,0),'á':(.95,.65,0),'â':(.6,.5,0),'ã':(.6,.5,0),'à':(.85,.6,0),'e':(.5,.75,0),'é':(.62,.8,0),'ê':(.42,.75,0),'i':(.26,.95,0),'í':(.3,1,0),'y':(.26,.9,0),'o':(.55,.2,.5),'ó':(.7,.3,.35),'ô':(.5,.18,.6),'õ':(.5,.2,.5),'u':(.26,.08,.85),'ú':(.3,.08,.85),'m':(0,.4,0),'b':(0,.4,0),'p':(0,.4,0),'f':(.1,.55,0),'v':(.1,.55,0)}
-voz={'C':np.zeros((SR*122,)), 'L':np.zeros((SR*122,)), 'msg':np.zeros((SR*122,)), 'shout':np.zeros((SR*122,))}; out=[]; meter=pyln.Meter(SR)
+voz={'C':np.zeros((int(SR*(TOTAL+2)),)), 'L':np.zeros((int(SR*(TOTAL+2)),)), 'msg':np.zeros((int(SR*(TOTAL+2)),)), 'shout':np.zeros((int(SR*(TOTAL+2)),))}; out=[]; meter=pyln.Meter(SR)
 _,V0,pr=emis(L[0]['take']); vocab=pr.tokenizer.get_vocab(); blank=vocab['<pad>']
 for q in L:
-    y,_=librosa.load(q['take'],sr=SR,mono=True); r=librosa.feature.rms(y=y,frame_length=960,hop_length=480)[0]; ix=np.where(r>r.max()*.045)[0]; a=max(0,ix[0]*480-int(.02*SR)); b=min(len(y),ix[-1]*480+int(.12*SR)); y=y[a:b]
+    y,_=librosa.load(q['take'],sr=SR,mono=True); r=librosa.feature.rms(y=y,frame_length=960,hop_length=480)[0]; ix=np.where(r>r.max()*.022)[0]; a=max(0,ix[0]*480-int(.02*SR)); b=min(len(y),ix[-1]*480+int(.16*SR)); y=y[a:b]
     if q.get('cut'): y=y[int(q['cut'][0]*SR):int(q['cut'][1]*SR)]
+    y,ct=tighten(y,q.get('gap',.16))
     if q.get('rate',1)!=1: y=librosa.effects.time_stretch(y,rate=q['rate'])
     y=sosfilt(butter(2,85,'high',fs=SR,output='sos'),y); n=int(.012*SR); y[:n]*=np.linspace(0,1,n); y[-int(.06*SR):]*=np.linspace(1,0,int(.06*SR))
     # compressor suave
@@ -43,5 +59,5 @@ for q in L:
         words=w2
     assert len(words)==len(caps),(q['id'],len(words),len(caps),says,caps)
     out.append(dict(id=q['id'],who=q['who'],t0=round(t0,3),t1=round(t0+d-.1,3),cam=q.get('cam',False),vis=[[round(float(x),3) for x in v] for v in vis],words=[dict(w=c,s=round(t0+a,3),e=round(t0+b,3)) for c,(a,b) in zip(caps,words)],nocap=q.get('nocap',False)))
-    s=int(t0*SR); bus=voz[q.get('bus',q['who'])]; bus[s:s+len(y)]+=y; print(q['id'],'%.2f-%.2f'%(t0,t0+d),q['take'].split('/')[-1],'lufs %.1f'%ld,flush=True)
+    s=int(RT(t0)*SR); bus=voz[q.get('bus',q['who'])]; bus[s:s+len(y)]+=y; print(q['id'],'%.2f-%.2f'%(t0,t0+d),q['take'].split('/')[-1],'cortou %.2fs'%ct,flush=True)
 json.dump(out,open('audio/voice.json','w')); np.savez('audio/voz.npz',**{k:v.astype(np.float32) for k,v in voz.items()})

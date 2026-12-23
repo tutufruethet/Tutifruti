@@ -32,7 +32,7 @@ function keysCU(ctx, cm, o = {}) {
   });
 }
 // mão grande dorsal. tips: 5 pontos [polegar..mínimo]; side 1 = direita. press[5]
-function bigHand(ctx, k, side, wx, wy, tips, press = [], o = {}) { const H = require('./heads'); H.heavy(ctx, k, c => _bigHand(c, k, side, wx, wy, tips, press, o), 5); }
+function bigHand(ctx, k, side, wx, wy, tips, press = [], o = {}) { const isG = Math.abs((tips[1][0] - tips[0][0]) - 96) < 2 && Math.abs(tips[2][0] - tips[1][0] - 62) < 2; return require('./hand').big(ctx, k, side, tips, press, { point: isG, s: k === 'L' ? .64 : .70, ...o }); }
 function _bigHand(ctx, k, side, wx, wy, tips, press, o) {
   const { K } = require('./heads'), q = K[k], skin = q.skin, f = { ...B.FIT[k], ...(o.fit || {}) }, s = side, dr = G.mode !== 'sil', ol = G.ol, PO = L.PathOp;
   const kn = [[-104, 96], [-76, 6], [-26, -14], [26, -8], [74, 18]].map(([a, b]) => [wx + s * a, wy - 210 + b]);

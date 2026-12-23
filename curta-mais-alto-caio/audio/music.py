@@ -1,7 +1,8 @@
 # Trilha original "Fita Zero" — partitura em código -> bus de áudio + score.json p/ animar as teclas
 import numpy as np, soundfile as sf, json, glob, os, re
 from scipy.signal import resample_poly, butter, sosfilt, fftconvolve
-SR=48000; N=SR*122; rng=np.random.default_rng(7)
+import sys; sys.path.insert(0,'audio'); from edl import R as RT,Rs,TOTAL
+SR=48000; N=int(SR*(TOTAL+2)); rng=np.random.default_rng(7)
 NM={'C':0,'Cs':1,'C#':1,'D':2,'Ds':3,'D#':3,'E':4,'F':5,'Fs':6,'F#':6,'G':7,'Gs':8,'A':9,'As':10,'A#':10,'B':11}
 def load(pat):
     out={}
@@ -23,7 +24,7 @@ def samp(bank,key,midi):
 bus={b:np.zeros((N,2),np.float32) for b in ('caio','lia','bass','gtr','solo','c2')}
 score=[]
 def put(b,t,y,g): 
-    s=int(t*SR); 
+    s=int(Rs(t)*SR); 
     if s<0: y=y[-s:]; s=0
     n=min(len(y),N-s)
     if n>0: bus[b][s:s+n]+=y[:n]*g
@@ -90,13 +91,42 @@ def game(t,v=.55,vl=.5): piano(t,60,v,.75); piano(t+.6,64,v,.75); piano(t+1.2,67
 for i,(n,ch) in enumerate(((12,'Am'),(13,'F'),(14,'C'))):
     groove(n,ch,0,.36,.0); game(bar(n)+.6); c=CH[ch]; piano(bar(n),c['lh'][0],.25,2.2); gtr(bar(n),c['g'],.10+.02*i,.9,.03); gtr(bar(n)+1.2,c['g'],.08+.02*i,.9,.03)
 # beijo 1: dó, mi, ... silêncio ... desastre
-piano(35.8,60,.42,1.4); piano(36.4,64,.42,2.0)
+piano(35.8,60,.42,1.6); piano(36.4,64,.42,3.0)
 for m in (47,48,49,50,52,53,54,60,61,62,63,65,66,71,72,73,74): piano(38.2+rng.random()*.03,m,.93,2.0,rel=.5)
 # fim de ensaio: quase nada
 piano(42.4,45,.05,4.0,log=False,rel=1.5); piano(42.7,64,.045,3.6,log=False,rel=1.5); piano(47.2,41,.045,3.0,log=False,rel=1.5)
 # beijo 2
 def solo(t,m,v,d,who): piano(t,m,v,d,who,b='solo',rel=1.2)
 solo(54.4,60,.34,6.0,'C'); solo(55.0,64,.34,5.6,'C'); solo(55.6,67,.20,5.4,'L')
+# ---- saídas: 10 compassos (210 -> 234)
+D=lambda k:210+2.4*k
+def arp(t,ch,v,n=8,st=.3,up=0):
+    for i,m in enumerate(CH[ch]['arp'][:n]): piano(t+i*st,m+up,v*(1.15 if i%4==0 else .9),.55)
+def comp(t,ch,pv,bv,gv,n=4):
+    c=CH[ch]
+    for q,m in ((0,0),(.9,12),(1.2,0),(2.1,7)): 
+        if q<n*.6: bassn(t+q,c['b']+m,bv*(1 if q==0 else .8),.34)
+    for q in (.3,.9,1.5,2.1):
+        if gv>0 and q<n*.6: gtr(t+q,c['g'],gv,.15)
+    for q,v in ((0,1),(.9,.75),(1.5,.85),(2.1,.6)):
+        if pv>0 and q<n*.6: [piano(t+q,m,pv*v,.40) for m in c['rh']]
+    if pv>0: [piano(t,m,pv*.85,1.1) for m in c['lh']]
+arp(D(0),'F',.13); bassn(D(0),29,.30,1.1); bassn(D(0)+1.2,29,.26,1.0)            # andando
+comp(D(1),'C',.17,.34,.07); comp(D(2),'Am',.24,.40,.11); arp(D(2),'Am',.12,up=12); comp(D(3),'G',.20,.36,.09,n=1)   # feira
+arp(217.8,'F',.09,up=12); arp(D(4)+.0,'C',.085,n=4,st=.3,up=12); [piano(217.8,m,.10,2.6) for m in (41,48)]; [piano(D(4),m,.09,1.4) for m in (48,55)]   # cinema
+for t,ms in ((221.4,(45,52,60)),(222.6,(64,)),(223.8,(41,48,60)),(225.0,(64,))): [piano(t,m,.11,1.5) for m in ms]   # ônibus
+for t,ch,n in ((225.6,'F',4),(228.0,'Am',3)): comp(t,ch,.38,.52,.17,n)               # chuva
+arp(225.6,'F',.26,up=12); arp(228.0,'Am',.26,n=6,up=12)
+[piano(229.8,m,.20,2.2) for m in (36,48,55)]; piano(231.2,60,.30,3.0); piano(231.8,64,.30,2.6); piano(232.4,67,.34,2.0,'L')   # laje: dó, mi e o beijo é o sol
+for m in (41,48,57): piano(232.4,m,.22,1.9)
+# beijo do piano: o acorde inteiro abre no toque
+solo(240.4,41,.12,3.0,'C'); solo(241.6,60,.10,2.6,'C'); solo(242.2,64,.09,2.2,'C')
+for m,v in ((29,.30),(41,.30),(48,.26),(57,.24),(60,.24),(64,.26),(72,.16)): solo(243.3,m,v,4.4,'C')
+solo(243.3,67,.34,4.4,'L'); solo(244.5,76,.10,2.6,'C'); solo(245.1,79,.12,2.4,'L')
+# ---- lado da Lia: o mesmo tema, oco
+for t,ms in ((300.0,(41,60)),(301.2,(64,)),(302.4,(48,60)),(304.2,(45,60)),(305.4,(64,)),(306.6,(43,59)),(307.8,(62,)),(309.0,(41,57)),(311.4,(45,60)),(312.6,(64,)),(313.2,(48,55,60)),(313.8,(64,))):
+    for m in ms: solo(t,m,.15 if m<50 else .13,2.8,'C')
+solo(314.1,67,.15,2.4,'L')
 # ---- PARTE 2 (91-95 respiro grave; 96-101 show)
 for t,m,v in ((90.4,45,.09),(91.0,60,.07),(91.6,64,.07),(93.4,41,.08),(94.0,60,.06),(94.6,64,.055)): piano(t,m,v,2.6,log=False,b='solo',rel=1.2)
 for n,ch in ((40,'F'),(41,'C'),(42,'Am')): groove(n,ch,0,.52,.2,t0=95.9,t1=101.4)   # bar(40)=95.2
@@ -121,5 +151,5 @@ so=bus['solo']; so=so+rev(so,3.4,.42,br=4200)
 c2=bus['c2']; c2=c2+rev(c2,3.0,.34,br=4600)
 np.savez('audio/buses.npz',c2=c2.astype(np.float32),piano=P.astype(np.float32),band=(bassb+g).astype(np.float32),solo=so.astype(np.float32))
 json.dump(sorted(score,key=lambda n:n['t']),open('audio/score.json','w'))
-print('notas',len(score),'sol4 do Caio antes do fim:',[n for n in score if n['m']==67 and n['w']=='C'])
-m=P+bassb+g+so; print('pico',np.abs(m).max(), {k:float(np.abs(v).max()) for k,v in dict(P=P,b=bassb,g=g,s=so).items()}); sf.write('audio/music_test.wav',m/np.abs(m).max()*.9,SR)
+print('notas',len(score),'sol4 do Caio antes do fim:',[n for n in score if n['m'] in (67,79) and n['w']=='C'])
+m=P+bassb+g+so; print('pico',np.abs(m).max(), {k:float(np.abs(v).max()) for k,v in dict(P=P,b=bassb,g=g,s=so).items()}); 0 and sf.write('audio/music_test.wav',m/np.abs(m).max()*.9,SR)
