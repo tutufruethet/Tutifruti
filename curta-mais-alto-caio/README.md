@@ -1,5 +1,7 @@
 # Mais Alto, Caio!
 
+História, regras, decisões e estado do projeto: [CONTEXTO.md](CONTEXTO.md).
+
 Curta vertical de 3min25s (1080×1920, 30 fps) desenhado inteiro em código: cada quadro é uma função do tempo.
 
 ## Como está organizado
