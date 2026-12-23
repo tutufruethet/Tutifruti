@@ -25,10 +25,10 @@ Curta vertical (1080×1920, 30 fps, 2:02) em 2D desenhado por código.
 | 0:22 | Corredor: Lia corre com a partitura; as mãos se encostam. |
 | 0:27 | Ensaio de madrugada: ela escuta sentada no chão. |
 | 0:35 | Só as mãos nas chaves. Depois o rosto, olhos fechados. |
-| 0:45 | Lia nasce em âmbar na plateia vazia. |
+| 0:45 | Lia nasce da poeira, em âmbar, na plateia vazia. |
 | 0:50 | A música cresce: mensagens empilhadas, riso, corrida, silhueta. |
 | 0:58 | A nota errada. Silêncio. Ele respira e recomeça. |
-| 1:04 | Ela dorme no ombro dele; o palco inteiro vira âmbar; a cor drena. |
+| 1:06 | Ela dorme no ombro dele. A porta se abre, o palco inteiro vira âmbar, e ela volta a ser poeira. |
 | 1:19 | Ele sai do palco e senta na escada dos fundos. |
 | 1:28 | O celular acende com a mensagem da aposta (segunda pausa). Ele não abre. |
 | 1:31 | A câmera segura o rosto. "Eu era uma aposta." |
@@ -38,5 +38,6 @@ Curta vertical (1080×1920, 30 fps, 2:02) em 2D desenhado por código.
 
 ## Arquivos
 - `index.html`: timeline HyperFrames (áudio, legendas e filme).
-- `js/base.js`: matemática, cor, câmera 3D, luz, grão. `js/elenco.js`: Caio, Lia, mãos, flauta. `js/cenarios.js`: os 6 lugares. `js/planos.js`: a decupagem.
-- `assets/audio/`: fora do repositório (trilha e vozes).
+- `js/base.js`: matemática, cor, câmera 3D, luz, grão. `js/elenco.js`: Caio, Lia, mãos, flauta. `js/cenarios.js`: os lugares. `js/planos.js`: atuação e efeitos comuns. `js/ato1.js` a `js/ato5.js`: a decupagem.
+- `assets/audio/` e `renders/`: fora do repositório (trilha, vozes e MP4). Sem eles o filme abre mudo.
+- Renderizar: `npm run render`.
