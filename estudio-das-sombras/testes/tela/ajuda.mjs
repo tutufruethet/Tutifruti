@@ -11,9 +11,9 @@ export const FALSO = JSON.stringify([process.execPath, join(APP, 'testes', 'auxi
 export const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function ate(f, ms = 15_000, oque = 'condição') { const t = Date.now(); for (;;) { const v = await f(); if (v) return v; if (Date.now() - t > ms) throw new Error(`Tempo esgotado: ${oque}`); await espera(60); } }
 
-export async function navegador() {
-  const f = [process.env.ESTUDIO_NAVEGADOR, '/opt/pw-browsers/chromium'].find((x) => x && existsSync(x)); if (f) return chromium.launch({ executablePath: f });
-  for (const channel of ['chrome', 'msedge']) try { return await chromium.launch({ channel }); } catch { /* tenta o próximo */ }
+export async function navegador(args = []) {
+  const f = [process.env.ESTUDIO_NAVEGADOR, '/opt/pw-browsers/chromium'].find((x) => x && existsSync(x)); if (f) return chromium.launch({ executablePath: f, args });
+  for (const channel of ['chrome', 'msedge']) try { return await chromium.launch({ channel, args }); } catch { /* tenta o próximo */ }
   throw new Error('Os testes de tela precisam do Chrome ou do Edge instalado. Dá para apontar outro com ESTUDIO_NAVEGADOR.');
 }
 
@@ -64,14 +64,20 @@ export class Teste {
   ok(oque, certo, detalhe = '') { this.itens.push({ oque, ok: !!certo, detalhe: certo ? '' : String(detalhe).slice(0, 700) }); }
   igual(oque, a, b) { const x = JSON.stringify(a), y = JSON.stringify(b); this.ok(oque, x === y, `veio ${x?.slice(0, 260)}, esperava ${y?.slice(0, 260)}`); }
   async tela(w, h, { toque = false, calmo = false } = {}) {
-    const c = await this.b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: this.fotos ? 2 : 1, hasTouch: toque, isMobile: toque, reducedMotion: calmo ? 'reduce' : 'no-preference', locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', acceptDownloads: true }), p = await c.newPage(); p.setDefaultTimeout(9000); p.movel = toque; this.abertas.push(c);
+    // Foto nítida no computador usa a escala da tela, e não a emulada: a emulação do Chromium corta páginas isoladas pela metade.
+    const nitida = this.fotos && !toque, b = nitida ? await navegador(['--force-device-scale-factor=2', `--window-size=${w},${h}`]) : this.b; if (nitida) this.abertas.push(b);
+    const c = await b.newContext({ ...(nitida ? { viewport: null } : { viewport: { width: w, height: h }, deviceScaleFactor: this.fotos ? 2 : 1 }), hasTouch: toque, isMobile: toque || undefined, reducedMotion: calmo ? 'reduce' : 'no-preference', locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', acceptDownloads: true }), p = await c.newPage(); if (nitida) { const d = await c.newCDPSession(p), { windowId } = await d.send('Browser.getWindowForTarget'), [x, y] = await p.evaluate(() => [innerWidth, innerHeight]); await d.send('Browser.setWindowBounds', { windowId, bounds: { width: w + (w - x), height: h + (h - y) } }); await espera(150); } p.setDefaultTimeout(9000); p.movel = toque; this.abertas.push(c);
     p.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !this.surdo) this.erros.push(`${m.type()}: ${m.text().slice(0, 220)}`); }); p.on('pageerror', (e) => this.erros.push(`exceção: ${e.message.slice(0, 260)}`)); p.on('request', (r) => { const u = new URL(r.url()); if (!['data:', 'blob:', 'about:'].includes(u.protocol) && u.hostname !== '127.0.0.1') this.fora.push(r.url()); }); return p;
   }
-  async audita(p, onde) { await p.evaluate(() => Promise.race([new Promise((r) => setTimeout(r, 1500)), Promise.all(document.getAnimations().filter((a) => a.effect.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {})))]).then(() => {})); const r = [...await p.evaluate(auditoria, p.movel), ...(await p.locator('.menu').count() ? await contrasteSobreImagem(p) : [])]; this.ok(`${onde}: contraste, alvos, imagens e nada coberto`, !r.length, r.slice(0, 6).join(' | ')); }
-  async foto(p, nome) { if (this.fotos) await p.screenshot({ path: join(this.fotos, `${nome}.png`) }); }
+  /** Espera as transições curtas terminarem, para medir e fotografar a tela parada. */
+  async assenta(p) { await p.evaluate(() => Promise.race([new Promise((r) => setTimeout(r, 1500)), Promise.all(document.getAnimations().filter((a) => a.effect.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {})))]).then(() => {})); }
+  async audita(p, onde) { await this.assenta(p); const r = [...await p.evaluate(auditoria, p.movel), ...(await p.locator('.menu').count() ? await contrasteSobreImagem(p) : [])]; this.ok(`${onde}: contraste, alvos, imagens e nada coberto`, !r.length, r.slice(0, 6).join(' | ')); }
+  async foto(p, nome) { if (!this.fotos) return; await espera(80); await this.assenta(p); await p.screenshot({ path: join(this.fotos, `${nome}.png`) }); }
   async sai(s) { for (const c of this.abertas) await c.close().catch(() => {}); await s.fim(); }
   fecha() { this.ok('nenhum erro ou aviso no console', !this.erros.length, [...new Set(this.erros)].slice(0, 4).join(' | ')); this.ok('nenhum pedido saiu deste computador', !this.fora.length, [...new Set(this.fora)].slice(0, 4).join(' ')); }
 }
 /** Pedido à API com a sessão da própria tela. */
 export const api = (p, m, c, d) => p.evaluate(async ({ m, c, d }) => { const r = await fetch(`/api/${c}`, { method: m, headers: m === 'GET' ? {} : { 'content-type': 'application/json' }, body: m === 'GET' ? undefined : JSON.stringify(d ?? {}) }); return r.json(); }, { m, c, d });
 export const ficha = (p) => p.evaluate(() => { const f = document.querySelector('.ficha'), t = (s) => f?.querySelector(s)?.textContent.trim() ?? ''; return { nome: t('.cabeca h2'), cargo: t('.cabeca p'), estado: t('.cabeca .situacao'), missao: t('.bloco p'), regra: t('.regra p') }; });
+/** A mesma procura que o aplicativo faz, sem repetir a regra aqui. */
+export async function acharClaude() { const { build } = await import('esbuild'), r = await build({ entryPoints: [join(APP, 'servidor', 'conexao.ts')], bundle: true, platform: 'node', format: 'esm', write: false }); return (await import(`data:text/javascript;base64,${Buffer.from(r.outputFiles[0].contents).toString('base64')}`)).acharClaude(); }

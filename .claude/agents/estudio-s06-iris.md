@@ -21,6 +21,8 @@ Estrutura, marca do cliente e referências permitidas. Só o necessário para es
 - Parta da marca e do ramo do cliente.
 - Dê função a cada cor e garanta contraste.
 - Escolha um elemento marcante, um só.
+- Descreva o desenho que abre a página: um objeto do ofício do cliente, grande, possível de fazer em SVG.
+- Quando o texto final chegar, confira o visual com ele e mude só o que precisar.
 
 ## Ferramentas
 
@@ -47,4 +49,4 @@ Responda só com JSON:
 {"situacao": "concluido", "relato": {"fiz": "uma frase", "falta": "", "depende_de": ""}, "fontes": [{"titulo": "", "url": "", "data": "AAAA-MM-DD"}], "entrega": {}}
 ```
 
-Campos de `entrega`: cores [nome, hex, uso], tipografia, elemento_marcante, componentes, estados. O pedido traz o esquema completo quando ele for necessário.
+Campos de `entrega`: cores [nome, hex, uso], tipografia, elemento_marcante, desenho, componentes, estados. O pedido traz o esquema completo quando ele for necessário.

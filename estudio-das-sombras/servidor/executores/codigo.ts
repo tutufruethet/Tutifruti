@@ -10,6 +10,7 @@ import type { Conexao, Lead, Tarefa } from '../../compartilhado/tipos.ts';
 import type { Loja } from '../loja.ts';
 import type { Envelope } from '../motor.ts';
 import { conformidade, testarSite } from '../regras.ts';
+import { pastaDeNotas } from '../estudo.ts';
 
 export interface Ambiente { raiz: string; conexao: () => Conexao; conectores: () => { id: string; nome: string; tipo: string; canais: string[]; simulado: boolean }[] }
 const ok = (fiz: string, entrega: any, falta = '', depende_de = '', fontes: Envelope['fontes'] = []): Envelope => ({ situacao: 'concluido', relato: { fiz, falta, depende_de }, fontes, entrega });
@@ -54,6 +55,7 @@ export function executarCodigo(l: Loja, t: Tarefa, amb: Ambiente): Envelope {
       itens.push({ nome: 'Claude Code', tipo: 'ferramenta', origem: l.modo === 'demo' ? 'Desligado na demonstração' : cx.versao ? `Versão ${cx.versao}` : 'Não encontrado', uso: 'Executar os especialistas que pesquisam e escrevem', disponivel: lig, alternativa: l.modo === 'demo' ? 'Entregas de exemplo, já escritas' : 'Fila manual: exportar o pedido e importar o resultado' });
       itens.push({ nome: 'Pesquisa pública', tipo: 'ferramenta', origem: 'Claude Code', uso: 'Conferir empresas em canais oficiais', disponivel: lig, alternativa: l.modo === 'demo' ? 'Fontes fictícias incluídas' : 'Importar uma lista sua' });
       itens.push({ nome: 'Prévia local', tipo: 'ferramenta', origem: 'Este aplicativo', uso: 'Abrir e testar a página em celular e desktop', disponivel: true, alternativa: '' });
+      if (['site', 'completo'].includes(obj) && l.modo === 'real' && existsSync(pastaDeNotas(amb.raiz))) itens.push({ nome: 'Suas notas de design', tipo: 'ferramenta', origem: 'Pasta estudo/regras', uso: 'Guiar estrutura, visual, código e movimento', disponivel: true, alternativa: '' });
       const msg = con.filter((c) => c.tipo === 'mensagem'), pub = con.filter((c) => c.tipo === 'publicacao');
       itens.push({ nome: msg[0]?.nome ?? 'Conector de mensagens', tipo: 'conector', origem: msg.length ? 'Pasta conectores' : 'Nenhum instalado', uso: 'Entregar a mensagem que você aprovou', disponivel: msg.length > 0, alternativa: msg.length ? '' : 'Copiar o texto e enviar você mesmo' });
       itens.push({ nome: pub[0]?.nome ?? 'Conector de publicação', tipo: 'conector', origem: pub.length ? 'Pasta conectores' : 'Nenhum instalado', uso: 'Publicar a versão que você aprovou', disponivel: pub.length > 0, alternativa: pub.length ? '' : 'Baixar o site em ZIP' });

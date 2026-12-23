@@ -23,12 +23,13 @@ export class Estudio {
     const l = new Loja(new Banco(join(o.dados, 'estudio.db')), 'real'), m = new Motor(l), e = new Entregador(l, m, con);
     s.exReal = new ExecutorClaude(s.lig, o.raiz, join(o.dados, 'execucoes'), () => ({ modelo: l.ajuste<string | null>('modelo', null), minutos: 8 }));
     const c = new Coordenador(l, m, { raiz: o.raiz, conexao: () => s.lig.atual, conectores: () => con }, s.exReal, { conectado: () => s.lig.atual.situacao === 'conectado', versao: () => s.lig.atual.versao });
-    s.real = { l, m, c, e }; s.lig.aoMudar = () => { if (s.lig.atual.situacao === 'conectado') c.acordar(); s.aoConexao(); };
+    s.real = { l, m, c, e }; m.temClaude = () => s.lig.atual.situacao !== 'desconectado'; let ligado = true; s.lig.aoMudar = () => { if (s.lig.atual.situacao === 'conectado') c.acordar(); if (m.temClaude() !== ligado) { ligado = m.temClaude(); for (const p of l.projetos()) m.retomada(p.id); } s.aoConexao(); };
     s.interrompidas = c.reconciliar((t) => s.exReal.reconciliar(t));
     s.abrirDemo(); l.sinal.on('evento', () => s.anotar()); s.gravarRetomada(); return s;
   }
   private relogio: NodeJS.Timeout | null = null;
-  private anotar() { this.relogio ??= setTimeout(() => { this.relogio = null; this.gravarRetomada(); }, 250); }
+  private fechado = false;
+  private anotar() { if (!this.fechado) this.relogio ??= setTimeout(() => { this.relogio = null; this.gravarRetomada(); }, 250); }
   /** Resumo curto em arquivo. É só o que o gancho de início de sessão lê. */
   private gravarRetomada() {
     const l = this.real.l, f = join(this.o.dados, 'retomada.json'), ps = l.projetos().slice(0, 3).map((p) => ({ id: p.id, nome: p.nome, resumo: p.resumo, proximo_passo: p.proximo_passo, aberto_em: p.aberto_em ?? p.atualizado_em, decisoes: l.decisoes(p.id).filter((d) => d.estado === 'pendente').length, na_fila: l.tarefas(p.id).filter((t) => ['Na fila', 'Pausado'].includes(t.estado)).length }));
@@ -51,5 +52,5 @@ export class Estudio {
   }
   aoReabrirDemo: (n: number) => void = () => {};
   lado(modo: Modo | string): Lado { return modo === 'demo' ? this.demoLado : this.real; }
-  fechar() { if (this.relogio) clearTimeout(this.relogio); this.gravarRetomada(); this.real.c.fechar(); this.demoLado.c.fechar(); this.exReal.encerrar(); this.real.l.b.fecha(); this.demoLado.l.b.fecha(); }
+  fechar() { this.fechado = true; this.lig.aoMudar = () => {}; if (this.relogio) clearTimeout(this.relogio); this.gravarRetomada(); this.real.c.fechar(); this.demoLado.c.fechar(); this.exReal.encerrar(); this.real.l.b.fecha(); this.demoLado.l.b.fecha(); }
 }

@@ -1,6 +1,16 @@
 @echo off
 title Estudio das Sombras
 cd /d "%~dp0"
+set "APP=estudio.mjs"
+if not exist "%APP%" set "APP=estudio-das-sombras\estudio.mjs"
+if not exist "%APP%" (
+  echo.
+  echo   Nao achei os arquivos do estudio ao lado deste iniciador.
+  echo   Se voce abriu de dentro do ZIP, extraia tudo para uma pasta e tente de novo.
+  echo.
+  pause
+  exit /b 1
+)
 where node >nul 2>nul
 if errorlevel 1 (
   echo.
@@ -11,5 +21,5 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-if exist "estudio.mjs" (node "estudio.mjs" abrir) else (node "estudio-das-sombras\estudio.mjs" abrir)
+node "%APP%" abrir
 if errorlevel 1 pause

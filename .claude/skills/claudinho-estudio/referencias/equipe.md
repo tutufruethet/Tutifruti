@@ -53,4 +53,4 @@ Yara confere as ferramentas, depois Hugo fecha o plano. Só então começam:
 
 - **Leads:** Lia, Caio e Luna, Teo, Maya e Nina, Ivo, Rui, Davi, Mel.
 - **Abordagem:** Gael, Bia, Noa, Tom, Otto, Jade, usuário. Resposta recebida: Gui, depois Eva ou Liz, e volta por Tom, Otto e Jade.
-- **Site:** Léo, Mila e Íris, Cris, Ben, Zoe, Alex, Val, usuário.
+- **Site:** Léo, Mila e Íris, Cris, Íris de novo com o texto final, Ben, Zoe, Alex, Val, usuário.

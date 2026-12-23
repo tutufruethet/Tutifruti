@@ -16,13 +16,22 @@ const ENTREGUE = ['Concluído', 'Em revisão', 'Aguardando aprovação'];
 const TEXTO_FINAL = new Set(['mensagem', 'personalizacao', 'tom', 'objecao', 'roteiro']);
 const chave = (tipo: string, escopo: string, r = 1) => (r > 1 ? `${tipo}:${escopo}:r${r}` : `${tipo}:${escopo}`);
 export const serieDe = (tipo: string, escopo: string) =>
-  TEXTO_FINAL.has(tipo) ? `msg:${escopo}` : tipo === 'textos' || tipo === 'humanizacao' ? `textos:${escopo}` : tipo === 'codigo' || tipo === 'animacao' ? `site:${escopo}` : `${tipo}:${escopo}`;
+  TEXTO_FINAL.has(tipo) ? `msg:${escopo}` : tipo === 'textos' || tipo === 'humanizacao' ? `textos:${escopo}` : tipo === 'codigo' || tipo === 'animacao' ? `site:${escopo}` : tipo === 'acabamento' ? `visual:${escopo}` : `${tipo}:${escopo}`;
+
+type Arq = { caminho: string; conteudo: string };
+/** Liga o movimento à página. Também evita perder a animação quando só o código é corrigido. */
+const comMovimento = (arquivos: Arq[], css: string, js?: string): Arq[] => {
+  const arq = arquivos.filter((a) => !/^movimento\.(css|js)$/.test(a.caminho)); arq.push({ caminho: 'movimento.css', conteudo: css }, { caminho: 'movimento.js', conteudo: js || '/* sem script */' }); const i = arq.findIndex((a) => a.caminho === 'index.html'); let h = arq[i].conteudo;
+  if (!h.includes('movimento.css')) h = h.replace(/<\/head>/i, '<link rel="stylesheet" href="movimento.css">\n</head>'); if (!h.includes('movimento.js')) h = h.replace(/<\/body>/i, '<script src="movimento.js" defer></script>\n</body>'); arq[i] = { caminho: 'index.html', conteudo: h }; return arq;
+};
 
 export class Motor {
   /** Chamado quando há trabalho novo na fila. O coordenador se inscreve aqui. */
   aoMudar: (pid: string) => void = () => {};
   temConector: (tipo: 'mensagem' | 'publicacao', canal: string) => { id: string; nome: string; simulado: boolean } | null = () => null;
   aoAprovar: (decisaoId: string) => void = () => {};
+  /** Há quem execute as etapas que dependem do Claude? */
+  temClaude: () => boolean = () => true;
   constructor(readonly l: Loja) {}
 
   // ================= criação e avanço =================
@@ -83,7 +92,7 @@ export class Motor {
         if (prontos.length) cria('estrategia', 'geral', { de: 'L03' });
         if (ok('estrategia', 'geral')) for (const x of prontos) if (cria('mensagem', x.id, { lead: x.id, de: 'A01' })) l.registraLead(x.id, 'Entrou em abordagem.', { etapa: 'em_abordagem', proxima_acao: 'Revisar e aprovar a mensagem' });
       }
-      if (noPlano.has('estrutura')) this.avancarSite('geral', cria, ok, 'S01');
+      if (noPlano.has('estrutura')) this.avancarSite(pid, 'geral', cria, ok, 'S01');
     }
     // ---- mensagens, respostas e sites em andamento, por escopo e rodada
     ts = l.tarefas(pid);
@@ -96,25 +105,26 @@ export class Motor {
       if (t.tipo === 'inventario' && esc.startsWith('site-')) cria('plano', esc, m);
       if (t.tipo === 'plano' && esc.startsWith('site-')) cria('estrutura', esc, m);
     }
-    for (const esc of new Set(ts.filter((t) => t.escopo.startsWith('site-')).map((t) => t.escopo))) if (ok('plano', esc)) this.avancarSite(esc, cria, ok, 'S01', ts.find((t) => t.escopo === esc)?.lead_id ?? null);
+    for (const esc of new Set(ts.filter((t) => t.escopo.startsWith('site-')).map((t) => t.escopo))) if (ok('plano', esc)) this.avancarSite(pid, esc, cria, ok, 'S01', ts.find((t) => t.escopo === esc)?.lead_id ?? null);
     for (const t of ts.filter((x) => x.rodada > 1 && ENTREGUE.includes(x.estado) && ETAPA[x.tipo]?.grupo === 'site')) this.avancarRodada(t, cria, ts);
     if (novas.length) this.aoMudar(pid);
     return novas;
   }
 
-  private avancarSite(esc: string, cria: any, ok: any, de: string, lead: string | null = null) {
-    const m = (x: string) => ({ lead, de: x });
+  private avancarSite(pid: string, esc: string, cria: any, ok: any, de: string, lead: string | null = null) {
+    const m = (x: string) => ({ lead, de: x }), refaz = !!this.l.porChave(pid, chave('codigo', esc, 2)); // em correção, quem testa é a rodada nova
     cria('estrutura', esc, m(de));
     if (ok('estrutura', esc)) { cria('textos', esc, m('S03')); cria('visual', esc, m('S03')); }
     if (ok('textos', esc)) cria('humanizacao', esc, m('S04'));
-    if (ok('humanizacao', esc) && ok('visual', esc)) cria('codigo', esc, m('S05'));
+    if (ok('humanizacao', esc) && ok('visual', esc)) cria('acabamento', esc, m('S05'));
+    if (ok('acabamento', esc)) cria('codigo', esc, m('S06'));
     if (ok('codigo', esc)) cria('animacao', esc, m('S07'));
     if (ok('animacao', esc)) cria('marca', esc, m('S08'));
-    if (ok('marca', esc)) cria('qa', esc, m('S09'));
+    if (ok('marca', esc) && !refaz) cria('qa', esc, m('S09'));
   }
   /** Rodada de ajuste do site: refaz só as etapas depois da que mudou. */
   private avancarRodada(t: Tarefa, cria: any, ts: Tarefa[]) {
-    const seguinte = AFETADAS[t.tipo]?.[0];
+    const de = t.tipo === 'codigo' ? t.entrada.ajuste_de : null, seguinte = de === 'S09' ? 'marca' : de === 'S10' ? 'qa' : AFETADAS[t.tipo]?.[0];
     if (!seguinte) return;
     if (t.tipo === 'visual' && ts.some((x) => x.escopo === t.escopo && x.rodada === t.rodada && x.tipo === 'textos')) return;
     cria(seguinte, t.escopo, { r: t.rodada, lead: t.lead_id, de: t.agente_id });
@@ -204,21 +214,20 @@ export class Motor {
       case 'diretor': return this.acaoDoDiretor(p, e);
       case 'estrutura': return { artefato: guarda(`Estrutura: ${nomeEsc}`), proximo: 'S04' };
       case 'textos': return { artefato: guarda(`Textos: ${nomeEsc}`), proximo: 'S05' };
-      case 'humanizacao': { const ant = l.ultimo(p.id, `textos:${t.escopo}`); return { artefato: guarda(`Textos: ${nomeEsc}`, { perguntas: ant?.conteudo.perguntas ?? [], pendencias: ant?.conteudo.pendencias ?? [], ...e }), proximo: 'S07' }; }
-      case 'visual': return { artefato: guarda(`Visual: ${nomeEsc}`), proximo: 'S07' };
-      case 'codigo': return { artefato: guarda(`Site: ${nomeEsc}`), proximo: 'S08' };
+      case 'humanizacao': { const ant = l.ultimo(p.id, `textos:${t.escopo}`); return { artefato: guarda(`Textos: ${nomeEsc}`, { perguntas: ant?.conteudo.perguntas ?? [], pendencias: ant?.conteudo.pendencias ?? [], ...e }), proximo: 'S06' }; }
+      case 'visual': return { artefato: guarda(`Visual: ${nomeEsc}`), proximo: 'S06' };
+      case 'acabamento': return { artefato: guarda(`Visual: ${nomeEsc}`), proximo: 'S07' };
+      case 'codigo': { // correção pedida por Alex ou Val: a animação continua ligada e só a conferência deles roda de novo
+        const de = t.entrada.ajuste_de as string | undefined, ant = de ? l.ultimo(p.id, `site:${t.escopo}`)?.conteudo : null, pega = (n: string) => [...e.arquivos, ...(ant?.arquivos ?? [])].find((a: Arq) => a.caminho === n)?.conteudo, css = de ? pega('movimento.css') : null;
+        return { artefato: guarda(`Site: ${nomeEsc}`, css ? { ...e, arquivos: comMovimento(e.arquivos, css, pega('movimento.js')), interacoes: ant?.interacoes ?? [] } : e), proximo: de ?? 'S08' };
+      }
       case 'animacao': {
-        const ant = l.ultimo(p.id, `site:${t.escopo}`)!, arq = ant.conteudo.arquivos.filter((a: any) => !/^movimento\.(css|js)$/.test(a.caminho));
-        arq.push({ caminho: 'movimento.css', conteudo: e.css }); arq.push({ caminho: 'movimento.js', conteudo: e.js || '/* sem script */' });
-        const i = arq.findIndex((a: any) => a.caminho === 'index.html'); let h = arq[i].conteudo as string;
-        if (!h.includes('movimento.css')) h = h.replace(/<\/head>/i, '<link rel="stylesheet" href="movimento.css">\n</head>');
-        if (!h.includes('movimento.js')) h = h.replace(/<\/body>/i, '<script src="movimento.js" defer></script>\n</body>');
-        arq[i] = { caminho: 'index.html', conteudo: h };
+        const ant = l.ultimo(p.id, `site:${t.escopo}`)!, arq = comMovimento(ant.conteudo.arquivos, e.css, e.js);
         return { artefato: guarda(`Site: ${nomeEsc}`, { arquivos: arq, pendencias: ant.conteudo.pendencias, interacoes: e.interacoes }), proximo: 'S09' };
       }
       case 'marca': {
-        const a = guarda(`Revisão de marca: ${nomeEsc}`), ruim = e.itens.filter((x: any) => !x.ok && x.ajuste && x.responsavel);
-        if (!e.aceite && ruim.length && t.rodada < 2) { const s = l.ultimo(p.id, `site:${t.escopo}`); this.rodadaDeAjuste(p, 'codigo', t.escopo, ruim.map((x: any) => x.ajuste).join(' '), s?.id ?? null, t.lead_id, null); return { artefato: a, proximo: 'S07' }; }
+        const a = guarda(`Revisão de marca: ${nomeEsc}`), ruim = e.itens.filter((x: any) => !x.ok && x.ajuste);
+        if (!e.aceite && ruim.length && t.rodada < 2) { const s = l.ultimo(p.id, `site:${t.escopo}`); this.rodadaDeAjuste(p, 'codigo', t.escopo, ruim.map((x: any, i: number) => `${i + 1}) ${x.criterio}: ${x.ajuste}`).join(' '), s?.id ?? null, t.lead_id, null, 'S09'); return { artefato: a, proximo: 'S07' }; }
         return { artefato: a, proximo: 'S10' };
       }
       case 'qa': return this.receberTestes(t, p, e, guarda, nomeEsc);
@@ -345,14 +354,14 @@ export class Motor {
     l.b.roda('UPDATE comentarios SET tarefa_id = ? WHERE id = ?', t.id, c.id); this.retomada(p.id); this.aoMudar(p.id);
     return { tarefa: t, comentario_id: c.id };
   }
-  private rodadaDeAjuste(p: Projeto, tipo: string, esc: string, texto: string, artefatoId: string | null, lead: string | null, comentario_id: string | null): Tarefa {
+  private rodadaDeAjuste(p: Projeto, tipo: string, esc: string, texto: string, artefatoId: string | null, lead: string | null, comentario_id: string | null, quem: 'S09' | 'S10' | null = null): Tarefa {
     const l = this.l, ts = l.tarefas(p.id).filter((t) => t.escopo === esc), r = Math.max(1, ...ts.filter((t) => t.tipo === tipo || AFETADAS[tipo]?.includes(t.tipo)).map((t) => t.rodada)) + 1;
     for (const t of ts) if (AFETADAS[tipo]?.includes(t.tipo) || t.tipo === tipo) {
       if (['Na fila', 'Pausado', 'Bloqueado', 'Falhou', 'Aguardando aprovação', 'Em revisão'].includes(t.estado)) l.vai(t.id, t.estado === 'Em revisão' ? 'Concluído' : 'Cancelado', { resumo: 'Trocada pelo seu ajuste.' });
     }
     const serie = serieDe(tipo, esc); this.invalidar(p.id, serie, null);
     const nome = nomeDe(ETAPA[tipo].agente);
-    const t = this.cria(p, tipo, esc, { r, lead, de: 'D00', resumo: `Pedido de ajuste para ${nome}: "${texto.slice(0, 120)}"`, entrada: { ajuste: texto, artefato_anterior: l.ultimo(p.id, serie)?.id ?? artefatoId, comentario_id } });
+    const t = this.cria(p, tipo, esc, { r, lead, de: quem ?? 'D00', resumo: `${quem ? `${nomeDe(quem)} pediu ajuste` : 'Pedido de ajuste'} para ${nome}: "${texto.slice(0, 120)}"`, entrada: { ...(quem ? { ajuste_de: quem } : {}), ajuste: texto, artefato_anterior: l.ultimo(p.id, serie)?.id ?? artefatoId, comentario_id } });
     if (!t) throw new Recusa('Este ajuste já está na fila.');
     return t;
   }
@@ -387,7 +396,7 @@ export class Motor {
   private receberTestes(t: Tarefa, p: Projeto, e: any, guarda: any, nome: string) {
     const ruins = e.verificacoes.filter((v: any) => !v.ok), site = this.l.ultimo(p.id, `site:${t.escopo}`)!;
     const a = guarda(`Testes do site: ${nome}`, { ...e, site_id: site.id, versao_site: site.versao });
-    if (ruins.length && t.rodada < 2 && e.navegador) { this.rodadaDeAjuste(p, 'codigo', t.escopo, `Corrija o que falhou nos testes: ${ruins.map((v: any) => `${v.nome}: ${v.detalhe}`).join(' ')}`, site.id, t.lead_id, null); return { artefato: a, proximo: 'S07' }; }
+    if (ruins.length && t.rodada < 3 && e.navegador) { this.rodadaDeAjuste(p, 'codigo', t.escopo, `Corrija o que falhou nos testes: ${ruins.map((v: any) => `${v.nome}: ${v.detalhe}`).join(' ')}`, site.id, t.lead_id, null, 'S10'); return { artefato: a, proximo: 'S07' }; }
     if (!e.navegador) return { artefato: a, estado: 'Em revisão' as const, motivo: 'Falta testar no navegador. A prévia faz isso sozinha quando o escritório está aberto.' };
     return { artefato: a, proximo: 'D00' };
   }
@@ -398,7 +407,7 @@ export class Motor {
     const nav = medidas.map((m) => ({ nome: `Navegador em ${m.largura} px`, ok: m.ok, detalhe: m.ok ? 'Abriu sem erro e sem rolagem lateral.' : [m.estouro > 0 ? `passa ${m.estouro} px da tela` : '', m.erros.length ? `erro: ${m.erros[0]}` : ''].filter(Boolean).join(', '), responsavel: 'S07' }));
     const todas = [...qa.conteudo.verificacoes, ...nav], ruins = todas.filter((v: any) => !v.ok), p = l.projeto(site.projeto_id);
     const a = l.criaArtefato({ projeto_id: p.id, tarefa_id: t.id, agente_id: 'S10', lead_id: site.lead_id, serie: `qa:${esc}`, tipo: 'qa', titulo: qa.titulo, resumo: ruins.length ? `${plural(ruins.length, 'teste falhou', 'testes falharam')}.` : `${todas.length} testes passaram, em celular e desktop.`, conteudo: { ...qa.conteudo, verificacoes: todas, navegador: medidas } });
-    if (ruins.length && t.rodada < 2) { l.vai(t.id, 'Concluído', { artefato_id: a.id, resumo: a.resumo, proximo: 'S07', dados: { pasta: true } }); this.rodadaDeAjuste(p, 'codigo', esc, `Corrija o que falhou nos testes: ${ruins.map((v: any) => `${v.nome}: ${v.detalhe}`).join(' ')}`, site.id, site.lead_id, null); this.aoMudar(p.id); return a; }
+    if (ruins.length && t.rodada < 3) { l.vai(t.id, 'Concluído', { artefato_id: a.id, resumo: a.resumo, proximo: 'S07', dados: { pasta: true } }); this.rodadaDeAjuste(p, 'codigo', esc, `Corrija o que falhou nos testes: ${ruins.map((v: any) => `${v.nome}: ${v.detalhe}`).join(' ')}`, site.id, site.lead_id, null, 'S10'); this.aoMudar(p.id); return a; }
     const feito = l.vai(t.id, 'Concluído', { artefato_id: a.id, resumo: a.resumo, relato: { fiz: a.resumo, falta: ruins.length ? 'Há itens para corrigir.' : '', depende_de: 'Sua revisão' }, proximo: 'D00' }); this.liberarRevisados(feito);
     const con = this.temConector('publicacao', 'site');
     if (con && !ruins.length) { const x = this.alvo(p.id, `site:${esc}`, null); l.criaDecisao({ projeto_id: p.id, tarefa_id: null, tipo: 'publicacao', serie: `site:${esc}`, artefato_id: site.id, versao: site.versao, lead_id: null, canal: 'site', destino: x.destino, remetente: x.remetente, hash: impressao({ artefato_id: site.id, versao: site.versao, texto: x.texto, canal: 'site', destino: x.destino, remetente: x.remetente }), titulo: `Publicar ${site.titulo.toLowerCase()}`, motivo: a.resumo, dados: { conector: con, qa: a.id } }); }
@@ -455,7 +464,7 @@ export class Motor {
     const partes = [leads.length ? `${plural(val, 'empresa validada', 'empresas validadas')}${inc ? `, ${inc} com dados insuficientes` : ''}` : '', dec.length ? `${plural(dec.length, 'decisão espera', 'decisões esperam')} por você` : '', site ? 'site de demonstração pronto para ver' : ''].filter(Boolean);
     const resumo = partes.length ? `${partes.join('. ').replace(/^./, (x) => x.toUpperCase())}.` : c('Concluído').length ? `${plural(c('Concluído').length, 'etapa concluída', 'etapas concluídas')}.` : 'Projeto criado. O trabalho ainda não começou.';
     const bl = c('Bloqueado', 'Falhou')[0], q = c('Na fila', 'Pausado').length, dem = leads.find((x) => x.etapa === 'demonstracao' && !l.porChave(pid, `inventario:site-${x.id}`));
-    const prox = dec.length ? `Revisar: ${dec[0].titulo}` : dem ? `Decidir sobre a demonstração para ${dem.empresa}` : bl ? `Resolver com ${nomeDe(bl.agente_id)}: ${bl.motivo ?? bl.titulo}` : c('Executando').length ? `Acompanhar ${nomeDe(c('Executando')[0].agente_id)}: ${c('Executando')[0].titulo.toLowerCase()}` : q ? `Retomar a fila: ${plural(q, 'tarefa parada', 'tarefas paradas')}` : leads.some((x) => x.etapa === 'contatado') ? 'Registrar as respostas que chegarem' : 'Tudo em dia. Peça um ajuste ou comece outro projeto.';
+    const prox = dec.length ? `Revisar: ${dec[0].titulo}` : dem ? `Decidir sobre a demonstração para ${dem.empresa}` : bl ? `Resolver com ${nomeDe(bl.agente_id)}: ${bl.motivo ?? bl.titulo}` : c('Executando').length ? `Acompanhar ${nomeDe(c('Executando')[0].agente_id)}: ${c('Executando')[0].titulo.toLowerCase()}` : q ? (!p.fila_ativa ? `Retomar a fila: ${plural(q, 'tarefa parada', 'tarefas paradas')}` : this.temClaude() ? `Esperar ${plural(q, 'tarefa', 'tarefas')} na fila` : `Ligar o Claude Code ou usar a fila manual: ${plural(q, 'tarefa espera', 'tarefas esperam')}`) : leads.some((x) => x.etapa === 'contatado') ? 'Registrar as respostas que chegarem' : 'Tudo em dia. Peça um ajuste ou comece outro projeto.';
     if (resumo !== p.resumo || prox !== p.proximo_passo) l.mudaProjeto(pid, { resumo, proximo_passo: prox });
   }
   /** Frase do Diretor com números que vêm do banco. */

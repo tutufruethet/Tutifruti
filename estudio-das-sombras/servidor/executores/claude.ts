@@ -45,7 +45,7 @@ export class ExecutorClaude implements Executor {
 
   executar(l: Loja, t: Tarefa, passo: (resumo: string, dados?: any) => void): Promise<Resultado> {
     const cmd = this.lig.comando; if (!cmd || this.lig.atual.situacao !== 'conectado') throw new SemExecutor('O Claude Code não está conectado.');
-    const ped = montarPedido(l, t), sessao = randomUUID(), log = join(this.pasta, `${t.id}-${t.tentativas}.jsonl`), b = l.projeto(t.projeto_id).briefing, usado = l.consumo(t.projeto_id)?.usd ?? 0;
+    const ped = montarPedido(l, t, this.raiz), sessao = randomUUID(), log = join(this.pasta, `${t.id}-${t.tentativas}.jsonl`), b = l.projeto(t.projeto_id).briefing, usado = l.consumo(t.projeto_id)?.usd ?? 0;
     const resto = b.limites.max_usd ? Math.max(0.01, b.limites.max_usd - usado) : null, env = { ...process.env, ESTUDIO_SESSAO_FILHA: '1' }; delete (env as any).CLAUDECODE;
     if (!this.lig.atual.recursos.esquema) ped.texto += `\n\nResponda só com um JSON válido neste esquema:\n${JSON.stringify(ped.esquema)}`;
     return new Promise((ok, erro) => {

@@ -2,7 +2,9 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { Estudio } from '../servidor/estudio.ts';
 import { chaveNicho } from '../compartilhado/abordagem.ts';
 import { montarPedido } from '../servidor/executores/pedido.ts';
-import { abrir, briefing } from './auxiliares/ajuda.ts';
+import { abrir, briefing, pasta } from './auxiliares/ajuda.ts';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 let s: Estudio; beforeEach(async () => { process.env.ESTUDIO_CLAUDE_BIN = '/nao/existe'; s = await abrir(); }); afterEach(() => { s.fechar(); delete process.env.ESTUDIO_CLAUDE_BIN; });
 const pedidoDoPerfil = (pid: string) => montarPedido(s.real.l, s.real.l.porChave(pid, 'perfil:geral')!).texto;
@@ -22,5 +24,13 @@ describe('preferências salvas', () => {
   });
   it('nicho livre usa a mesma chave para salvar e para ler', () => {
     const l = s.real.l, b = briefing({ nicho: 'Lojas de aquário', nicho_id: null }), k = chaveNicho(b); expect(k).toBe(chaveNicho({ nicho: '  lojas de AQUARIO ' })); l.salvaPadrao(k, 'whatsapp', { id: 'propria', nome: 'A minha', texto: 'Oi! Aqui é [nome].' }); expect(l.padrao(chaveNicho(b), 'whatsapp')?.nome).toBe('A minha'); expect(chaveNicho({ nicho: 'Pizzarias' })).toBe('pizzarias');
+  });
+});
+
+describe('notas de design do projeto', () => {
+  it('acompanham só os pedidos de site, como guia, e a marca do cliente vem antes', async () => {
+    const raiz = pasta(), dir = join(raiz, 'estudo', 'regras'); mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, 'cor-e-paleta.md'), '---\ntitle: Cor\n---\n\n# Cor\n\nTrês neutros e um acento.\n\nRelated: [x](y.md)\n'); writeFileSync(join(dir, 'movimento.md'), 'Um easing só.');
+    const p = s.real.m.criar('Site', briefing({ objetivo: 'site', site: { cliente: 'Ateliê', objetivo_pagina: '', materiais: 'Verde', contato: '' } })), t = (tipo: string) => ({ ...s.real.l.tarefas(p.id)[0], tipo, escopo: 'geral', agente_id: 'S06', entrada: {} }) as any, texto = (tipo: string, r?: string) => montarPedido(s.real.l, t(tipo), r).texto;
+    expect(texto('visual', raiz)).toMatch(/Três neutros e um acento/); expect(texto('visual', raiz)).not.toMatch(/Related|title: Cor|Um easing só/); expect(texto('visual', raiz)).toMatch(/A marca do cliente e os limites técnicos desta tarefa vêm antes/); expect(texto('animacao', raiz)).toMatch(/Um easing só/); expect(texto('textos', raiz)).not.toMatch(/notas_de_design/); expect(texto('visual', pasta())).not.toMatch(/notas_de_design/); expect(texto('visual')).not.toMatch(/notas_de_design/);
   });
 });

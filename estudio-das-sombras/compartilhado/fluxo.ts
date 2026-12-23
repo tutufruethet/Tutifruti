@@ -32,7 +32,8 @@ export const ETAPAS: Etapa[] = [
   E('textos', 'S04', 'Escrever os textos', 'site', ['estrutura'], 'humanizacao'),
   E('humanizacao', 'S05', 'Humanizar os textos', 'site', ['textos']),
   E('visual', 'S06', 'Criar o visual', 'site', ['estrutura'], 'marca'),
-  E('codigo', 'S07', 'Construir a página', 'site', ['humanizacao', 'visual'], 'qa'),
+  E('acabamento', 'S06', 'Ajustar o visual ao texto final', 'site', ['visual', 'humanizacao'], 'marca'),
+  E('codigo', 'S07', 'Construir a página', 'site', ['acabamento'], 'qa'),
   E('animacao', 'S08', 'Dar movimento', 'site', ['codigo'], 'qa'),
   E('marca', 'S09', 'Conferir a marca', 'site', ['animacao']),
   E('qa', 'S10', 'Testar a página', 'site', ['marca']),
@@ -57,6 +58,6 @@ export const porCodigo = (e: Etapa, temLista = false) => POR_ID[e.agente].execut
 export const AFETADAS: Record<string, string[]> = {
   mensagem: ['tom', 'conformidade', 'aprovacao'], personalizacao: ['tom', 'conformidade', 'aprovacao'], tom: ['conformidade', 'aprovacao'],
   objecao: ['tom', 'conformidade', 'aprovacao'], roteiro: ['tom', 'conformidade', 'aprovacao'],
-  textos: ['humanizacao', 'codigo', 'animacao', 'marca', 'qa'], humanizacao: ['codigo', 'animacao', 'marca', 'qa'], visual: ['codigo', 'animacao', 'marca', 'qa'],
-  estrutura: ['textos', 'humanizacao', 'visual', 'codigo', 'animacao', 'marca', 'qa'], codigo: ['animacao', 'marca', 'qa'], animacao: ['marca', 'qa'], marca: ['qa'],
+  textos: ['humanizacao', 'acabamento', 'codigo', 'animacao', 'marca', 'qa'], humanizacao: ['acabamento', 'codigo', 'animacao', 'marca', 'qa'], visual: ['acabamento', 'codigo', 'animacao', 'marca', 'qa'], acabamento: ['codigo', 'animacao', 'marca', 'qa'],
+  estrutura: ['textos', 'humanizacao', 'acabamento', 'codigo', 'animacao', 'marca', 'qa'], codigo: ['animacao', 'marca', 'qa'], animacao: ['marca', 'qa'], marca: ['qa'],
 };

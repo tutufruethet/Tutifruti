@@ -35,7 +35,7 @@ Abordagem:  Gael → Bia → Noa → Tom → Otto → Jade → você
             resposta → Gui → Eva (objeção) ou Liz (demonstração) → Tom → Otto → Jade → você
             envio confirmado → Sol
 Site:       Léo → Mila → Cris ┐
-                └→ Íris ──────┴→ Ben → Zoe → Alex → Val → você
+                └→ Íris ──────┴→ Íris (texto final) → Ben → Zoe → Alex → Val → você
 ```
 
 Nove etapas são código local e custam zero chamadas: inventário, plano, nota, segmentos, CRM, relatório, conformidade, aprovação e testes do site.

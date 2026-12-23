@@ -13,7 +13,7 @@ import { Interrompida, type Executor, type Resultado } from './executores/claude
 
 const hoje = () => new Date().toISOString().slice(0, 10);
 /** Duração de cada etapa em ms, fixa. Serve para dar tempo de acompanhar, não simula progresso. */
-const TEMPO: Record<string, number> = { inventario: 1900, plano: 1900, candidatos: 1700, verificacao: 3000, dores: 2400, rota: 2100, nota: 1700, segmentos: 1200, crm: 1200, resumo: 1300, estrategia: 1900, mensagem: 2800, personalizacao: 2200, tom: 1900, conformidade: 1600, aprovacao: 1100, classificacao: 1700, roteiro: 2100, objecao: 2000, followup: 1500, estrutura: 1900, textos: 2600, humanizacao: 2300, visual: 2300, codigo: 3400, animacao: 2200, marca: 1700, qa: 1700, pergunta: 900, diretor: 700 };
+const TEMPO: Record<string, number> = { inventario: 1900, plano: 1900, candidatos: 1700, verificacao: 3000, dores: 2400, rota: 2100, nota: 1700, segmentos: 1200, crm: 1200, resumo: 1300, estrategia: 1900, mensagem: 2800, personalizacao: 2200, tom: 1900, conformidade: 1600, aprovacao: 1100, classificacao: 1700, roteiro: 2100, objecao: 2000, followup: 1500, estrutura: 1900, textos: 2600, humanizacao: 2300, visual: 2300, acabamento: 1500, codigo: 3400, animacao: 2200, marca: 1700, qa: 1700, pergunta: 900, diretor: 700 };
 const PASSOS: Record<string, string[]> = { verificacao: ['Abriu a página fictícia de Forno da Várzea', 'Comparou nome, canal e bairro'], dores: ['Olhou os destaques do perfil fictício'], rota: ['Procurou o canal divulgado pela empresa'], mensagem: ['Leu o tom e a estratégia'], codigo: ['Montou a página', 'Ligou os sabores ao pedido'] };
 
 export class ExecutorDemo implements Executor {
@@ -60,7 +60,8 @@ function resposta(l: Loja, t: Tarefa): Envelope {
     case 'estrutura': return ok('Quatro seções, cada uma responde a uma dúvida de quem vai pedir.', SITE.estrutura, '', 'Mila e Íris');
     case 'textos': return ok('Escrevi os textos das quatro seções.', SITE.textos, 'Preço, horário e taxa são do cliente.', 'Cris');
     case 'humanizacao': return ok('Troquei duas frases que serviam para qualquer pizzaria.', SITE.humanizacao, 'Confirmar preço, horário e taxa.', 'Forno da Várzea');
-    case 'visual': return ok('Visual de caixa de pizza impressa, com faixa de cobogó.', SITE.visual, '', 'Ben');
+    case 'visual': return ok('Visual de caixa de pizza impressa, com faixa de cobogó.', SITE.visual, 'Conferir com o texto final.', 'Cris');
+    case 'acabamento': return ok('Com o texto final, o botão de sabor passou a ter duas linhas: nome e preço.', { ...SITE.visual, componentes: SITE.visual.componentes.map((x: string) => (x === 'Lista de sabores' ? 'Lista de sabores, com nome e preço em duas linhas' : x)) }, '', 'Ben');
     case 'codigo': {
       const ant = l.ultimo(p.id, `site:${t.escopo}`), arq = (ant?.conteudo.arquivos as { caminho: string; conteudo: string }[] | undefined) ?? [{ caminho: 'index.html', conteudo: html }, { caminho: 'estilo.css', conteudo: css }, { caminho: 'script.js', conteudo: js }];
       if (!aj) return ok('A página está de pé: montagem, cardápio e resumo do pedido.', { arquivos: arq, pendencias: PENDENCIAS }, 'Confirmar os dados do cliente.', 'Zoe');

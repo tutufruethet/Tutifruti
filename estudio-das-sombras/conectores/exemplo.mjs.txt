@@ -1,0 +1,22 @@
+// Modelo de conector. Copie para "meu-email.mjs", complete e reabra o estúdio.
+const naoSaiu = (motivo) => Object.assign(new Error(motivo), { nao_enviado: true });
+
+export default {
+  id: 'meu-email',
+  nome: 'Meu e-mail',
+  tipo: 'mensagem',
+  canais: ['email'],
+
+  async entregar({ chave, destino, remetente, texto }) {
+    const token = process.env.MEU_EMAIL_TOKEN;
+    if (!token) throw naoSaiu('Falta a variável de ambiente MEU_EMAIL_TOKEN.');
+
+    // Aqui entra a chamada ao seu provedor, com { chave, destino, remetente, texto }.
+    // Mande a chave como identificador único, se o provedor aceitar.
+    // const resposta = await fetch('https://api.seu-provedor.example/envios', { ... });
+    // if (!resposta.ok) throw naoSaiu(`O provedor recusou (${resposta.status}).`);
+    // return { id: (await resposta.json()).id };
+
+    throw naoSaiu('Este conector ainda é só um modelo.');
+  },
+};

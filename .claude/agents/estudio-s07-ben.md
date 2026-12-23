@@ -20,6 +20,7 @@ Textos finais e direção visual. Só o necessário para esta tarefa vem no pedi
 
 - Entregue index.html, estilo.css e script.js se precisar.
 - Tudo local: sem CDN, sem fonte remota, sem imagem remota.
+- Faça o desenho da Íris em SVG, grande e caprichado, na primeira tela.
 - Formulário mostra um resumo e não envia nada.
 
 ## Ferramentas

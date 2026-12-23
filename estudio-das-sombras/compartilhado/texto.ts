@@ -2,6 +2,7 @@ export const semAcento = (s: string) => s.normalize('NFD').replace(/[\u0300-\u03
 export const chaveTexto = (s: string) => semAcento(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 export const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
 const NUM = ['Nenhuma', 'Uma', 'Duas', 'Três', 'Quatro', 'Cinco', 'Seis', 'Sete', 'Oito', 'Nove', 'Dez'];
+export const emLista = (l: string[]) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} e ${l.at(-1)}`);
 export const porExtenso = (n: number) => NUM[n] ?? String(n);
 export const lista = (xs: string[]) => (xs.length < 2 ? (xs[0] ?? '') : `${xs.slice(0, -1).join(', ')} e ${xs[xs.length - 1]}`);
 

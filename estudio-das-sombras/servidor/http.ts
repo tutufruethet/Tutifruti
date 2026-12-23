@@ -64,7 +64,7 @@ export class Porta {
   private async atende(q: IncomingMessage, r: ServerResponse) {
     const host = q.headers.host ?? '', bons = [`127.0.0.1:${this.porta}`, `localhost:${this.porta}`];
     if (!bons.includes(host)) throw new Recusa('Endereço não permitido.', 403);
-    const u = new URL(q.url ?? '/', `http://${host}`), m = q.method ?? 'GET', p = decodeURIComponent(u.pathname);
+    let u: URL, p: string; try { u = new URL(q.url ?? '/', `http://${host}`); p = decodeURIComponent(u.pathname); } catch { throw new Recusa('Endereço malformado.', 400); } const m = q.method ?? 'GET';
     if (p === '/api/saude') return this.json(r, 200, { ok: true, nome: NOME, versao: this.versao, abas: this.assinantes.size });
     if (p.startsWith('/previa/')) return this.previa(p, u, r, host);
     if (p.startsWith('/demo/fontes/')) { const f = FONTES[p.slice(13)]; if (!f) throw new Recusa('Fonte não encontrada.', 404); r.writeHead(200, { 'content-type': TIPOS['.html'], 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; sandbox", 'cache-control': 'no-store' }); return void r.end(f); }
@@ -151,8 +151,8 @@ export class Porta {
       case 'POST tarefas/pausar': return co.pausar(id);
       case 'POST tarefas/retomar': { const t = mo.retomarTarefa(id); if (!l.projeto(t.projeto_id).fila_ativa) co.ativarFila(t.projeto_id); return t; }
       case 'POST tarefas/cancelar': return mo.cancelar(id);
-      case 'GET tarefas/pedido': return exportarPedido(l, l.tarefa(id));
-      case 'POST tarefas/assumir': { const t = l.vai(id, 'Executando', { resumo: 'O Diretor assumiu a tarefa dentro do Claude Code.', dados: { manual: true } }); this.assumidas.set(t.id, POR_ID[t.agente_id]?.tecnico ?? ''); return exportarPedido(l, t); }
+      case 'GET tarefas/pedido': return exportarPedido(l, l.tarefa(id), this.s.o.raiz);
+      case 'POST tarefas/assumir': { const t = l.vai(id, 'Executando', { resumo: 'O Diretor assumiu a tarefa dentro do Claude Code.', dados: { manual: true } }); this.assumidas.set(t.id, POR_ID[t.agente_id]?.tecnico ?? ''); return exportarPedido(l, t, this.s.o.raiz); }
       case 'POST tarefas/resultado': { const t = l.tarefa(id), y = d?.resposta ?? d; if (d?.tarefa_id && d.tarefa_id !== id) throw new Recusa('Este resultado é de outra tarefa.', 400); if (t.estado === 'Na fila') l.vai(id, 'Executando', { resumo: 'Resultado manual recebido. Conferindo.', dados: { manual: true } }); this.assumidas.delete(id); const f = mo.registrar(id, y); if (f.estado === 'Na fila' || f.estado === 'Falhou') throw new Recusa(`O resultado não passou na conferência. ${((f.entrada as any).problemas ?? [f.motivo]).slice(0, 4).join(' ')}`, 422); return { estado: f.estado, artefato_id: f.artefato_id }; }
       case 'GET decisoes': { const y = l.decisao(id); return { ...y, artefato: y.artefato_id ? l.artefato(y.artefato_id) : null, serie_completa: y.serie ? l.serie(y.projeto_id, y.serie) : [], lead: y.lead_id ? l.lead(y.lead_id) : null, conformidade: y.serie ? (l.ultimo(y.projeto_id, y.serie.replace(/^msg:/, 'conformidade:'))?.conteudo ?? null) : null }; }
       case 'POST decisoes/aprovar': { soTela(); const y = mo.aprovar(id, { versao: Number(d.versao), hash: String(d.hash), canal: String(d.canal), destino: String(d.destino) }); if (l.modo === 'demo') co.ativarFila(y.decisao.projeto_id); return { estado: y.decisao.estado, repetida: y.repetida }; }

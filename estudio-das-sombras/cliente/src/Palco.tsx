@@ -16,12 +16,12 @@ const OBJETOS: Record<string, { nome: string; faz: () => Painel }> = {
 // ---------- mesas ----------
 const Mesa = memo(function Mesa({ id, e, sel, foco, acende }: { id: string; e: EstadoAgente; sel: boolean; foco: boolean; acende: boolean }) {
   const a = POR_ID[id], m = MESA[id], v = VISTA[e.estado], q = e.estado === 'Executando' || e.estado === 'Pausa solicitada' ? 'digita' : e.estado === 'Em revisão' ? 'revisa' : e.estado === 'Aguardando aprovação' ? 'pasta' : 'parado';
-  const forte = ['Executando', 'Aguardando aprovação', 'Bloqueado', 'Falhou', 'Pausa solicitada'].includes(e.estado);
+  const forte = ['Executando', 'Aguardando aprovação', 'Bloqueado', 'Falhou', 'Pausa solicitada'].includes(e.estado), sobe = m.fila ? 0.44 : 0.69; // atrás há parede livre: a etiqueta fica acima do chapéu
   return <div className={`mesa ${q} ${sel ? 'sel' : ''} ${acende ? 'chegou' : ''}`} style={{ left: m.x * U, top: m.y * U, width: Q.l * U, height: Q.a * U, zIndex: m.fila ? (forte ? 45 : 20) : 10, '--ritmo': `${3.4 + ((a.mesa * 37) % 29) / 10}s` } as React.CSSProperties}>
     <div className="boneco" style={{ backgroundImage: `url(/arte/mesa-${id}.webp)` }} />
     <button type="button" className="alvo" data-mesa={id} tabIndex={foco ? 0 : -1} aria-pressed={sel} aria-label={`${a.nome}, ${a.cargo}. ${e.estado}${e.tarefa && e.estado !== 'Disponível' ? `: ${e.tarefa}` : ''}`} onClick={() => seleciona(id, false)} />
     <span className="placa" style={{ left: (Q.l / 2) * U, top: (m.tampo - m.y + 0.004) * U }}><i>{a.nome}</i></span>
-    {e.estado !== 'Disponível' && e.estado !== 'Cancelado' && <span className={`balao-estado ${v.tom} ${forte ? 'forte' : 'leve'}`} style={{ left: (Q.l / 2) * U, top: (forte && m.fila ? m.tampo - m.y + 0.28 : m.cabeca - m.y - (forte ? 0.58 : 0.44)) * U, '--dx': `${-0.44 * U}px`, '--dy': `${(m.tampo - m.cabeca + (forte ? 0.58 : 0.44)) * U}px` } as React.CSSProperties}><i><Icone n={v.icone} t={13} /><b>{q === 'digita' ? `${a.nome}, ${v.curto.toLowerCase()}` : v.curto}</b></i></span>}
+    {e.estado !== 'Disponível' && e.estado !== 'Cancelado' && <span className={`balao-estado ${v.tom} ${forte ? 'forte' : 'leve'}`} style={{ left: (Q.l / 2) * U, top: (forte && m.fila ? m.tampo - m.y + 0.28 : m.cabeca - m.y - sobe) * U, '--dx': `${-0.44 * U}px`, '--dy': `${(m.tampo - m.cabeca + sobe) * U}px` } as React.CSSProperties}><i><Icone n={v.icone} t={13} /><b>{q === 'digita' ? `${a.nome}, ${v.curto.toLowerCase()}` : v.curto}</b></i></span>}
   </div>;
 });
 

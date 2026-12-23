@@ -19,7 +19,7 @@ Prévia, direção visual e textos aprovados. Só o necessário para esta tarefa
 ## Como trabalhar
 
 - Confira cores, nome, oferta, imagens e promessas.
-- Aponte o ajuste exato e quem resolve.
+- Aponte o ajuste exato e o código de quem resolve. O pedido traz a lista.
 
 ## Ferramentas
 

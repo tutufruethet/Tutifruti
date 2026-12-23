@@ -65,6 +65,8 @@ export class Loja {
     this.evento({ tipo: 'tarefa', projeto_id: t.projeto_id, tarefa_id: nova.id, agente_id: t.agente_id, estado: 'Na fila', execucao_id: t.execucao_id, resumo: t.resumo ?? `${t.titulo}: entrou na fila de ${nomeDe(t.agente_id)}.`, dados: { titulo: t.titulo, de: t.de ?? null } });
     return nova;
   }
+  /** Código da execução: a tarefa mais a tentativa. É o mesmo nome do registro em `dados/execucoes`. */
+  private execucao(t: Tarefa) { return t.tentativas ? `exec-${t.id.replace(/^tar-/, '')}-${t.tentativas}` : t.execucao_id; }
   /** Muda o estado de forma atômica. Se outra parte já mudou, recusa. */
   vai(id: string, para: EstadoTarefa, m: { motivo?: string | null; resumo?: string; relato?: any; artefato_id?: string | null; versao?: number | null; proximo?: string | null; consumo?: any; dados?: any } = {}): Tarefa {
     const t = this.tarefa(id);
@@ -74,12 +76,12 @@ export class Loja {
     const n = this.b.roda(`UPDATE tarefas SET estado = ?, motivo = ?, atualizada_em = ?, iniciada_em = CASE WHEN ? = 'Executando' THEN ? ELSE iniciada_em END, tentativas = tentativas + CASE WHEN ? = 'Executando' THEN 1 ELSE 0 END, concluida_em = CASE WHEN ? THEN ? ELSE NULL END, relato = COALESCE(?, relato), artefato_id = COALESCE(?, artefato_id), proximo_agente_id = COALESCE(?, proximo_agente_id), consumo = COALESCE(?, consumo) WHERE id = ? AND estado = ?`,
       para, m.motivo ?? null, h, para, h, para, fim, h, m.relato ?? null, m.artefato_id ?? null, m.proximo ?? null, m.consumo ?? null, id, t.estado);
     if (!n) throw new Recusa('Esta tarefa já mudou de estado.');
-    this.evento({ tipo: 'estado', projeto_id: t.projeto_id, tarefa_id: id, agente_id: t.agente_id, execucao_id: t.execucao_id, estado: para, versao: m.versao ?? null, artefato_id: m.artefato_id ?? t.artefato_id, proximo_agente_id: m.proximo ?? t.proximo_agente_id, resumo: m.resumo ?? m.motivo ?? `${nomeDe(t.agente_id)}: ${para.toLowerCase()}.`, dados: { titulo: t.titulo, de: t.estado, ...(m.dados ?? {}) } });
+    this.evento({ tipo: 'estado', projeto_id: t.projeto_id, tarefa_id: id, agente_id: t.agente_id, execucao_id: this.execucao(this.tarefa(id)), estado: para, versao: m.versao ?? null, artefato_id: m.artefato_id ?? t.artefato_id, proximo_agente_id: m.proximo ?? t.proximo_agente_id, resumo: m.resumo ?? m.motivo ?? `${nomeDe(t.agente_id)}: ${para.toLowerCase()}.`, dados: { titulo: t.titulo, de: t.estado, ...(m.dados ?? {}) } });
     return this.tarefa(id);
   }
   anota(t: Tarefa, resumo: string, dados: any = {}) {
     this.b.roda('UPDATE tarefas SET atualizada_em = ? WHERE id = ?', agora(), t.id);
-    return this.evento({ tipo: 'progresso', projeto_id: t.projeto_id, tarefa_id: t.id, agente_id: t.agente_id, execucao_id: t.execucao_id, estado: 'Executando', resumo, dados });
+    return this.evento({ tipo: 'progresso', projeto_id: t.projeto_id, tarefa_id: t.id, agente_id: t.agente_id, execucao_id: this.execucao(this.tarefa(t.id)), estado: 'Executando', resumo, dados });
   }
 
   // ---------- artefatos ----------

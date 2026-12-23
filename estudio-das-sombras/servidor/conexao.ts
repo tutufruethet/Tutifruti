@@ -5,17 +5,16 @@ import { delimiter, dirname, join, resolve } from 'node:path';
 import type { Conexao } from '../compartilhado/tipos.ts';
 
 export type Comando = string[];
-const win = process.platform === 'win32';
 
 /** Acha o Claude Code sem usar shell. No Windows, resolve o atalho .cmd do npm para o programa de verdade. */
-export function acharClaude(env = process.env): Comando | null {
+export function acharClaude(env = process.env, so: string = process.platform): Comando | null {
   if (env.ESTUDIO_CLAUDE_BIN) { try { const v = JSON.parse(env.ESTUDIO_CLAUDE_BIN); if (Array.isArray(v)) return v.map(String); } catch { /* não é JSON: trata como caminho */ } return existsSync(env.ESTUDIO_CLAUDE_BIN) ? [env.ESTUDIO_CLAUDE_BIN] : null; }
   const casa = homedir(), dirs = [...(env.PATH ?? env.Path ?? '').split(delimiter), join(casa, '.local', 'bin'), join(casa, '.claude', 'local'), env.APPDATA ? join(env.APPDATA, 'npm') : '', '/usr/local/bin', '/opt/homebrew/bin'].filter(Boolean);
-  for (const d of dirs) for (const n of win ? ['claude.exe', 'claude.cmd'] : ['claude']) {
+  for (const d of dirs) for (const n of so === 'win32' ? ['claude.exe', 'claude.cmd'] : ['claude']) {
     const f = join(d, n); try { if (!existsSync(f) || !statSync(f).isFile()) continue; } catch { continue; }
     if (!n.endsWith('.cmd')) return [f];
-    const alvo = readFileSync(f, 'utf8').match(/"%(?:~dp0|dp0%)\\?([^"]+?\.(?:js|mjs|cjs|exe))"/i)?.[1];
-    if (alvo) { const c = resolve(dirname(f), alvo.replace(/^\\/, '')); if (existsSync(c)) return c.endsWith('.exe') ? [c] : [process.execPath, c]; }
+    // O atalho cita o node.exe antes do programa: vale o primeiro alvo que não é o Node e que existe.
+    for (const m of readFileSync(f, 'utf8').matchAll(/"%(?:~dp0|dp0%)\\?([^"]+?\.(?:js|mjs|cjs|exe))"/gi)) { const r = m[1].replace(/\\/g, '/').replace(/^\/+/, ''); if (/(^|\/)node\.exe$/i.test(r)) continue; const c = resolve(dirname(f), r); if (existsSync(c)) return /\.exe$/i.test(c) ? [c] : [process.execPath, c]; }
   }
   return null;
 }

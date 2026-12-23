@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Artefato, Comentario, Lead } from '../../compartilhado/tipos';
 import { POR_ID } from '../../compartilhado/catalogo';
+import { ETAPA, ETAPAS } from '../../compartilhado/fluxo';
 import { ROTULO_ETAPA, ROTULO_SITE } from '../../compartilhado/leads';
 import { diaHora, dia } from '../../compartilhado/texto';
-import { abre, avisa, lado, seleciona, type Foto } from './estado';
+import { abre, avisa, lado, seleciona, troca, type Foto } from './estado';
 import { pega } from './api';
 import { Botao, copia, Diferenca, Folha, Icone, Link, quem, Retrato, Vazio } from './comum';
 import { PedirAjuste } from './Ficha';
@@ -64,11 +65,19 @@ function Corpo({ a, foto, largura, setLargura, ant }: { a: Completo; foto: Foto;
     case 'followup': return <><p className="abre">Daqui a {c.dias} dias</p><PreviaCanal canal={foto.projeto.briefing.canal} texto={c.texto} para={lead?.empresa} /><p className="nota-lateral"><strong>Novidade:</strong> {c.novidade}. {c.condicao_parada}</p></>;
     case 'estrutura': return <><p className="abre">Ação principal: {c.acao_principal}</p><ol className="esqueleto">{c.secoes.map((x: any) => <li key={x.id}><strong>{x.titulo}</strong><span>{x.duvida}</span><small>{x.conteudo}</small></li>)}</ol></>;
     case 'textos': case 'humanizacao': return <>{!!c.trocas?.length && <section><h3>Antes e depois</h3><Trocas xs={c.trocas} /></section>}<ul className="cartas">{c.secoes.map((x: any) => <li key={x.id}><strong>{x.titulo}</strong><span>{x.texto}</span>{x.botao && <small>Botão: {x.botao}</small>}</li>)}</ul>{!!(c.confirmar ?? c.pendencias)?.length && <section><h3>Para confirmar com o cliente</h3><ul className="simples">{(c.confirmar ?? c.pendencias).map((x: string) => <li key={x}>{x}</li>)}</ul></section>}</>;
-    case 'visual': return <><ul className="amostras">{c.cores.map((x: any) => <li key={x.hex}><i style={{ background: x.hex }} /><strong>{x.nome}</strong><small>{x.hex}<br />{x.uso}</small></li>)}</ul><p className="abre">{c.elemento_marcante}</p><p className="nota-lateral"><strong>Títulos:</strong> {c.tipografia.titulos}. <strong>Textos:</strong> {c.tipografia.textos}.</p><section><h3>Componentes e estados</h3><ul className="simples">{[...c.componentes, ...c.estados].map((x: string) => <li key={x}>{x}</li>)}</ul></section></>;
+    case 'visual': case 'acabamento': return <><ul className="amostras">{c.cores.map((x: any) => <li key={x.hex}><i style={{ background: x.hex }} /><strong>{x.nome}</strong><small>{x.hex}<br />{x.uso}</small></li>)}</ul><p className="abre">{c.elemento_marcante}</p>{c.desenho && <p className="nota-lateral"><strong>Desenho que abre a página:</strong> {c.desenho}</p>}<p className="nota-lateral"><strong>Títulos:</strong> {c.tipografia.titulos}. <strong>Textos:</strong> {c.tipografia.textos}.</p><section><h3>Componentes e estados</h3><ul className="simples">{[...c.componentes, ...c.estados].map((x: string) => <li key={x}>{x}</li>)}</ul></section></>;
     case 'marca': return <><p className="abre">{c.aceite ? 'Aceite interno de marca' : 'Precisa de ajuste'}</p><Itens itens={c.itens.map((i: any) => ({ ok: i.ok, nome: i.criterio, detalhe: i.ajuste, quem: i.responsavel }))} /></>;
     case 'qa': return <><p className="abre">{a.resumo}</p><Itens itens={c.verificacoes.map((v: any) => ({ ok: v.ok, nome: v.nome, detalhe: v.detalhe, quem: v.ok ? '' : v.responsavel }))} />{!c.navegador && <p className="nota-lateral">O teste no navegador roda sozinho enquanto o escritório está aberto.</p>}</>;
   }
   return <pre className="solto">{JSON.stringify(c, null, 2)}</pre>;
+}
+
+/** Quem participou deste trabalho, na ordem. O dono da entrega aberta fica aceso. */
+function Faixa({ foto, a }: { foto: Foto; a: Completo }) {
+  const t = foto.tarefas.find((x) => x.id === a.tarefa_id), grupo = t && ETAPA[t.tipo]?.grupo, r = useRef<HTMLLIElement>(null); useEffect(() => { r.current?.scrollIntoView({ block: 'nearest', inline: 'center' }); }, [a.id]);
+  if (!t || !grupo || grupo === 'base') return null; const irmas = foto.tarefas.filter((x) => { const g = ETAPA[x.tipo]?.grupo; return x.estado !== 'Cancelado' && (grupo === 'leads' ? g === 'leads' : grupo === 'site' ? g === 'site' && x.escopo === t.escopo : x.tipo === 'estrategia' || ((g === 'abordagem' || g === 'resposta') && x.escopo === t.escopo)); });
+  const passos: typeof irmas = []; for (const e of ETAPAS) { const x = irmas.filter((y) => y.tipo === e.tipo).at(-1), u = passos.at(-1); if (!x) continue; if (u?.agente_id !== x.agente_id) passos.push(x); else if (u.id !== t.id) passos[passos.length - 1] = x; } // quem trabalha duas vezes seguidas aparece uma vez
+  return passos.length < 2 ? null : <ol className="faixa" aria-label="Quem participou, na ordem">{passos.map((x) => { const feito = !!x.artefato_id, dono = x.agente_id === a.agente_id; return <li key={x.id} ref={dono ? r : undefined} className={`${feito ? 'feito' : ''}${dono ? ' dono' : ''}`}><button type="button" disabled={!feito} aria-current={dono ? 'step' : undefined} title={`${quem(x.agente_id)}: ${x.titulo.toLowerCase()}`} aria-label={`${quem(x.agente_id)}: ${x.titulo.toLowerCase()}. ${feito ? 'Abrir a entrega' : x.estado}`} onClick={() => troca({ tipo: 'entrega', id: x.artefato_id! })}><Retrato id={x.agente_id} t={38} /></button></li>; })}</ol>;
 }
 
 export function Entrega({ foto, id, serie, largura: l0 }: { foto: Foto; id?: string; serie?: string; largura?: 'celular' | 'desktop' }) {
@@ -80,7 +89,7 @@ export function Entrega({ foto, id, serie, largura: l0 }: { foto: Foto; id?: str
   if (!a) return <Folha titulo="Abrindo a entrega"><div className="espera" /></Folha>;
   const i = a.serie_completa.findIndex((x) => x.id === a.id), ant = i > 0 ? a.serie_completa[i - 1] : null, ag = POR_ID[a.agente_id], ajustavel = (ag?.executor === 'claude' || a.agente_id === 'voce') && a.tipo !== 'antigo' && a.tipo !== 'classificacao' && a.tipo !== 'followup', site = Array.isArray(a.conteudo?.arquivos);
   return <Folha largo titulo={a.titulo} retrato={a.agente_id === 'voce' ? undefined : a.agente_id} sub={<>{a.agente_id === 'voce' ? 'Editada por você' : <button type="button" className="texto" onClick={() => seleciona(a.agente_id)}>{quem(a.agente_id)}</button>}, {diaHora(a.criado_em)}{a.simulado ? '. Conteúdo fictício' : ''}</>}
-    rodape={<>{ajustavel && <Botao jeito={ajusta ? 'linha' : 'forte'} icone="lapis" aria-expanded={ajusta} onClick={() => setAjusta(!ajusta)}>Pedir ajuste</Botao>}{typeof a.conteudo?.texto === 'string' && <Botao icone="copia" onClick={async () => avisa(await copia(a.conteudo.texto) ? 'Texto copiado. Copiar não registra envio.' : 'Não consegui copiar. Selecione o texto.')}>Copiar texto</Botao>}{site && <a className="botao linha" href={`/api/${lado()}/artefatos/${a.id}/zip`} download><Icone n="baixa" /><span>Baixar ZIP</span></a>}</>}>
+    rodape={<>{ajustavel && <Botao jeito={ajusta ? 'linha' : 'forte'} icone="lapis" aria-expanded={ajusta} onClick={() => setAjusta(!ajusta)}>Pedir ajuste</Botao>}{typeof a.conteudo?.texto === 'string' && <Botao icone="copia" onClick={async () => avisa(await copia(a.conteudo.texto) ? 'Texto copiado. Copiar não registra envio.' : 'Não consegui copiar. Selecione o texto.')}>Copiar texto</Botao>}{site && <a className="botao linha" href={`/api/${lado()}/artefatos/${a.id}/zip`} download><Icone n="baixa" /><span>Baixar ZIP</span></a>}<Faixa foto={foto} a={a} /></>}>
     {a.serie_completa.length > 1 && <div className="versoes" role="group" aria-label="Versões">{a.serie_completa.map((x) => <button key={x.id} type="button" aria-pressed={x.id === a.id} onClick={() => setV(x.id)}><b>{x.versao}</b><span>{quem(x.agente_id)}</span></button>)}</div>}
     {ajusta && <PedirAjuste artefato={a.id} nome={ag?.nome ?? 'a equipe'} aoPedir={() => setAjusta(false)} />}
     <Corpo a={a} foto={foto} largura={largura} setLargura={setLargura} ant={ant} />

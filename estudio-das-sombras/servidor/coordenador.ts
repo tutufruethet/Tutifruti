@@ -1,7 +1,7 @@
 /** Um coordenador por projeto consome a fila. Não tem acesso ao serviço de entrega. */
 import type { Tarefa } from '../compartilhado/tipos.ts';
 import { nomeDe } from '../compartilhado/catalogo.ts';
-import { plural } from '../compartilhado/texto.ts';
+import { emLista, plural } from '../compartilhado/texto.ts';
 import { agora, novoId, Recusa, type Loja } from './loja.ts';
 import type { Motor } from './motor.ts';
 import { executarCodigo, type Ambiente } from './executores/codigo.ts';
@@ -81,10 +81,19 @@ export class Coordenador {
     const r = this.l.vai(id, 'Pausa solicitada', { motivo: 'Esperando um ponto seguro para parar.', resumo: `Pedi para ${nomeDe(t.agente_id)} parar.` }); this.ex.interromper(id); return r;
   }
   ativarFila(pid: string) {
+    if (this.l.projeto(pid).motivo_fila?.startsWith('O aplicativo foi fechado')) this.reavaliar(pid);
     for (const t of this.l.tarefas(pid)) if (t.estado === 'Pausado' && t.motivo?.startsWith('Interrompida')) this.l.vai(t.id, 'Na fila', { resumo: `${nomeDe(t.agente_id)} voltou para a fila.` });
-    this.l.mudaProjeto(pid, { fila_ativa: true, motivo_fila: null }); this.l.evento({ tipo: 'fila', projeto_id: pid, resumo: 'A fila está andando.', dados: { ativa: true } }); this.acordar();
+    this.l.mudaProjeto(pid, { fila_ativa: true, motivo_fila: null }); this.m.retomada(pid); this.l.evento({ tipo: 'fila', projeto_id: pid, resumo: 'A fila está andando.', dados: { ativa: true } }); this.acordar();
   }
-  pausarFila(pid: string, motivo = 'Você pausou a fila.') { this.l.mudaProjeto(pid, { fila_ativa: false, motivo_fila: motivo }); this.l.evento({ tipo: 'fila', projeto_id: pid, resumo: motivo, dados: { ativa: false } }); }
+  /** Na volta, Yara confere de novo as ferramentas, por código. Só vira versão nova se algo mudou. */
+  private reavaliar(pid: string) {
+    const l = this.l, t = l.porChave(pid, 'inventario:geral'), ult = l.ultimo(pid, 'inventario:geral'); if (!t || !ult || this.amb.conexao().situacao === 'verificando') return;
+    let novo: any; try { novo = executarCodigo(l, t, this.amb).entrega; } catch { return; } const mapa = (x: any) => new Map<string, boolean>(x.itens.map((i: any) => [i.nome, i.disponivel])), antes = mapa(ult.conteudo), hoje = mapa(novo), junta = (n: string[]) => (n.length > 3 ? `${n.slice(0, 3).join(', ')} e mais ${n.length - 3}` : emLista(n));
+    const chegou = [...hoje].filter(([n, d]) => d && !antes.get(n)).map(([n]) => n), saiu = [...antes].filter(([n, d]) => d && !hoje.get(n)).map(([n]) => n); if (!chegou.length && !saiu.length) { l.evento({ tipo: 'inventario', projeto_id: pid, agente_id: 'S02', resumo: 'Yara conferiu as ferramentas de novo. Nada mudou.' }); return; }
+    const resumo = `Desde a última vez${chegou.length ? `, chegou: ${junta(chegou)}` : ''}${saiu.length ? `${chegou.length ? '. Saiu' : ', saiu'}: ${junta(saiu)}` : ''}.`, a = l.criaArtefato({ projeto_id: pid, tarefa_id: t.id, agente_id: 'S02', serie: 'inventario:geral', tipo: 'inventario', titulo: ult.titulo, resumo, conteudo: novo });
+    l.evento({ tipo: 'inventario', projeto_id: pid, agente_id: 'S02', artefato_id: a.id, versao: a.versao, resumo }); l.diz(pid, 'S02', 'voce', resumo, [{ rotulo: 'Ver inventário', tipo: 'artefato', alvo: a.id }]);
+  }
+  pausarFila(pid: string, motivo = 'Você pausou a fila.') { this.l.mudaProjeto(pid, { fila_ativa: false, motivo_fila: motivo }); this.m.retomada(pid); this.l.evento({ tipo: 'fila', projeto_id: pid, resumo: motivo, dados: { ativa: false } }); }
 
   // ---------- turno da noite ----------
   iniciarTurno(pid: string, minutos: number, max: number) {

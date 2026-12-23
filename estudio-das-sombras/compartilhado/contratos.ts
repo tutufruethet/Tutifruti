@@ -29,7 +29,7 @@ export const CONTRATOS: Record<string, S> = {
   estrutura: o({ acao_principal: s(1, 120), secoes: a(o({ id: s(1, 40), titulo: s(1, 120), duvida: s(1, 200), conteudo: s(1, 400) }), 3, 10) }),
   textos: o({ secoes: a(secao, 3, 12), perguntas: a(o({ p: s(1, 200), r: s(1, 500) }), 0, 8), pendencias: a(s(1, 240), 0, 12) }),
   humanizacao: o({ secoes: a(secao, 3, 12), trocas: a(troca, 0, 12), confirmar: a(s(1, 240), 0, 12) }),
-  visual: o({ cores: a(o({ nome: s(1, 40), hex: { type: 'string', pattern: '^#[0-9A-Fa-f]{6}$' }, uso: s(1, 160) }), 3, 8), tipografia: o({ titulos: s(1, 80), textos: s(1, 80) }), elemento_marcante: s(1, 300), componentes: a(s(1, 160), 2, 10), estados: a(s(1, 160), 1, 8) }),
+  visual: o({ cores: a(o({ nome: s(1, 40), hex: { type: 'string', pattern: '^#[0-9A-Fa-f]{6}$' }, uso: s(1, 160) }), 3, 8), tipografia: o({ titulos: s(1, 80), textos: s(1, 80) }), elemento_marcante: s(1, 300), desenho: s(20, 700), componentes: a(s(1, 160), 2, 10), estados: a(s(1, 160), 1, 8) }),
   codigo: o({ arquivos: a(o({ caminho: { type: 'string', pattern: '^[a-z0-9][a-z0-9._/-]{0,60}\\.(html|css|js|svg|json|txt)$' }, conteudo: s(1, 200000) }), 1, 12), pendencias: a(s(1, 240), 0, 12) }),
   animacao: o({ css: s(1, 40000), js: t0(40000), interacoes: a(o({ o_que: s(1, 200), quando: s(1, 200), reduzido: s(1, 200) }), 1, 10) }),
   marca: o({ itens: a(o({ criterio: s(1, 200), ok: b, ajuste: t0(300), responsavel: e('S04', 'S05', 'S06', 'S07', 'S08', '') }), 2, 14), aceite: b }),
@@ -41,6 +41,7 @@ export const CONTRATOS: Record<string, S> = {
   nota: { type: 'object' }, segmentos: { type: 'object' }, crm: { type: 'object' }, resumo: { type: 'object' }, conformidade: { type: 'object' }, aprovacao: { type: 'object' }, qa: { type: 'object' }, importacao: { type: 'object' },
 };
 
+CONTRATOS.acabamento = CONTRATOS.visual; // mesmo visual, conferido com o texto final
 const RELATO = o({ fiz: s(3, 300), falta: t0(300), depende_de: t0(200) });
 /** Envelope comum: situação, relato em uma frase por campo, fontes e a entrega. */
 export const envelope = (contrato: string): S => o({

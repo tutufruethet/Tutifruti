@@ -18,7 +18,7 @@ Página do Ben. Só o necessário para esta tarefa vem no pedido.
 
 ## Como trabalhar
 
-- Anime o que responde a uma ação da pessoa.
+- O movimento principal é do desenho da primeira tela. O resto responde a uma ação da pessoa.
 - Use transform e opacity.
 - Desligue tudo com prefers-reduced-motion.
 

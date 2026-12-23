@@ -37,6 +37,8 @@ export function testarSite(arquivos: { caminho: string; conteudo: string }[]): T
   p('Celular', /<meta[^>]+name=["']viewport/i.test(html), 'Preparada para telas pequenas.', 'Falta a configuração de tela pequena.');
   p('Um título principal', (html.match(/<h1[\s>]/gi) ?? []).length === 1, 'Um título principal.', 'A página precisa de exatamente um título principal.');
   const semAlt = (html.match(/<img\b(?![^>]*\balt=)[^>]*>/gi) ?? []).length; p('Imagens descritas', !semAlt, 'Toda imagem tem descrição.', `${semAlt} imagem sem descrição.`);
+  const svgs = html.match(/<svg\b[\s\S]*?<\/svg>/gi) ?? [], desenho = /\bid=["']desenho["']/.test(html) || /<(canvas|img|picture)\b/i.test(html) || svgs.some((s) => /^<svg[^>]*\bid=/i.test(s) || (s.match(/<(path|circle|rect|ellipse|polygon|polyline|line|use)\b/gi) ?? []).length >= 6);
+  p('Imagem na página', desenho, 'A página tem imagem própria.', 'A página só tem texto. Falta o desenho da primeira tela.');
   const ext = [...html.matchAll(/<(?:script|img|iframe|source)[^>]+src=["'](https?:)?\/\//gi), ...html.matchAll(/<link[^>]+href=["'](https?:)?\/\//gi), ...css.matchAll(/url\(["']?(https?:)?\/\//gi)].length;
   p('Sem recurso externo', !ext, 'Funciona sem internet.', `${ext} recurso vem de outro endereço.`);
   const falta = [...html.matchAll(/(?:src|href)=["']([^"'#:]+?)["']/gi)].map((m) => m[1].replace(/^\.\//, '').split('?')[0]).filter((x) => x && !x.startsWith('/') && !nomes.has(x));
