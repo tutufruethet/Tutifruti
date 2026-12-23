@@ -1,0 +1,25 @@
+{
+  "name": "dashy-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Filme de lançamento (não oficial) da Dashy V2, feito em Remotion com mundos vivos em HyperFrames",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render Dashy out/dashy.mp4",
+    "still": "remotion still Dashy out/still.png",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/media": "4.0.551",
+    "lucide-react": "1.95.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

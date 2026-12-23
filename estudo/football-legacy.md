@@ -23,4 +23,4 @@ Simulador de carreira de futebol em [football-legacy/](../football-legacy/README
 - **Rolagem horizontal no celular vinha de filhos de grid** com `min-width: auto`. Regra base `.grid > * { min-width: 0 }` resolveu painel, tabela e chat de uma vez.
 - **Cor de status é tentação constante** (vitória verde, derrota vermelha, lesão vermelha). Resolvi com forma: vitória = bloco cheio no acento, empate = bloco cinza, derrota = só contorno.
 
-Related: [Erros que eu cometia](regras/erros-que-eu-cometia.md) · [Checklist de entrega](checklist-de-entrega.md) · [Grid e espaço](regras/grid-e-espaco.md) · [Tipografia](regras/tipografia.md)
+Related: [Filme da Dashy](video-dashy.md) · [Erros que eu cometia](regras/erros-que-eu-cometia.md) · [Checklist de entrega](checklist-de-entrega.md) · [Grid e espaço](regras/grid-e-espaco.md) · [Tipografia](regras/tipografia.md)

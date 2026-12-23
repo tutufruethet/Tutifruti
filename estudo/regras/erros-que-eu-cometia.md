@@ -18,4 +18,4 @@ tags: [regra, design, antipadrao]
 | Classe CSS própria solta no Tailwind v4 anulando `hidden`/`sm:` | Classes de componente dentro de `@layer components` |
 | Verde/vermelho para vitória/derrota | Forma: bloco cheio, bloco cinza, só contorno |
 
-Related: [Football Legacy](../football-legacy.md) · [Cor e paleta](cor-e-paleta.md) · [Tipografia](tipografia.md) · [Checklist de entrega](../checklist-de-entrega.md)
+Related: [Vídeo e som](video-e-som.md) · [Football Legacy](../football-legacy.md) · [Cor e paleta](cor-e-paleta.md) · [Tipografia](tipografia.md) · [Checklist de entrega](../checklist-de-entrega.md)

@@ -19,6 +19,7 @@ Mapa das notas. Comece pelas **regras** quando for desenhar algo; volte às **re
 - [Fundo vivo e 3D](regras/fundo-vivo-e-3d.md): quando usar 3D e os truques baratos.
 - [Performance](regras/performance.md): DPR, pausar fora da tela, reduced-motion.
 - [Mundos e navegação](regras/mundos-e-navegacao.md): sites imersivos, cenas, dois caminhos de navegação.
+- [Vídeo e som](regras/video-e-som.md): filmes de produto, narração como relógio, transição com causa, som medido.
 - [Detalhes de acabamento](regras/detalhes-de-acabamento.md): loader, cursor, marquee, wordmark.
 - [Erros que eu cometia](regras/erros-que-eu-cometia.md): o que evitar.
 - [Checklist de entrega](checklist-de-entrega.md): conferir antes de entregar.
@@ -36,3 +37,4 @@ Mapa das notas. Comece pelas **regras** quando for desenhar algo; volte às **re
 - [Demo Tutifruti](demo-tutifruti.md): landing page que aplica todas as regras.
 - [Ilha 3D](mundo-3d.md): portfólio em dois níveis com mundo 3D dirigível (a prova real).
 - [Football Legacy](football-legacy.md): app de jogo denso (tabelas, chat, painel) com as mesmas regras.
+- [Filme da Dashy](video-dashy.md): lançamento de 50 s em Remotion, com fotos em profundidade, voz e trilha.

@@ -13,11 +13,12 @@ tags: [regra, 3d, webgl]
    - shader de tela cheia com um único triângulo (fbm + domain warping + grão);
    - vídeo pré-renderizado + luz que segue o cursor (Lusion);
    - atlas de paleta em vez de texturas (Bruno Simon);
-   - instancing de geometria simples (78 mil triângulos de grama).
+   - instancing de geometria simples (78 mil triângulos de grama);
+   - foto + mapa de profundidade: a câmera entra na foto ([Filme da Dashy](../video-dashy.md)).
 5. **Atmosfera em presets:** cor da luz, **cor da sombra** (nunca preta: roxo ou azul) e névoa em gradiente de 2 cores, interpoladas por keyframes (Bruno Simon).
 6. **Bloom só no emissivo:** threshold 1 e força baixa, para brilhar só o que é luz.
 7. **Campos infinitos:** muitas instâncias simples que se repetem com `mod` em volta da câmera.
 8. **Stack:** Three.js (WebGPU + TSL com fallback WebGL), Rapier para física, Blender para modelar, KTX2/Draco para comprimir.
 9. **Prontos para usar:** React Bits (MIT) para backgrounds animados.
 
-Related: [Mundos e navegação](mundos-e-navegacao.md) · [Lusion](../referencias/lusion.md) · [Bruno Simon](../referencias/bruno-simon.md) · [Bolt: backgrounds interativos](../referencias/bolt-backgrounds-interativos.md) · [Performance](performance.md)
+Related: [Vídeo e som](video-e-som.md) · [Mundos e navegação](mundos-e-navegacao.md) · [Lusion](../referencias/lusion.md) · [Bruno Simon](../referencias/bruno-simon.md) · [Bolt: backgrounds interativos](../referencias/bolt-backgrounds-interativos.md) · [Performance](performance.md)
