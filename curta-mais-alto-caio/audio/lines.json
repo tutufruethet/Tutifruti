@@ -1,0 +1,203 @@
+[
+{
+"id": "c01",
+"who": "C",
+"take": "audio/tk/c01_2.wav",
+"cap": "Eu tocava *BAIXINHO* de propósito. Só pra ouvir uma garota gritar meu *NOME.*",
+"t": 0.4
+},
+{
+"id": "c02",
+"who": "C",
+"take": "audio/tk/c02_3.wav",
+"cap": "Eu tinha *QUINZE* anos. Tocava *PIANO* na Fita Zero. Toda *SEXTA* a banda ensaiava na garagem.",
+"t": 6.35
+},
+{
+"id": "c03",
+"who": "C",
+"take": "audio/tk/c03_2.wav",
+"cap": "O prédio *INTEIRO* pedia pra gente baixar o volume. Menos a *LIA,* do 201.",
+"t": 13.2,
+"say": "o prédio inteiro pedia pra gente baixar o volume menos a lia do duzentos e um",
+"map": [
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+1,
+3
+]
+},
+{
+"id": "c04",
+"who": "C",
+"take": "audio/tk/c04_1.wav",
+"cap": "Ela também tinha quinze. E toda sexta…",
+"t": 20.15
+},
+{
+"id": "l05",
+"who": "L",
+"take": "audio/vc/grito.wav",
+"cap": "*MAIS* *ALTO,* *CAIO!*",
+"t": 24.45,
+"cam": true,
+"bus": "shout",
+"lufs": -14.0
+},
+{
+"id": "c06",
+"who": "C",
+"take": "audio/tk/c06_1.wav",
+"cap": "Aí eu tocava com *TUDO.*",
+"t": 26.95,
+"lufs": -17
+},
+{
+"id": "c07",
+"who": "C",
+"take": "audio/tk/c07_1.wav",
+"cap": "A gente inventou um *JOGO.* Eu tocava *DUAS* notas. Ela *TERMINAVA.*",
+"t": 28.55
+},
+{
+"id": "c08",
+"who": "C",
+"take": "audio/tk/c08_2.wav",
+"cap": "Um dia, ela *ERROU* a tecla.",
+"t": 35.25
+},
+{
+"id": "c09",
+"who": "C",
+"take": "audio/tk/c09_2.wav",
+"cap": "De *PROPÓSITO.*",
+"t": 40.55
+},
+{
+"id": "c10",
+"who": "C",
+"take": "audio/tk/c10_1.wav",
+"cap": "Por que tu gosta tanto que eu toque *ALTO?*",
+"t": 44.05,
+"cam": true
+},
+{
+"id": "l11",
+"who": "L",
+"take": "audio/tk/l11_1.wav",
+"cap": "Porque quando *TU* toca… eu não ouço *MAIS* *NADA.*",
+"t": 46.35,
+"cam": true
+},
+{
+"id": "c12",
+"who": "C",
+"take": "audio/tk/c12_3.wav",
+"cap": "Lia… eu te *AMO.*",
+"t": 50.45,
+"cam": true,
+"lufs": -20
+},
+{
+"id": "l13",
+"who": "L",
+"take": "audio/tk/l13_1.wav",
+"cap": "Eu também te *AMO,* Caio.",
+"t": 52.72,
+"cam": true,
+"lufs": -20
+},
+{
+"id": "l14",
+"who": "L",
+"take": "audio/tk/l14_2.wav",
+"cap": "De tudo que eu disse pro Caio naquela noite… só a *ÚLTIMA* frase era *MENTIRA.*",
+"t": 61.0
+},
+{
+"id": "l15",
+"who": "L",
+"take": "audio/tk/l15_1.wav",
+"cap": "Na *PRIMEIRA* sexta, eu desci porque meus pais tavam *BRIGANDO.* Dava pra ouvir até lá *EMBAIXO.*",
+"t": 66.25
+},
+{
+"id": "l16",
+"who": "L",
+"take": "audio/tk/l16_2.wav",
+"cap": "Aí ele tocou aquele acorde bem *FORTE…*",
+"t": 74.1
+},
+{
+"id": "l17",
+"who": "L",
+"take": "audio/tk/l17_2.wav",
+"cap": "e ficou tudo *QUIETO.*",
+"t": 78.55
+},
+{
+"id": "l18",
+"who": "L",
+"take": "audio/vc/d1.wav",
+"cap": "*CAIO,* eu menti.",
+"t": 81.35,
+"cam": true,
+"lufs": -21,
+"bus": "msg"
+},
+{
+"id": "l19",
+"who": "L",
+"take": "audio/vc/d2.wav",
+"cap": "Eu *NUNCA* te amei.",
+"t": 83.42,
+"cam": true,
+"lufs": -21,
+"bus": "msg"
+},
+{
+"id": "l20",
+"who": "L",
+"take": "audio/vc/d3.wav",
+"cap": "Eu fiquei com *MEDO* de tu não me querer mais lá na *SEXTA.*",
+"t": 85.66,
+"cam": true,
+"lufs": -21,
+"bus": "msg",
+"rate": 1.12
+},
+{
+"id": "l21",
+"who": "L",
+"take": "audio/tk/l21_1.wav",
+"cap": "Quando meus pais se *SEPARARAM,* eu fui morar com a minha mãe em *OUTRA* cidade.",
+"t": 90.95
+},
+{
+"id": "c22",
+"who": "C",
+"take": "audio/tk/c22_2.wav",
+"cap": "No nosso *PRIMEIRO* show… eu comecei a tocar *BAIXINHO.*",
+"t": 96.35
+},
+{
+"id": "l23",
+"who": "L",
+"take": "audio/vc/grito.wav",
+"cap": "*MAIS* *ALTO,* *CAIO!*",
+"cam": true,
+"bus": "shout",
+"lufs": -14.0,
+"end": 105.333
+}
+]

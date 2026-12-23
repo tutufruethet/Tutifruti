@@ -1,0 +1,1 @@
+{ "name": "curta-mais-alto-caio", "private": true, "dependencies": { "@napi-rs/canvas": "*", "@audio-samples/piano-velocity4": "*", "@audio-samples/piano-velocity8": "*", "@audio-samples/piano-velocity12": "*", "@audio-samples/piano-velocity15": "*", "tonejs-instrument-bass-electric-mp3": "*", "tonejs-instrument-guitar-electric-mp3": "*" } }

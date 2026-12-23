@@ -1,0 +1,3 @@
+// node preview.js out.png cols t1 t2 ...
+const { createCanvas } = require('@napi-rs/canvas'); const fs = require('fs'); const M = require('./main'); const [out, cols, ...ts] = process.argv.slice(2); const n = ts.length, c = +cols, r = Math.ceil(n / c), sw = +(process.env.SW || 360), sh = sw * 16 / 9;
+const o = createCanvas(c * sw, r * sh), x = o.getContext('2d'); x.imageSmoothingQuality = 'high'; const cv = createCanvas(1080, 1920), g = cv.getContext('2d'); ts.forEach((t, i) => { const a = Date.now(); M.frame(g, +t); x.drawImage(cv, (i % c) * sw, Math.floor(i / c) * sh, sw, sh); if (process.env.V) console.log(t, Date.now() - a, 'ms'); }); fs.writeFileSync(out, o.toBuffer('image/png'));

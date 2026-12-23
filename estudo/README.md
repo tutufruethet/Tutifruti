@@ -31,8 +31,10 @@ Mapa das notas. Comece pelas **regras** quando for desenhar algo; volte às **re
 - [Instrument](referencias/instrument.md): sistema de design, escala fixa, conteúdo primeiro.
 - [Resn](referencias/resn.md): conceito antes do código, duas direções, tipografia própria.
 - [Active Theory](referencias/active-theory.md): mundos 3D, navegação por público, motor próprio.
+- [Cubulândia](referencias/cubulandia.md): animação com mundo cinza e cor que invade o cenário.
 
 ## Prática
 - [Demo Tutifruti](demo-tutifruti.md): landing page que aplica todas as regras.
 - [Ilha 3D](mundo-3d.md): portfólio em dois níveis com mundo 3D dirigível (a prova real).
+- [Mais Alto, Caio!](../curta-mais-alto-caio/README.md): curta de 2 minutos animado em código.
 - [Football Legacy](football-legacy.md): app de jogo denso (tabelas, chat, painel) com as mesmas regras.

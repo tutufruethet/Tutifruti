@@ -17,5 +17,7 @@ tags: [regra, design, antipadrao]
 | `fade-in` genérico de 0,3s com `ease` | Expo-out de 1s, reveal por linha com máscara |
 | Classe CSS própria solta no Tailwind v4 anulando `hidden`/`sm:` | Classes de componente dentro de `@layer components` |
 | Verde/vermelho para vitória/derrota | Forma: bloco cheio, bloco cinza, só contorno |
+| Cenário com a mesma cor do personagem (roxo com roxo) | Cenário cinza de linha fina, cor só no protagonista |
+| Personagem com cabeça oval, linha de um peso só, mãos em "pente" | Cabeça em bloco com mandíbula, contorno grosso por fora e fino por dentro, mão com volume único |
 
-Related: [Football Legacy](../football-legacy.md) · [Cor e paleta](cor-e-paleta.md) · [Tipografia](tipografia.md) · [Checklist de entrega](../checklist-de-entrega.md)
+Related: [Cubulândia](../referencias/cubulandia.md) · [Football Legacy](../football-legacy.md) · [Cor e paleta](cor-e-paleta.md) · [Tipografia](tipografia.md) · [Checklist de entrega](../checklist-de-entrega.md)

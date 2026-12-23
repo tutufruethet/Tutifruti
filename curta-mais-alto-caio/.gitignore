@@ -1,0 +1,8 @@
+node_modules/
+venv/
+seg/
+out/
+*.wav
+*.npz
+*.mp4
+audio/user/
