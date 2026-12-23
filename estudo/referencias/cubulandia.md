@@ -18,7 +18,8 @@ Três curtas verticais em 2D chapado, de 59 a 73s sem a vinheta: a história de 
 7. **O silêncio pontua:** no vídeo do casal, o som some por até 2s bem nas viradas (o metrô passa, a luz cai).
 
 ## Como aplicar
-- Usar o método (regra, cor, ritmo), nunca os personagens nem o traço.
+- Usar o método (regra, cor, ritmo) e criar personagens próprios para cada história.
+- Prática: [Bom dia, flautista](../../bom-dia-flautista/ROTEIRO.md).
 - Em drama, segurar os planos mais tempo e guardar a cor para o que importa.
 
 Related: [Cor e paleta](../regras/cor-e-paleta.md) · [Movimento](../regras/movimento.md) · [Resn](resn.md)
