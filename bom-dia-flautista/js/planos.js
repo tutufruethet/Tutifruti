@@ -30,7 +30,12 @@ function foco(g, x, y, lx, ly, s, fn, r = 0) { g.save(); g.translate(x, y); g.ro
 /* piscada: retorna multiplicador da abertura */
 const pisca = (t, ts) => { let k = 1; ts.forEach(a => { const d = t - a; if (d > 0 && d < .26) k = Math.min(k, d < .09 ? 1 - d / .09 : (d - .09) / .17); }); return k; };
 
+/* devolve calor a um cenário frio (antes da aposta o mundo ainda tem cor) */
+function aquece(g, k) { if (k <= 0) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'color'; g.globalAlpha = .42 * k; g.fillStyle = '#b06c30'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'soft-light'; g.globalAlpha = .6 * k; g.fillStyle = '#ffc061'; g.fillRect(0, 0, W, H); g.restore(); }
+
+/* t = tempo do filme. A montagem (js/montagem.js) diz qual trecho de qual plano aparece. */
 function desenha(g, t) {
   poolI = 0; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
-  const p = PLANOS.find(p => t >= p[0] && t < p[1]); if (!p) return; g.save(); p[2](g, t, (t - p[0]) / (p[1] - p[0])); g.restore(); pelicula(g, t);
+  const c = MONTAGEM.find(c => t >= c[0] && t < c[1]); if (!c) return; const ts = c[2] + (t - c[0]) * (c[3] - c[2]) / (c[1] - c[0]), p = PLANOS.find(p => ts >= p[0] - 1e-6 && ts < p[1]); if (!p) return;
+  DESL = t - ts; g.save(); p[2](g, ts, clamp((ts - p[0]) / (p[1] - p[0]))); g.restore(); if (c[5]) { verdade(g, 1 - c[5]); const f = 1 - inv(0, .16, t - c[0]); if (f > 0) { g.fillStyle = cor('#d3e6df', f * .55); g.fillRect(0, 0, W, H); } sonho(g, .7); } pelicula(g, t);
 }

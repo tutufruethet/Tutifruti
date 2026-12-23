@@ -10,34 +10,38 @@ Curta vertical (1080×1920, 30 fps, 2:02) em 2D desenhado por código.
 - Pele humana nos dois; o código de cor fica na roupa e na luz: Caio veste teal, Lia veste âmbar. Quando a aposta aparece, o âmbar some; no ato 5 ele volta, só no que foi real.
 - A pose de tocar foi medida em fotos de flautistas reais (ombro, cotovelo, pulso, palma e dedos).
 - Dedos, corpo e respiração seguem as notas da trilha (`js/musica.js`).
-- A trilha original não tem erro: em 0:58 entra uma nota quebrada, 1s de silêncio e o recomeço. A vinheta final foi cortada.
-- Três falas apenas. O ato 3 é só flauta e o final é silêncio.
+- **Ordem cronológica:** a história deles, a aposta, o palco, a música. A trilha só existe quando ele toca: baixinho no ensaio e inteira na apresentação.
+- Depois da aposta as lembranças voltam **sem cor**, porque ele acha que foi tudo mentira. A música devolve a cor ao que foi real.
+- A plateia está cheia e sem cor; só a cadeira dela está vazia.
+- A trilha original não tem erro: em 1:29 entra uma nota quebrada, 1s de silêncio e o recomeço. A trilha foi encurtada em trechos inteiros e a vinheta final, cortada.
+- Caio e Lia narram em primeira pessoa até a música começar. Dali em diante, ninguém fala.
 
 ## Planos
-| Tempo | Plano |
-|---|---|
-| 0:00 | Geral do palco. Caio entra andando, câmera avança devagar. |
-| 0:08 | Médio: ele para, respira, olha para a porta lateral. |
-| 0:10 | Subjetivo: a porta vazia. "Ela sempre entrava por ali." (pausa da trilha) |
-| 0:12 | Close: a esperança cai do olhar. |
-| 0:14 | 6:00, o celular acende: "bom dia, flautista". Caio sorri no travesseiro. |
-| 0:18 | Cantina: um café para dois. |
-| 0:22 | Corredor: Lia corre com a partitura; as mãos se encostam. |
-| 0:27 | Ensaio de madrugada: ela escuta sentada no chão. |
-| 0:35 | Só as mãos nas chaves. Depois o rosto, olhos fechados. |
-| 0:45 | Lia nasce da poeira, em âmbar, na plateia vazia. |
-| 0:50 | A música cresce: mensagens empilhadas, riso, corrida, silhueta. |
-| 0:58 | A nota errada. Silêncio. Ele respira e recomeça. |
-| 1:06 | Ela dorme no ombro dele. A porta se abre, o palco inteiro vira âmbar, e ela volta a ser poeira. |
-| 1:19 | Ele sai do palco e senta na escada dos fundos. |
-| 1:28 | O celular acende com a mensagem da aposta (segunda pausa). Ele não abre. |
-| 1:31 | A câmera segura o rosto. "Eu era uma aposta." |
-| 1:40 | As lembranças reais, em ordem, do ângulo que ele não viu: o olhar dela. |
-| 1:52 | "bom dia, flautista". Sem resposta. |
-| 2:00 | Preto. Silêncio desde 1:59. |
+| Tempo | Plano | Narração |
+|---|---|---|
+| 0:00 | 6:00, o celular acende. | Lia: "Bom dia, flautista." |
+| 0:03 | O sorriso no travesseiro. | "Todo dia, seis da manhã." |
+| 0:05 | Um café para dois; a espuma no lábio. | "A gente dividia o mesmo café." |
+| 0:11 | Lia corre com a partitura; as mãos se encostam. | Lia: "Eu atravessava a faculdade só pra levar a partitura dele." |
+| 0:16 | Os bons-dias se empilham; riem; correm juntos. | |
+| 0:21 | Ensaio de madrugada. O olhar dela. | "De madrugada, eu ensaiava. E ela ficava." |
+| 0:28 | Ela dorme no ombro dele. | "Uma noite, ela dormiu no meu ombro. Eu nem me mexi." |
+| 0:33 | Bastidores: de terno, ansioso, feliz. | |
+| 0:38 | A mensagem da aposta. A cor morre. | |
+| 0:42 | A câmera segura o rosto. | "Eu era uma aposta." |
+| 0:51 | Ele pega a flauta. | |
+| 0:53 | Entra no palco com a plateia cheia. Entre os passos, as lembranças sem cor. | eco de "bom dia, flautista" |
+| 1:02 | A porta lateral, vazia. | "Ela sempre entrava por ali." |
+| 1:08 | Leva a flauta à boca, respira. **A música começa em 1:10.** | |
+| 1:18 | Na cadeira vazia, ela nasce da poeira. | |
+| 1:29 | A nota errada. Silêncio. Ele recomeça. | |
+| 1:33 | A porta se abre; o palco vira âmbar; ela volta a ser poeira. | |
+| 1:42 | As lembranças reais, do ângulo que ele não viu, recuperam a cor. | |
+| 1:55 | "bom dia, flautista". Sem resposta. | |
+| 2:00 | Preto. Silêncio desde 1:59. | |
 
 ## Arquivos
 - `index.html`: timeline HyperFrames (áudio, legendas e filme).
-- `js/base.js`: matemática, cor, câmera 3D, luz, grão. `js/elenco.js`: Caio, Lia, mãos, flauta. `js/cenarios.js`: os lugares. `js/planos.js`: atuação e efeitos comuns. `js/ato1.js` a `js/ato5.js`: a decupagem.
+- `js/base.js`: matemática, cor, câmera 3D, luz, grão. `js/elenco.js`: Caio, Lia, mãos, flauta. `js/cenarios.js`: os lugares. `js/planos.js`: atuação e efeitos comuns. `js/ato1.js` a `js/ato5.js`: os planos. `js/montagem.js`: a ordem do filme (mexa aqui para trocar a sequência).
 - `assets/audio/` e `renders/`: fora do repositório (trilha, vozes e MP4). Sem eles o filme abre mudo.
 - Renderizar: `npm run render`.

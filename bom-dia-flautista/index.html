@@ -13,35 +13,58 @@
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
       .ato { position: absolute; inset: 0; width: 1080px; height: 1920px; z-index: 1; }
       .legenda { position: absolute; left: 108px; right: 108px; top: 1336px; z-index: 5; text-align: center; }
-      .legenda span { display: inline-block; font: 400 112px/1.05 "Lilita", sans-serif; color: #fff8ea; -webkit-text-stroke: 20px #071316; paint-order: stroke fill; }
+      .legenda.baixa { top: 1500px; }
+      .legenda span { display: inline-block; font: 400 108px/1.05 "Lilita", sans-serif; color: #fff8ea; -webkit-text-stroke: 20px #071316; paint-order: stroke fill; }
       .legenda b { font-weight: 400; color: #f6b352; }
       .legenda b.frio { color: #9fd0d0; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="bom-dia-flautista" data-start="0" data-duration="122" data-width="1080" data-height="1920" data-fps="30">
-      <canvas id="ato-1-palco" class="clip ato" width="1080" height="1920" data-start="0" data-duration="13.9" data-track-index="0"></canvas>
-      <canvas id="ato-2-lembrancas" class="clip ato" width="1080" height="1920" data-start="13.9" data-duration="21.01" data-track-index="0"></canvas>
-      <canvas id="ato-3-musica" class="clip ato" width="1080" height="1920" data-start="34.91" data-duration="44.19" data-track-index="0"></canvas>
-      <canvas id="ato-4-escada" class="clip ato" width="1080" height="1920" data-start="79.1" data-duration="21.62" data-track-index="0"></canvas>
-      <canvas id="ato-5-o-que-foi-real" class="clip ato" width="1080" height="1920" data-start="100.72" data-duration="21.28" data-track-index="0"></canvas>
+      <canvas id="ato-1-a-historia-deles" class="clip ato" width="1080" height="1920" data-start="0" data-duration="33.4" data-track-index="0"></canvas>
+      <canvas id="ato-2-a-aposta" class="clip ato" width="1080" height="1920" data-start="33.4" data-duration="19.4" data-track-index="0"></canvas>
+      <canvas id="ato-3-o-palco" class="clip ato" width="1080" height="1920" data-start="52.8" data-duration="15.2" data-track-index="0"></canvas>
+      <canvas id="ato-4-a-musica" class="clip ato" width="1080" height="1920" data-start="68.0" data-duration="34.4" data-track-index="0"></canvas>
+      <canvas id="ato-5-so-o-que-foi-real" class="clip ato" width="1080" height="1920" data-start="102.4" data-duration="19.6" data-track-index="0"></canvas>
 
-      <div id="leg-1" class="clip legenda" data-start="10.32" data-duration="0.56" data-track-index="1"><span id="leg-1-t">Ela sempre</span></div>
-      <div id="leg-2" class="clip legenda" data-start="10.88" data-duration="1.22" data-track-index="1"><span id="leg-2-t">entrava por <b>ali.</b></span></div>
-      <div id="leg-3" class="clip legenda" data-start="14.86" data-duration="1.08" data-track-index="1"><span id="leg-3-t">Bom dia,</span></div>
-      <div id="leg-4" class="clip legenda" data-start="15.94" data-duration="1.06" data-track-index="1"><span id="leg-4-t"><b>flautista.</b></span></div>
-      <div id="leg-5" class="clip legenda" data-start="92.98" data-duration="1" data-track-index="1"><span id="leg-5-t">Eu era uma</span></div>
-      <div id="leg-6" class="clip legenda" data-start="93.98" data-duration="2.05" data-track-index="1"><span id="leg-6-t"><b class="frio">aposta.</b></span></div>
+      <div id="leg-1" class="clip legenda" data-start="0.95" data-duration="1.08" data-track-index="1"><span id="leg-1-t">Bom dia,</span></div>
+      <div id="leg-2" class="clip legenda" data-start="2.03" data-duration="0.97" data-track-index="1"><span id="leg-2-t"><b>flautista.</b></span></div>
+      <div id="leg-3" class="clip legenda" data-start="3.4" data-duration="0.7" data-track-index="1"><span id="leg-3-t">Todo dia,</span></div>
+      <div id="leg-4" class="clip legenda" data-start="4.1" data-duration="1.25" data-track-index="1"><span id="leg-4-t">seis da manhã.</span></div>
+      <div id="leg-5" class="clip legenda baixa" data-start="5.75" data-duration="1.05" data-track-index="1"><span id="leg-5-t">A gente dividia</span></div>
+      <div id="leg-6" class="clip legenda baixa" data-start="6.8" data-duration="1.15" data-track-index="1"><span id="leg-6-t">o mesmo <b>café.</b></span></div>
+      <div id="leg-7" class="clip legenda" data-start="10.75" data-duration="1.05" data-track-index="1"><span id="leg-7-t">Eu atravessava</span></div>
+      <div id="leg-8" class="clip legenda" data-start="11.8" data-duration="0.62" data-track-index="1"><span id="leg-8-t">a faculdade</span></div>
+      <div id="leg-9" class="clip legenda" data-start="12.42" data-duration="0.78" data-track-index="1"><span id="leg-9-t">só pra levar</span></div>
+      <div id="leg-10" class="clip legenda" data-start="13.2" data-duration="1.4" data-track-index="1"><span id="leg-10-t">a <b>partitura</b> dele.</span></div>
+      <div id="leg-11" class="clip legenda" data-start="22.2" data-duration="0.8" data-track-index="1"><span id="leg-11-t">De madrugada,</span></div>
+      <div id="leg-12" class="clip legenda" data-start="23.0" data-duration="1.26" data-track-index="1"><span id="leg-12-t">eu ensaiava.</span></div>
+      <div id="leg-13" class="clip legenda" data-start="24.26" data-duration="1.94" data-track-index="1"><span id="leg-13-t">E ela <b>ficava.</b></span></div>
+      <div id="leg-14" class="clip legenda" data-start="28.75" data-duration="1.2" data-track-index="1"><span id="leg-14-t">Uma noite,</span></div>
+      <div id="leg-15" class="clip legenda" data-start="29.95" data-duration="0.72" data-track-index="1"><span id="leg-15-t">ela dormiu</span></div>
+      <div id="leg-16" class="clip legenda" data-start="30.67" data-duration="1.18" data-track-index="1"><span id="leg-16-t">no meu <b>ombro.</b></span></div>
+      <div id="leg-17" class="clip legenda" data-start="31.9" data-duration="1.5" data-track-index="1"><span id="leg-17-t">Eu nem me mexi.</span></div>
+      <div id="leg-18" class="clip legenda" data-start="43.63" data-duration="0.99" data-track-index="1"><span id="leg-18-t">Eu era uma</span></div>
+      <div id="leg-19" class="clip legenda" data-start="44.62" data-duration="2.18" data-track-index="1"><span id="leg-19-t"><b class="frio">aposta.</b></span></div>
+      <div id="leg-20" class="clip legenda" data-start="62.62" data-duration="0.56" data-track-index="1"><span id="leg-20-t">Ela sempre</span></div>
+      <div id="leg-21" class="clip legenda" data-start="63.18" data-duration="1.3" data-track-index="1"><span id="leg-21-t">entrava por <b>ali.</b></span></div>
 
       <audio id="musica" src="assets/audio/musica.mp3" data-start="0" data-duration="122" data-track-index="2" data-volume="1"></audio>
-      <audio id="voz-caio-1" src="assets/audio/voz-caio-1.mp3" data-start="10.32" data-duration="3.1" data-track-index="3" data-volume="1"></audio>
-      <audio id="voz-lia" src="assets/audio/voz-lia.mp3" data-start="14.86" data-duration="3.4" data-track-index="3" data-volume="1"></audio>
-      <audio id="voz-caio-2" src="assets/audio/voz-caio-2.mp3" data-start="92.98" data-duration="3.1" data-track-index="3" data-volume="1"></audio>
-      <audio id="efeitos" src="assets/audio/efeitos.mp3" data-start="0" data-duration="122" data-track-index="4" data-volume="1"></audio>
+      <audio id="voz-lia-1" src="assets/audio/lia-1.mp3" data-start="0.95" data-duration="3.45" data-track-index="3" data-volume="1"></audio>
+      <audio id="voz-caio-1" src="assets/audio/caio-1.mp3" data-start="3.4" data-duration="2.87" data-track-index="4" data-volume="1"></audio>
+      <audio id="voz-caio-2" src="assets/audio/caio-2.mp3" data-start="5.75" data-duration="3.43" data-track-index="3" data-volume="1"></audio>
+      <audio id="voz-lia-2" src="assets/audio/lia-2.mp3" data-start="10.75" data-duration="4.79" data-track-index="4" data-volume="1"></audio>
+      <audio id="voz-caio-3" src="assets/audio/caio-3.mp3" data-start="22.2" data-duration="4.94" data-track-index="3" data-volume="1"></audio>
+      <audio id="voz-caio-4" src="assets/audio/caio-4.mp3" data-start="28.75" data-duration="5.99" data-track-index="4" data-volume="1"></audio>
+      <audio id="voz-caio-5" src="assets/audio/caio-5.mp3" data-start="43.63" data-duration="3.19" data-track-index="3" data-volume="1"></audio>
+      <audio id="voz-eco-lia" src="assets/audio/eco-lia.mp3" data-start="56.62" data-duration="3.45" data-track-index="4" data-volume="1"></audio>
+      <audio id="voz-caio-6" src="assets/audio/caio-6.mp3" data-start="62.62" data-duration="3.14" data-track-index="3" data-volume="1"></audio>
+      <audio id="efeitos" src="assets/audio/efeitos.mp3" data-start="0" data-duration="122" data-track-index="5" data-volume="1"></audio>
     </div>
 
     <script src="js/musica.js"></script>
     <script src="js/base.js"></script>
+    <script src="js/montagem.js"></script>
     <script src="js/elenco.js"></script>
     <script src="js/cenarios.js"></script>
     <script src="js/planos.js"></script>
@@ -60,7 +83,7 @@
       };
       const tl = gsap.timeline({ paused: true });
       tl.fromTo(relogio, { t: 0 }, { t: 122, duration: 122, ease: "none" }, 0);
-      [[1, 10.32], [2, 10.88], [3, 14.86], [4, 15.94], [5, 92.98], [6, 93.98]].forEach(([i, s]) => tl.fromTo(`#leg-${i}-t`, { opacity: 0, y: 26, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "expo.out" }, s));
+      document.querySelectorAll(".legenda").forEach((l) => tl.fromTo("#" + l.id + "-t", { opacity: 0, y: 26, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "expo.out" }, +l.dataset.start));
       window.__timelines = window.__timelines || {};
       window.__timelines["bom-dia-flautista"] = tl;
       tl.seek(0);

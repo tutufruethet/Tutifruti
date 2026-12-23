@@ -21,5 +21,6 @@ Três curtas verticais em 2D chapado, de 59 a 73s sem a vinheta: a história de 
 - Usar o método (regra, cor, ritmo) e criar personagens próprios para cada história.
 - Prática: [Bom dia, flautista](../../bom-dia-flautista/ROTEIRO.md).
 - Em drama, segurar os planos mais tempo e guardar a cor para o que importa.
+- Contar em ordem cronológica: primeiro a história, depois a virada, e a música só quando ela tem motivo para entrar.
 
 Related: [Cor e paleta](../regras/cor-e-paleta.md) · [Movimento](../regras/movimento.md) · [Resn](resn.md)

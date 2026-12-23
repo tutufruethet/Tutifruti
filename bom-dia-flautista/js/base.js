@@ -159,9 +159,10 @@ function vaza(g, t, corte, k = 1) { const d = t - corte; if (d < -.1 || d > .34)
 
 /* música: envelope e notas */
 const M = window.MUSICA || { notas: [], rms: [] };
-const som = t => { const i = t * 30, a = Math.floor(i); return lerp(M.rms[a] || 0, M.rms[a + 1] || 0, i - a); };
+let DESL = 0; // tempo do filme menos tempo do plano (a montagem pode mudar a ordem e a velocidade)
+const som = t => { const i = Math.max(0, t + DESL) * 30, a = Math.floor(i); return lerp(M.rms[a] || 0, M.rms[a + 1] || 0, i - a); };
 const somLento = (t, n = 10) => { let s = 0; for (let i = -n; i <= n; i++) s += som(t + i / 30); return s / (2 * n + 1); };
 const NT = M.notas.filter(n => n[0] < 119.2).filter((n, i, v) => !i || n[0] - v[i - 1][0] > .1);
-function nota(t) { let a = 0, b = NT.length - 1; while (a < b) { const m = (a + b + 1) >> 1; if (NT[m][0] <= t) a = m; else b = m - 1; } return NT[a] && NT[a][0] <= t ? { i: a, d: t - NT[a][0], m: NT[a][1] } : { i: -1, d: 9, m: 72 }; }
+function nota(t) { t += DESL; let a = 0, b = NT.length - 1; while (a < b) { const m = (a + b + 1) >> 1; if (NT[m][0] <= t) a = m; else b = m - 1; } return NT[a] && NT[a][0] <= t ? { i: a, d: t - NT[a][0], m: NT[a][1] } : { i: -1, d: 9, m: 72 }; }
 /* dedilhado: qual dedo pressiona em cada nota, com ataque rápido */
 function dedo(t, n) { const q = nota(t), ds = i => (i < 0 ? 0 : (hash((NT[i] || [0, 0])[1] * 3.3 + n * 5.1) > .45 ? 1 : 0) ^ (hash(i * 1.9 + n * 7.7) > .72 ? 1 : 0)); return lerp(ds(q.i - 1), ds(q.i), E.o(inv(0, .085, q.d))); }
